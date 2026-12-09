@@ -34,7 +34,7 @@ $portrait = katherine_scott_img( 'photo-1559339352-11d035aa65de', 1200 );
 <p>Over those years I have stayed in the hotels I recommend, met the owners and guides I work with, and learned which room has the view and which month has the light. That first-hand knowledge is what you are paying for, and it is something no website can replicate.</p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph -->
-<p>Starting Katherine Scott Private Travel means I can give every client the time I always wanted to give: fewer clients, more attention, and journeys planned without compromise.</p>
+<p>Starting Katherine Scott Travel Collection means I can give every client the time I always wanted to give: fewer clients, more attention, and journeys planned without compromise.</p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"ks-signature"} -->
 <p class="ks-signature">Katherine</p>
@@ -75,3 +75,5 @@ $portrait = katherine_scott_img( 'photo-1559339352-11d035aa65de', 1200 );
 <!-- /wp:columns -->
 </div>
 <!-- /wp:group -->
+
+<!-- wp:pattern {"slug":"katherine-scott/testimonials"} /-->

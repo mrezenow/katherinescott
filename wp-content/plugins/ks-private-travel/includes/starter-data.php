@@ -21,7 +21,7 @@ return array(
 		'about-me'         => array( 'About Me', 'katherine-scott/about-page', 'page-hero', 'Thirty years in luxury travel, and the reason I now plan every journey personally.', array( 'photo-1596142332133-327e2a0ff006', 'vineyard-rows-on-tuscan-hillside-pnigODapPek', 'Johny Goerend', 'Vineyard rows on a Tuscan hillside' ) ),
 		'experiences'      => array( 'Experiences', 'katherine-scott/experiences-page', 'page-hero', 'Honeymoons, family safaris, private yachts and grand rail journeys, each designed around how you want to feel.', array( 'photo-1561501900-3701fa6a0864', 'building-with-infinity-pool-MA82mPIZeGI', 'Roberto Nickson', 'Infinity pool at a hillside hotel' ) ),
 		'destinations'     => array( 'Destinations', 'katherine-scott/destinations-page', 'page-hero', 'The places I know best, and the hotels, guides and quiet corners that make them special.', array( 'photo-1533656338503-b22f63e96cd8', 'landscape-photo-of-village-houses-near-ocean-kAE6Kd7W2UA', 'silvia trigo', 'Village houses stepping down to the sea on the Amalfi Coast' ) ),
-		'personal-escapes' => array( 'Personal Escapes', '', '', 'Journeys I have taken, hotels I have stayed in and the small details that make a holiday unforgettable.', null ),
+		'postcards' => array( 'Postcards', '', '', 'Journeys I have taken, hotels I have stayed in and the small details that make a holiday unforgettable.', null ),
 		'contact'          => array( 'Contact', 'katherine-scott/contact-page', 'page-hero', 'Start planning your next holiday with Katherine Scott. Share a few details and I will be in touch personally.', array( 'photo-1582719508461-905c673771fd', 'brown-wooden-lounge-chairs-on-brown-wooden-dock-during-daytime-xEaAoizNFV8', 'Sasha Kaunas', 'Wooden loungers on a dock above clear water' ) ),
 	),
 
@@ -47,16 +47,24 @@ return array(
 	),
 
 	'posts'        => array(
-		array( 'Chasing the northern lights in comfort', 'Placeholder escape: a winter journey to the Arctic, where glass-roofed lodges mean the aurora comes to you.', '-20 days', array( 'photo-1483347756197-71ef80e95f73', 'silhouette-of-trees-near-aurora-borealis-at-night-62V7ntlKgL8', 'Vincent Guth', 'Aurora borealis glowing above silhouetted trees' ) ),
-		array( 'Kyoto in the quiet season', 'Placeholder escape: why late autumn, after the crowds and before the cold, is the loveliest time to see Kyoto.', '-9 days', array( 'photo-1545569341-9eb8b30979d9', 'pagoda-surrounded-by-trees-E_eWwM29wfU', 'Su San Lee', 'Pagoda surrounded by autumn trees in Kyoto' ) ),
-		array( 'Venice, after the day-trippers leave', 'Placeholder escape: the hour when Venice falls quiet, and the hotels that let you enjoy it.', '-2 days', array( 'photo-1514890547357-a9ee288728e0', 'venice-italy-during-daytime-RKsLQoSnuTc', 'Henrique Ferreira', 'Gondolas on the Grand Canal in Venice' ) ),
+		array( 'Chasing the northern lights in comfort', 'Placeholder postcard: a winter journey to the Arctic, where glass-roofed lodges mean the aurora comes to you.', '-20 days', array( 'photo-1483347756197-71ef80e95f73', 'silhouette-of-trees-near-aurora-borealis-at-night-62V7ntlKgL8', 'Vincent Guth', 'Aurora borealis glowing above silhouetted trees' ) ),
+		array( 'Kyoto in the quiet season', 'Placeholder postcard: why late autumn, after the crowds and before the cold, is the loveliest time to see Kyoto.', '-9 days', array( 'photo-1545569341-9eb8b30979d9', 'pagoda-surrounded-by-trees-E_eWwM29wfU', 'Su San Lee', 'Pagoda surrounded by autumn trees in Kyoto' ) ),
+		array( 'Venice, after the day-trippers leave', 'Placeholder postcard: the hour when Venice falls quiet, and the hotels that let you enjoy it.', '-2 days', array( 'photo-1514890547357-a9ee288728e0', 'venice-italy-during-daytime-RKsLQoSnuTc', 'Henrique Ferreira', 'Gondolas on the Grand Canal in Venice' ) ),
+	),
+
+	// Sample testimonials: wording is illustrative only. Replace with genuine client words before launch.
+	'testimonials' => array(
+		array( 'Sample review: replace with a client', 'Sample text. Every detail had been thought of, from the boat waiting at the airport to the table for two on the sandbank at sunset. We never once had to ask for anything.', 'Honeymoon, the Maldives' ),
+		array( 'Sample review: replace with a client', 'Sample text. Katherine listened to what three generations of our family wanted and somehow made it all work. The children still talk about the elephants.', 'Family safari, Kenya' ),
+		array( 'Sample review: replace with a client', 'Sample text. Thirty years of knowledge really shows. Every hotel was exactly right for us, and when a flight changed she had sorted it before we even knew.', 'Amalfi Coast and Lake Como' ),
+		array( 'Sample review: replace with a client', 'Sample text. It felt like travelling with a friend who knows everyone. The private tea ceremony in Kyoto was the highlight of our year.', 'Japan in autumn' ),
 	),
 
 	// Hotlinked in theme patterns; listed here so CREDITS.md is complete.
 	'theme_photos' => array(
 		array( 'photo-1586611292717-f828b167408c', 'brown-wooden-lounge-chairs-near-body-of-water-during-daytime-oyxsG2Lh_uA', 'Yuliya Pankevich', 'Home: introduction' ),
 		array( 'photo-1586974726316-c6302de6a160', 'white-concrete-building-near-body-of-water-during-daytime-ZAPIBe5pbx0', 'Lewis J Goetz', 'Enquiry band' ),
-		array( 'photo-1543489822-c49534f3271f', 'infinity-pool-overlooking-blue-bay-XtnNrQYC7ts', 'big.tiny.belly', 'Personal Escapes header' ),
+		array( 'photo-1543489822-c49534f3271f', 'infinity-pool-overlooking-blue-bay-XtnNrQYC7ts', 'big.tiny.belly', 'Postcards header' ),
 		array( 'photo-1559339352-11d035aa65de', 'a-restaurant-with-a-view-of-the-water-YYZU0Lo1uXE', 'Albert', 'About Me: portrait placeholder' ),
 	),
 );

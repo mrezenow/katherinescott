@@ -3,7 +3,7 @@
  * Enquiry form: [ks_enquiry_form].
  *
  * Every enquiry is saved as a private "Enquiry" in wp-admin (so nothing is lost if
- * email fails) and emailed to the address in Settings → Private Travel. Spam
+ * email fails) and emailed to the address in Settings → Travel Collection. Spam
  * protection: nonce, honeypot field, minimum fill time and a per-IP rate limit.
  *
  * Link to the form with ?interest=Amalfi%20Coast to prefill the destination.

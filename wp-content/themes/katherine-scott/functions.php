@@ -1,9 +1,9 @@
 <?php
 /**
- * Katherine Scott Private Travel theme.
+ * Katherine Scott Travel Collection theme.
  *
  * Presentation only. Content types, enquiries and structured data live in the
- * KS Private Travel plugin so they survive a theme change.
+ * KS Travel Collection plugin so they survive a theme change.
  *
  * @package katherine-scott
  */

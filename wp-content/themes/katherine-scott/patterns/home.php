@@ -3,7 +3,7 @@
  * Title: Home page
  * Slug: katherine-scott/home
  * Categories: katherine-scott
- * Description: Full home page: hero, introduction, experiences, destinations, how it works, personal escapes.
+ * Description: Full home page: hero, introduction, experiences, destinations, how it works, testimonials, postcards.
  * Inserter: true
  */
 $hero  = katherine_scott_img( 'photo-1612698093158-e07ac200d44e', 2400 );
@@ -14,7 +14,7 @@ $intro = katherine_scott_img( 'photo-1586611292717-f828b167408c', 1400 );
 <!-- wp:group {"className":"ks-hero-copy","layout":{"type":"default"}} -->
 <div class="wp-block-group ks-hero-copy">
 <!-- wp:paragraph {"className":"ks-eyebrow"} -->
-<p class="ks-eyebrow">Katherine Scott · Private Travel</p>
+<p class="ks-eyebrow">Katherine Scott · Travel Collection</p>
 <!-- /wp:paragraph -->
 <!-- wp:heading {"level":1,"textColor":"white","fontSize":"display"} -->
 <h1 class="wp-block-heading has-white-color has-text-color has-display-font-size">The Art of Travel</h1>
@@ -50,7 +50,7 @@ $intro = katherine_scott_img( 'photo-1586611292717-f828b167408c', 1400 );
 <h2 class="wp-block-heading">Thirty years of travel, now one conversation at a time</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>After three decades designing holidays for some of the most discerning travellers in the industry, I have started Katherine Scott Private Travel to do the part I love most: listening properly, and then building a journey that could only be yours.</p>
+<p>After three decades designing holidays for some of the most discerning travellers in the industry, I have started Katherine Scott Travel Collection to do the part I love most: listening properly, and then building a journey that could only be yours.</p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph -->
 <p>There is no booking engine here and no package to choose from. Every trip begins with a conversation and is shaped by my own knowledge of the places, the hotels and the people who make them special.</p>
@@ -208,13 +208,15 @@ $intro = katherine_scott_img( 'photo-1586611292717-f828b167408c', 1400 );
 </div>
 <!-- /wp:group -->
 
-<!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained","contentSize":"1240px"}} -->
-<div class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)">
+<!-- wp:pattern {"slug":"katherine-scott/testimonials"} /-->
+
+<!-- wp:group {"align":"full","backgroundColor":"ivory","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained","contentSize":"1240px"}} -->
+<div class="wp-block-group alignfull has-ivory-background-color has-background" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)">
 <!-- wp:paragraph {"align":"center","className":"ks-eyebrow ks-eyebrow--dark"} -->
 <p class="has-text-align-center ks-eyebrow ks-eyebrow--dark">From my travels</p>
 <!-- /wp:paragraph -->
 <!-- wp:heading {"textAlign":"center"} -->
-<h2 class="wp-block-heading has-text-align-center">Personal Escapes</h2>
+<h2 class="wp-block-heading has-text-align-center">Postcards</h2>
 <!-- /wp:heading -->
 <!-- wp:query {"queryId":23,"query":{"perPage":3,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":false},"align":"wide","style":{"spacing":{"margin":{"top":"var:preset|spacing|50"}}}} -->
 <div class="wp-block-query alignwide" style="margin-top:var(--wp--preset--spacing--50)">
@@ -224,7 +226,7 @@ $intro = katherine_scott_img( 'photo-1586611292717-f828b167408c', 1400 );
 <!-- wp:post-featured-image {"isLink":true,"aspectRatio":"3/2","sizeSlug":"large"} /-->
 <!-- wp:post-date {"className":"ks-meta"} /-->
 <!-- wp:post-title {"level":3,"isLink":true,"fontSize":"x-large"} /-->
-<!-- wp:post-excerpt {"moreText":"Read the escape","excerptLength":22,"fontSize":"small"} /-->
+<!-- wp:post-excerpt {"moreText":"Read the postcard","excerptLength":22,"fontSize":"small"} /-->
 </div>
 <!-- /wp:group -->
 <!-- /wp:post-template -->

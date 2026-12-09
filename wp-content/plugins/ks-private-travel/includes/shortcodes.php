@@ -2,7 +2,7 @@
 /**
  * Shortcodes used by the theme's footer and Contact page.
  *
- * [ks_social_links]    Icon links to every social profile set in Settings → Private Travel.
+ * [ks_social_links]    Icon links to every social profile set in Settings → Travel Collection.
  * [ks_contact_details] Phone, email and location.
  * [ks_legal_line]      Copyright, company number, ABTA/ATOL.
  *

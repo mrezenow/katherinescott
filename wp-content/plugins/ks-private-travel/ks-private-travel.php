@@ -1,11 +1,11 @@
 <?php
 /**
- * Plugin Name:       KS Private Travel
- * Description:       Destinations, experiences, the enquiry form, social links and search-engine structured data for Katherine Scott Private Travel. Kept separate from the theme so content survives a redesign.
+ * Plugin Name:       KS Travel Collection
+ * Description:       Destinations, experiences, the enquiry form, social links and search-engine structured data for Katherine Scott Travel Collection. Kept separate from the theme so content survives a redesign.
  * Version:           0.1.0
  * Requires at least: 6.5
  * Requires PHP:      7.4
- * Author:            Katherine Scott Private Travel
+ * Author:            Katherine Scott Travel Collection
  * License:           GPL-2.0-or-later
  * Text Domain:       ks-private-travel
  *
@@ -22,6 +22,7 @@ require_once KSPT_DIR . 'includes/content-types.php';
 require_once KSPT_DIR . 'includes/external-images.php';
 require_once KSPT_DIR . 'includes/shortcodes.php';
 require_once KSPT_DIR . 'includes/enquiries.php';
+require_once KSPT_DIR . 'includes/testimonials.php';
 require_once KSPT_DIR . 'includes/seo.php';
 require_once KSPT_DIR . 'includes/starter-content.php';
 

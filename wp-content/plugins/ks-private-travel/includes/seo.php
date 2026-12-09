@@ -3,7 +3,7 @@
  * Search and AI-search essentials.
  *
  * 1. schema.org JSON-LD on every page: TravelAgency + WebSite site-wide, Person on
- *    About Me, BlogPosting on Personal Escapes, TouristDestination / TouristTrip on
+ *    About Me, BlogPosting on Postcards, TouristDestination / TouristTrip on
  *    destinations and experiences, FAQPage from the Contact page FAQ, BreadcrumbList.
  * 2. Meta description, Open Graph and Twitter tags, but only when no SEO plugin
  *    (Yoast, Rank Math, SEOPress, AIOSEO) is active, so nothing is duplicated.

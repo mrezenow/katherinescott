@@ -1,6 +1,6 @@
 <?php
 /**
- * Business details and social profiles, edited under Settings → Private Travel.
+ * Business details and social profiles, edited under Settings → Travel Collection.
  *
  * One source of truth: the footer, contact page, enquiry emails and the
  * structured data (schema.org sameAs, telephone, email) all read from here.
@@ -24,6 +24,7 @@ function kspt_fields() {
 		'company_number'  => array( __( 'Company registration number', 'ks-private-travel' ), 'business', 'text' ),
 		'abta'            => array( __( 'ABTA number', 'ks-private-travel' ), 'business', 'text' ),
 		'atol'            => array( __( 'ATOL number', 'ks-private-travel' ), 'business', 'text' ),
+		'google_reviews'  => array( __( 'Google reviews link', 'ks-private-travel' ), 'social', 'url' ),
 		'instagram'       => array( 'Instagram', 'social', 'url' ),
 		'facebook'        => array( 'Facebook', 'social', 'url' ),
 		'linkedin'        => array( 'LinkedIn', 'social', 'url' ),
@@ -53,7 +54,7 @@ function kspt_opt( $key ) {
 function kspt_social_profiles() {
 	$out = array();
 	foreach ( kspt_fields() as $key => $field ) {
-		if ( 'social' === $field[1] && kspt_opt( $key ) ) {
+		if ( 'social' === $field[1] && 'google_reviews' !== $key && kspt_opt( $key ) ) {
 			$out[ $key ] = kspt_opt( $key );
 		}
 	}
@@ -91,8 +92,8 @@ add_action(
 	'admin_menu',
 	function () {
 		add_options_page(
-			__( 'Private Travel', 'ks-private-travel' ),
-			__( 'Private Travel', 'ks-private-travel' ),
+			__( 'Travel Collection', 'ks-private-travel' ),
+			__( 'Travel Collection', 'ks-private-travel' ),
 			'manage_options',
 			'kspt-settings',
 			'kspt_render_settings'
@@ -108,7 +109,7 @@ function kspt_render_settings() {
 		'business' => __( 'Business details', 'ks-private-travel' ),
 		'social'   => __( 'Social profiles (leave blank to hide)', 'ks-private-travel' ),
 	);
-	echo '<div class="wrap"><h1>' . esc_html__( 'Private Travel settings', 'ks-private-travel' ) . '</h1><form method="post" action="options.php">';
+	echo '<div class="wrap"><h1>' . esc_html__( 'Travel Collection settings', 'ks-private-travel' ) . '</h1><form method="post" action="options.php">';
 	settings_fields( 'kspt' );
 	foreach ( $groups as $group => $title ) {
 		echo '<h2>' . esc_html( $title ) . '</h2><table class="form-table" role="presentation">';

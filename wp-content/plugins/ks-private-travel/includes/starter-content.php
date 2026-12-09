@@ -2,8 +2,8 @@
 /**
  * One-click starter content: Tools → KS Starter Content.
  *
- * Creates the six pages, nine destinations, six experiences and three Personal
- * Escapes, sets the front page and posts page, and imports the draft photography.
+ * Creates the six pages, nine destinations, six experiences, sample testimonials and three
+ * Postcards, sets the front page and posts page, and imports the draft photography.
  * Safe to run twice: anything that already exists (matched by slug) is skipped.
  *
  * @package ks-private-travel
@@ -25,7 +25,7 @@ add_action(
 					$log = kspt_import_starter_content();
 					echo '<div class="notice notice-success"><p>' . esc_html__( 'Done.', 'ks-private-travel' ) . '</p><ul><li>' . implode( '</li><li>', array_map( 'esc_html', $log ) ) . '</li></ul></div>';
 				}
-				echo '<p>' . esc_html__( 'Creates the draft pages, destinations, experiences and Personal Escapes with placeholder copy and free-licence photography. Existing items with the same slug are left alone.', 'ks-private-travel' ) . '</p>';
+				echo '<p>' . esc_html__( 'Creates the draft pages, destinations, experiences and Postcards with placeholder copy and free-licence photography. Existing items with the same slug are left alone.', 'ks-private-travel' ) . '</p>';
 				echo '<form method="post">';
 				wp_nonce_field( 'kspt_import' );
 				submit_button( __( 'Import starter content', 'ks-private-travel' ), 'primary', 'kspt_import' );
@@ -78,7 +78,7 @@ function kspt_set_photo( $post_id, $photo ) {
 }
 
 /**
- * Placeholder long-form body for a destination, experience or escape.
+ * Placeholder long-form body for a destination, experience or postcard.
  *
  * @param string $title Title.
  * @param string $lede  Opening paragraph.
@@ -111,7 +111,7 @@ function kspt_import_starter_content() {
 	$log  = array();
 
 	update_option( 'blogname', 'Katherine Scott' );
-	update_option( 'blogdescription', 'Private Travel' );
+	update_option( 'blogdescription', 'Travel Collection' );
 	if ( ! get_option( 'permalink_structure' ) ) {
 		update_option( 'permalink_structure', '/%postname%/' );
 	}
@@ -154,7 +154,7 @@ function kspt_import_starter_content() {
 	}
 	update_option( 'show_on_front', 'page' );
 	update_option( 'page_on_front', $ids['home'] );
-	update_option( 'page_for_posts', $ids['personal-escapes'] );
+	update_option( 'page_for_posts', $ids['postcards'] );
 
 	// Destinations and experiences.
 	foreach ( array( 'ks_destination' => $data['destinations'], 'ks_experience' => $data['experiences'] ) as $type => $items ) {
@@ -185,7 +185,7 @@ function kspt_import_starter_content() {
 		}
 	}
 
-	// Personal Escapes (blog posts).
+	// Postcards (blog posts).
 	foreach ( $data['posts'] as $post ) {
 		list( $title, $excerpt, $when, $photo ) = $post;
 		if ( get_page_by_path( sanitize_title( $title ), OBJECT, 'post' ) ) {
@@ -202,7 +202,24 @@ function kspt_import_starter_content() {
 			)
 		);
 		kspt_set_photo( $id, $photo );
-		$log[] = "Created escape {$title}";
+		$log[] = "Created postcard {$title}";
+	}
+
+	// Sample testimonials (only if none exist yet).
+	if ( ! get_posts( array( 'post_type' => 'ks_testimonial', 'numberposts' => 1, 'post_status' => 'any' ) ) ) {
+		foreach ( $data['testimonials'] as $order => $t ) {
+			wp_insert_post(
+				array(
+					'post_type'    => 'ks_testimonial',
+					'post_status'  => 'publish',
+					'post_title'   => $t[0],
+					'post_content' => $t[1],
+					'post_excerpt' => $t[2],
+					'menu_order'   => $order,
+				)
+			);
+		}
+		$log[] = 'Created sample testimonials';
 	}
 
 	// Remove WordPress's sample content if untouched.

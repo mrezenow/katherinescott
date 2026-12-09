@@ -1,4 +1,4 @@
-/* Katherine Scott Private Travel: component styles that theme.json cannot express. */
+/* Katherine Scott Travel Collection: component styles that theme.json cannot express. */
 
 :root {
 	--ks-ease: cubic-bezier(.2, .7, .2, 1);
@@ -10,32 +10,57 @@ h1, h2, h3 { text-wrap: balance; }
 p { text-wrap: pretty; }
 :focus-visible { outline: 2px solid var(--wp--preset--color--gold); outline-offset: 3px; }
 .ks-main { margin-block: 0 !important; }
+.has-text-align-center { text-align: center; }
 .wp-site-blocks > * + * { margin-block-start: 0; }
 
-/* Brand lockup */
-.ks-brand { align-items: center; }
-.ks-monogram { margin: 0; }
+/* Brand lockup: KS monogram in line with the name, tagline beneath the name */
+.ks-brand { display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto; column-gap: .85rem; align-items: center; }
+.ks-brand .ks-monogram { grid-row: 1; grid-column: 1; margin: 0; }
+.ks-brand .ks-wordmark { grid-row: 1; grid-column: 2; margin: 0; }
+.ks-brand .ks-tagline { grid-row: 2; grid-column: 2; margin: .2rem 0 0; }
 .ks-monogram a {
 	display: grid; place-items: center;
-	width: 3.5rem; height: 3.5rem; border-radius: 50%;
+	width: 2.6rem; height: 2.6rem; border-radius: 50%;
 	border: 1px solid var(--wp--preset--color--gold);
-	box-shadow: inset 0 0 0 4px var(--wp--preset--color--slate), inset 0 0 0 5px var(--ks-line);
+	box-shadow: inset 0 0 0 3px var(--wp--preset--color--white), inset 0 0 0 4px var(--ks-line);
 	font-family: var(--wp--preset--font-family--display);
-	font-size: 1.35rem; font-weight: 500; letter-spacing: .06em;
-	color: var(--wp--preset--color--gold-light); text-decoration: none;
+	font-size: 1rem; font-weight: 500; letter-spacing: .06em; line-height: 1;
+	color: var(--wp--preset--color--slate); text-decoration: none;
 }
-.ks-footer .ks-monogram a { box-shadow: inset 0 0 0 4px var(--wp--preset--color--slate-deep), inset 0 0 0 5px var(--ks-line); }
-.ks-wordmark { margin: 0; font-family: var(--wp--preset--font-family--display); font-size: 1.45rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; line-height: 1.1; }
-.ks-wordmark a { color: var(--wp--preset--color--gold-light); text-decoration: none; }
-.ks-tagline { margin: 0; font-size: .75rem; letter-spacing: .32em; text-transform: uppercase; color: var(--wp--preset--color--white); opacity: .9; }
+.ks-wordmark { font-family: var(--wp--preset--font-family--display); font-size: 1.5rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; line-height: 1; white-space: nowrap; }
+.ks-wordmark a { color: var(--wp--preset--color--slate); text-decoration: none; }
+.ks-tagline { font-size: .66rem; font-weight: 400; letter-spacing: .42em; text-transform: uppercase; color: #9a7a45; line-height: 1; white-space: nowrap; }
 
-/* Header + navigation */
-.ks-header { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid rgba(255,255,255,.08); }
+/* Footer lockup sits on slate */
+.ks-footer .ks-monogram a { color: var(--wp--preset--color--gold-light); box-shadow: inset 0 0 0 3px var(--wp--preset--color--slate-deep), inset 0 0 0 4px var(--ks-line); }
+.ks-footer .ks-wordmark a { color: var(--wp--preset--color--gold-light); }
+.ks-footer .ks-tagline { color: var(--wp--preset--color--sand); }
+
+/* Header: white, edged top and bottom in slate and gold */
+.ks-header { position: sticky; top: 0; z-index: 50; border-top: 6px solid var(--wp--preset--color--slate); box-shadow: inset 0 -1px 0 var(--ks-line); padding-block: 1rem; }
 .admin-bar .ks-header { top: 32px; }
-.ks-nav a { color: var(--wp--preset--color--white); text-decoration: none; padding-block: .35rem; background: linear-gradient(var(--wp--preset--color--gold-light), var(--wp--preset--color--gold-light)) left bottom / 0 1px no-repeat; transition: background-size .35s var(--ks-ease), color .2s; }
-.ks-nav a:hover, .ks-nav .current-menu-item > a, .ks-nav a[aria-current="page"] { background-size: 100% 1px; color: var(--wp--preset--color--gold-light); }
-.ks-header .wp-block-button__link { padding: .7rem 1.3rem; }
-@media (max-width: 781px) { .ks-header .ks-header-cta { display: none; } .ks-wordmark { font-size: 1.15rem; } .ks-tagline { letter-spacing: .24em; } .ks-monogram a { width: 3rem; height: 3rem; font-size: 1.1rem; } }
+.ks-nav-wrap { gap: 2.25rem; align-items: center; }
+.ks-nav { gap: clamp(1.1rem, 2vw, 2rem) !important; font-size: .8rem !important; letter-spacing: .16em !important; text-transform: uppercase; }
+.ks-nav a { color: var(--wp--preset--color--slate); text-decoration: none; padding-block: .35rem; background: linear-gradient(var(--wp--preset--color--gold), var(--wp--preset--color--gold)) left bottom / 0 1px no-repeat; transition: background-size .35s var(--ks-ease), color .2s; }
+.ks-nav a:hover, .ks-nav .current-menu-item > a, .ks-nav a[aria-current="page"] { background-size: 100% 1px; color: #9a7a45; }
+.ks-header-cta { padding-left: 2.25rem; border-left: 1px solid var(--ks-line); }
+.ks-btn-slate .wp-block-button__link { background: var(--wp--preset--color--slate); color: var(--wp--preset--color--gold-light); padding: .75rem 1.5rem; font-size: .78rem; letter-spacing: .18em; text-transform: uppercase; }
+.ks-btn-slate .wp-block-button__link:hover { background: var(--wp--preset--color--gold); color: var(--wp--preset--color--slate-deep); }
+.ks-nav .wp-block-navigation__responsive-container-open, .ks-nav .wp-block-navigation__responsive-container-close { color: var(--wp--preset--color--slate); }
+.ks-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container { gap: 1.5rem; font-size: 1rem; }
+@media (min-width: 600px) { .ks-nav .ks-nav-contact, .ks-nav .ks-nav-home { display: none; } }
+.ks-btn-slate .wp-block-button__link { white-space: nowrap; }
+@media (max-width: 1180px) { .ks-nav-wrap { gap: 1.5rem; } .ks-header-cta { padding-left: 1.5rem; } .ks-wordmark { font-size: 1.3rem; letter-spacing: .12em; } }
+@media (max-width: 1020px) { .ks-nav { font-size: .72rem !important; letter-spacing: .1em !important; gap: 1rem !important; } }
+@media (max-width: 599px) {
+	.ks-header-cta { padding-left: 0; border-left: 0; order: -1; }
+	.ks-btn-slate .wp-block-button__link { padding: .6rem .9rem; font-size: .7rem; }
+	.ks-nav-wrap { gap: .75rem; }
+	.ks-wordmark { font-size: 1.02rem; letter-spacing: .1em; }
+	.ks-tagline { font-size: .56rem; letter-spacing: .3em; }
+	.ks-monogram a { width: 2.2rem; height: 2.2rem; font-size: .85rem; }
+	.ks-brand { column-gap: .6rem; }
+}
 
 /* Buttons */
 .wp-block-button.is-style-outline > .wp-block-button__link { background: transparent; border: 1px solid var(--wp--preset--color--gold-light); color: var(--wp--preset--color--gold-light); }
@@ -152,3 +177,27 @@ p { text-wrap: pretty; }
 /* Pagination */
 .wp-block-query-pagination { margin-top: var(--wp--preset--spacing--50); gap: 1rem; }
 .wp-block-query-pagination a { text-decoration: none; }
+
+/* Testimonials carousel */
+.ks-carousel { margin-top: var(--wp--preset--spacing--50); }
+.ks-carousel__track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; outline: none; }
+.ks-carousel__track::-webkit-scrollbar { display: none; }
+.ks-carousel__track:focus-visible { outline: 1px solid var(--ks-line); outline-offset: 8px; }
+.ks-quote { flex: 0 0 100%; min-width: 0; scroll-snap-align: center; margin: 0; padding: 0 clamp(0rem, 4vw, 3rem); text-align: center; box-sizing: border-box; }
+.ks-quote__stars { color: var(--wp--preset--color--gold); letter-spacing: .35em; font-size: .85rem; margin-bottom: 1.25rem; }
+.ks-quote blockquote { margin: 0; padding: 0; border: 0; }
+.ks-quote blockquote p { font-family: var(--wp--preset--font-family--display); font-style: italic; font-weight: 400; font-size: clamp(1.4rem, 2.6vw, 2rem); line-height: 1.45; color: var(--wp--preset--color--slate); margin: 0; }
+.ks-quote blockquote p::before { content: "\201C"; } .ks-quote blockquote p::after { content: "\201D"; }
+.ks-quote figcaption { margin-top: 1.75rem; display: flex; flex-direction: column; align-items: center; gap: .3rem; }
+.ks-quote__name { font-size: .78rem; letter-spacing: .22em; text-transform: uppercase; color: var(--wp--preset--color--slate); }
+.ks-quote__name a { color: inherit; text-decoration: none; }
+.ks-quote__trip { font-size: .9rem; color: var(--wp--preset--color--muted); }
+.ks-quote__source, .ks-reviews-link a { display: inline-flex; align-items: center; gap: .4rem; font-size: .78rem; color: var(--wp--preset--color--muted); }
+.ks-quote__source svg, .ks-reviews-link svg { width: .9rem; height: .9rem; }
+.ks-carousel__controls { display: flex; justify-content: center; align-items: center; gap: 1.5rem; margin-top: 2.25rem; }
+.ks-carousel__prev, .ks-carousel__next { width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 1px solid var(--ks-line); background: transparent; color: var(--wp--preset--color--slate); cursor: pointer; font-size: 1rem; transition: background .25s, color .25s; }
+.ks-carousel__prev:hover, .ks-carousel__next:hover { background: var(--wp--preset--color--slate); color: var(--wp--preset--color--gold-light); }
+.ks-carousel__dots { display: flex; gap: .55rem; }
+.ks-carousel__dots button { width: .5rem; height: .5rem; padding: 0; border-radius: 50%; border: 1px solid var(--wp--preset--color--gold); background: transparent; cursor: pointer; }
+.ks-carousel__dots button[aria-current="true"] { background: var(--wp--preset--color--gold); }
+.ks-reviews-link { text-align: center; margin-top: 1.5rem; }
