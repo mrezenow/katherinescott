@@ -1,0 +1,35 @@
+<?php
+/**
+ * Plugin Name:       KS Private Travel
+ * Description:       Destinations, experiences, the enquiry form, social links and search-engine structured data for Katherine Scott Private Travel. Kept separate from the theme so content survives a redesign.
+ * Version:           0.1.0
+ * Requires at least: 6.5
+ * Requires PHP:      7.4
+ * Author:            Katherine Scott Private Travel
+ * License:           GPL-2.0-or-later
+ * Text Domain:       ks-private-travel
+ *
+ * @package ks-private-travel
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+define( 'KSPT_FILE', __FILE__ );
+define( 'KSPT_DIR', plugin_dir_path( __FILE__ ) );
+
+require_once KSPT_DIR . 'includes/settings.php';
+require_once KSPT_DIR . 'includes/content-types.php';
+require_once KSPT_DIR . 'includes/external-images.php';
+require_once KSPT_DIR . 'includes/shortcodes.php';
+require_once KSPT_DIR . 'includes/enquiries.php';
+require_once KSPT_DIR . 'includes/seo.php';
+require_once KSPT_DIR . 'includes/starter-content.php';
+
+register_activation_hook(
+	__FILE__,
+	function () {
+		kspt_register_content_types();
+		flush_rewrite_rules();
+	}
+);
+register_deactivation_hook( __FILE__, 'flush_rewrite_rules' );

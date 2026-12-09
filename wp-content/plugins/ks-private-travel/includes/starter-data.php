@@ -1,0 +1,62 @@
+<?php
+/**
+ * Draft content and photography for the first build.
+ *
+ * Every photo is from Unsplash under the Unsplash License (free for commercial use,
+ * attribution appreciated but not required). Copy is placeholder for Katherine to
+ * rewrite in her own voice.
+ *
+ * Photo tuple: [ Unsplash file id, Unsplash page slug, photographer, alt text ].
+ *
+ * @package ks-private-travel
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+return array(
+	'regions'      => array( 'Europe', 'Indian Ocean', 'Africa', 'Asia', 'South Pacific', 'The Americas' ),
+
+	'pages'        => array(
+		'home'             => array( 'Home', 'katherine-scott/home', '', 'Thoughtfully planned luxury holidays, shaped entirely around you, from a travel specialist with thirty years in the industry.', array( 'photo-1612698093158-e07ac200d44e', 'colorful-buildings-on-amalfi-cliffside-1zkHXas1GIo', 'Tom Podmore', 'Colourful houses on the Amalfi cliffside above the sea' ) ),
+		'about-me'         => array( 'About Me', 'katherine-scott/about-page', 'page-hero', 'Thirty years in luxury travel, and the reason I now plan every journey personally.', array( 'photo-1596142332133-327e2a0ff006', 'vineyard-rows-on-tuscan-hillside-pnigODapPek', 'Johny Goerend', 'Vineyard rows on a Tuscan hillside' ) ),
+		'experiences'      => array( 'Experiences', 'katherine-scott/experiences-page', 'page-hero', 'Honeymoons, family safaris, private yachts and grand rail journeys, each designed around how you want to feel.', array( 'photo-1561501900-3701fa6a0864', 'building-with-infinity-pool-MA82mPIZeGI', 'Roberto Nickson', 'Infinity pool at a hillside hotel' ) ),
+		'destinations'     => array( 'Destinations', 'katherine-scott/destinations-page', 'page-hero', 'The places I know best, and the hotels, guides and quiet corners that make them special.', array( 'photo-1533656338503-b22f63e96cd8', 'landscape-photo-of-village-houses-near-ocean-kAE6Kd7W2UA', 'silvia trigo', 'Village houses stepping down to the sea on the Amalfi Coast' ) ),
+		'personal-escapes' => array( 'Personal Escapes', '', '', 'Journeys I have taken, hotels I have stayed in and the small details that make a holiday unforgettable.', null ),
+		'contact'          => array( 'Contact', 'katherine-scott/contact-page', 'page-hero', 'Start planning your next holiday with Katherine Scott. Share a few details and I will be in touch personally.', array( 'photo-1582719508461-905c673771fd', 'brown-wooden-lounge-chairs-on-brown-wooden-dock-during-daytime-xEaAoizNFV8', 'Sasha Kaunas', 'Wooden loungers on a dock above clear water' ) ),
+	),
+
+	'destinations' => array(
+		array( 'Amalfi Coast', 'Europe', 'Lemon groves, cliffside villas and a private boat to the grottoes before the crowds arrive.', array( 'photo-1583844056361-4418a8f2a985', 'positano-village-on-amalfi-coast-PkWac9CLWVA', 'Sebastian Leonhardt', 'Positano rising above the sea on the Amalfi Coast' ) ),
+		array( 'The Maldives', 'Indian Ocean', 'Overwater villas, house reefs and the art of choosing the right island for you.', array( 'photo-1590523277543-a94d2e4eb00b', 'brown-wooden-cottage-on-blue-body-of-water-during-daytime-k9Zeq6EH_bk', 'Mike Swigunski', 'Overwater villa above a turquoise Maldives lagoon' ) ),
+		array( 'East Africa', 'Africa', 'Private conservancies in Kenya and Tanzania, with guides who have tracked the same prides for decades.', array( 'photo-1557050543-4d5f4e07ef46', 'elephant-walking-during-daytime-QJbyG6O0ick', 'Nam Anh', 'Elephant walking across the savannah' ) ),
+		array( 'Japan', 'Asia', 'Ryokan stays, private tea ceremonies and the bullet train to Mount Fuji, at a gentler pace.', array( 'photo-1526481280693-3bfa7568e0f3', 'mount-fuji-japan-N4DbvTUDikw', 'David Edelstein', 'Pagoda framed by Mount Fuji in Japan' ) ),
+		array( 'Santorini', 'Europe', 'Caldera-view suites, sunset sailing and island-hopping to quieter Cycladic neighbours.', array( 'photo-1580502304784-8985b7eb7260', 'white-buildings-on-oia-cliffside-6N2mSJsKTtA', 'James Ting', 'White buildings on the Oia cliffside in Santorini' ) ),
+		array( 'French Polynesia', 'South Pacific', 'Bora Bora, Moorea and the Tuamotus: lagoons so clear the boats appear to float.', array( 'photo-1706461168280-da6986cd91ec', 'an-aerial-view-of-a-tropical-island-in-the-middle-of-the-ocean-pdjx5z2fpr0', 'Fabien BELLANGER', 'Aerial view of a tropical island ringed by lagoon' ) ),
+		array( 'Lake Como', 'Europe', 'Grand villas, private launches and long lunches on the water.', array( 'photo-1664433451451-11337deef597', 'a-small-island-with-villa-del-balbianello-on-it-32oHXq6phvA', 'Stanislav Gulei', 'Villa del Balbianello on its promontory on Lake Como' ) ),
+		array( 'Tuscany', 'Europe', 'Restored farmhouses, private cellar visits and the back roads between hill towns.', array( 'photo-1518098268026-4e89f1a2cd8e', 'winding-road-in-tuscany-hills-r9RW20TrQ0Y', 'Luca Micheli', 'Cypress-lined road winding through the Tuscan hills' ) ),
+		array( 'Patagonia', 'The Americas', 'Glaciers, granite towers and design-led lodges at the end of the world.', array( 'photo-1558517286-8a9cb0b8c793', 'landscape-photography-of-mountain-near-body-of-water-H3oXiq7_bII', 'Snowscat', 'Mountains rising above a lake in Patagonia' ) ),
+	),
+
+	'experiences'  => array(
+		array( 'Honeymoons & Celebrations', 'Milestones deserve more than a nice hotel. Surprise dinners, private islands and moments planned to the minute.', array( 'photo-1738762932370-468a90e0ff68', 'the-water-is-crystal-blue-and-clear-and-there-are-huts-in-the-water-oSIoto5nhqU', 'Roméo A.', 'Overwater bungalows in a crystal-clear lagoon' ) ),
+		array( 'Family Safaris & Adventures', 'Holidays that work for every generation, with guides who know how to keep children spellbound.', array( 'photo-1581852017103-68ac65514cf7', 'brown-elephant-on-green-grass-field-during-daytime-P7L5011nD5s', 'Wolfgang Hasselmann', 'Elephant on green grassland' ) ),
+		array( 'Yachts & Private Charters', 'Crewed yachts and gulets along the Amalfi Coast, the Greek islands and beyond.', array( 'photo-1781872324499-e51350ed640e', 'a-luxurious-white-yacht-moored-in-a-scenic-bay-VkplOkPf59g', 'Michal Vrba', 'White motor yacht moored in a scenic bay' ) ),
+		array( 'Villas & Private Homes', 'Fully staffed villas and exclusive-use estates for families and friends who want space together.', array( 'photo-1622015663319-e97e697503ee', 'white-concrete-building-under-blue-sky-during-daytime-BP1Ze0qcp-c', 'VJ Von Art', 'White villa with pool under a blue sky' ) ),
+		array( 'Grand Rail Journeys', 'Slow travel at its most glamorous, from the Alps to the African bush.', array( 'photo-1524053416559-e97f3122abac', 'fine-dining-inside-train-VVMegz6DWpM', 'Jennifer Latuperisa-Andresen', 'Table laid for fine dining inside a luxury train' ) ),
+		array( 'Private Aviation', 'Multi-centre journeys made effortless with private jets and seaplane transfers.', array( 'photo-1474302770737-173ee21bab63', 'private-jet-on-tarmac-at-sunset-6w_dYdazo20', 'Chris Leipelt', 'Private jet on the tarmac at sunset' ) ),
+	),
+
+	'posts'        => array(
+		array( 'Chasing the northern lights in comfort', 'Placeholder escape: a winter journey to the Arctic, where glass-roofed lodges mean the aurora comes to you.', '-20 days', array( 'photo-1483347756197-71ef80e95f73', 'silhouette-of-trees-near-aurora-borealis-at-night-62V7ntlKgL8', 'Vincent Guth', 'Aurora borealis glowing above silhouetted trees' ) ),
+		array( 'Kyoto in the quiet season', 'Placeholder escape: why late autumn, after the crowds and before the cold, is the loveliest time to see Kyoto.', '-9 days', array( 'photo-1545569341-9eb8b30979d9', 'pagoda-surrounded-by-trees-E_eWwM29wfU', 'Su San Lee', 'Pagoda surrounded by autumn trees in Kyoto' ) ),
+		array( 'Venice, after the day-trippers leave', 'Placeholder escape: the hour when Venice falls quiet, and the hotels that let you enjoy it.', '-2 days', array( 'photo-1514890547357-a9ee288728e0', 'venice-italy-during-daytime-RKsLQoSnuTc', 'Henrique Ferreira', 'Gondolas on the Grand Canal in Venice' ) ),
+	),
+
+	// Hotlinked in theme patterns; listed here so CREDITS.md is complete.
+	'theme_photos' => array(
+		array( 'photo-1586611292717-f828b167408c', 'brown-wooden-lounge-chairs-near-body-of-water-during-daytime-oyxsG2Lh_uA', 'Yuliya Pankevich', 'Home: introduction' ),
+		array( 'photo-1586974726316-c6302de6a160', 'white-concrete-building-near-body-of-water-during-daytime-ZAPIBe5pbx0', 'Lewis J Goetz', 'Enquiry band' ),
+		array( 'photo-1543489822-c49534f3271f', 'infinity-pool-overlooking-blue-bay-XtnNrQYC7ts', 'big.tiny.belly', 'Personal Escapes header' ),
+		array( 'photo-1559339352-11d035aa65de', 'a-restaurant-with-a-view-of-the-water-YYZU0Lo1uXE', 'Albert', 'About Me: portrait placeholder' ),
+	),
+);

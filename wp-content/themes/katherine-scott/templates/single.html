@@ -1,0 +1,49 @@
+<!-- wp:template-part {"slug":"header","tagName":"div"} /-->
+<!-- wp:group {"tagName":"main","className":"ks-main","layout":{"type":"constrained"}} -->
+<main class="wp-block-group ks-main">
+<!-- wp:cover {"useFeaturedImage":true,"dimRatio":45,"overlayColor":"slate-deep","minHeight":70,"minHeightUnit":"vh","contentPosition":"bottom left","isDark":true,"align":"full","className":"ks-page-hero","layout":{"type":"constrained","contentSize":"1240px"}} -->
+<div class="wp-block-cover alignfull is-dark has-custom-content-position is-position-bottom-left ks-page-hero" style="min-height:70vh"><span aria-hidden="true" class="wp-block-cover__background has-slate-deep-background-color has-background-dim-40 has-background-dim"></span><div class="wp-block-cover__inner-container">
+<!-- wp:group {"className":"ks-hero-copy","layout":{"type":"default"}} -->
+<div class="wp-block-group ks-hero-copy">
+<!-- wp:paragraph {"className":"ks-eyebrow"} -->
+<p class="ks-eyebrow"><a href="/personal-escapes/">Personal Escapes</a></p>
+<!-- /wp:paragraph -->
+<!-- wp:post-title {"level":1,"textColor":"white","fontSize":"xx-large"} /-->
+<!-- wp:post-date {"textColor":"sand"} /-->
+</div>
+<!-- /wp:group -->
+</div></div>
+<!-- /wp:cover -->
+<!-- wp:post-content {"layout":{"type":"constrained"},"className":"ks-article","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|50"}}}} /-->
+<!-- wp:group {"className":"ks-author-note","backgroundColor":"sand","style":{"spacing":{"padding":{"top":"var:preset|spacing|40","bottom":"var:preset|spacing|40","left":"var:preset|spacing|40","right":"var:preset|spacing|40"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group ks-author-note has-sand-background-color has-background" style="padding:var(--wp--preset--spacing--40)">
+<!-- wp:paragraph {"fontSize":"small"} -->
+<p class="has-small-font-size"><strong>Written by Katherine Scott.</strong> Katherine has spent thirty years designing luxury holidays and now plans every journey personally. <a href="/contact/">Ask her about a trip like this</a>.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"align":"wide","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
+<!-- wp:heading {"textAlign":"center"} -->
+<h2 class="wp-block-heading has-text-align-center">More personal escapes</h2>
+<!-- /wp:heading -->
+<!-- wp:query {"queryId":12,"query":{"perPage":3,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":false,"exclude":[]}} -->
+<div class="wp-block-query">
+<!-- wp:post-template {"layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"18rem"},"style":{"spacing":{"blockGap":"var:preset|spacing|50"}}} -->
+<!-- wp:group {"className":"ks-card","layout":{"type":"default"}} -->
+<div class="wp-block-group ks-card">
+<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"3/2","sizeSlug":"large"} /-->
+<!-- wp:post-date {"className":"ks-meta"} /-->
+<!-- wp:post-title {"level":3,"isLink":true,"fontSize":"x-large"} /-->
+<!-- wp:post-excerpt {"moreText":"Read the escape","excerptLength":26,"fontSize":"small"} /-->
+</div>
+<!-- /wp:group -->
+<!-- /wp:post-template -->
+</div>
+<!-- /wp:query -->
+</div>
+<!-- /wp:group -->
+</main>
+<!-- /wp:group -->
+<!-- wp:template-part {"slug":"enquire-band","tagName":"div"} /-->
+<!-- wp:template-part {"slug":"footer","tagName":"div"} /-->

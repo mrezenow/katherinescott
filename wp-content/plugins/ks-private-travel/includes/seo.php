@@ -1,0 +1,316 @@
+<?php
+/**
+ * Search and AI-search essentials.
+ *
+ * 1. schema.org JSON-LD on every page: TravelAgency + WebSite site-wide, Person on
+ *    About Me, BlogPosting on Personal Escapes, TouristDestination / TouristTrip on
+ *    destinations and experiences, FAQPage from the Contact page FAQ, BreadcrumbList.
+ * 2. Meta description, Open Graph and Twitter tags, but only when no SEO plugin
+ *    (Yoast, Rank Math, SEOPress, AIOSEO) is active, so nothing is duplicated.
+ *
+ * @package ks-private-travel
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Is a dedicated SEO plugin handling meta tags?
+ */
+function kspt_seo_plugin_active() {
+	return defined( 'WPSEO_VERSION' ) || defined( 'RANK_MATH_VERSION' ) || defined( 'SEOPRESS_VERSION' ) || defined( 'AIOSEO_VERSION' );
+}
+
+/**
+ * Best plain-text description for the current view.
+ */
+function kspt_description() {
+	if ( is_singular() ) {
+		$post = get_queried_object();
+		$text = has_excerpt( $post ) ? $post->post_excerpt : wp_strip_all_tags( strip_shortcodes( $post->post_content ) );
+		if ( is_front_page() && ! has_excerpt( $post ) ) {
+			$text = get_bloginfo( 'description' );
+		}
+	} elseif ( is_home() ) {
+		$page = get_option( 'page_for_posts' );
+		$text = $page ? get_the_excerpt( $page ) : get_bloginfo( 'description' );
+	} else {
+		$text = get_bloginfo( 'description' );
+	}
+	return wp_trim_words( trim( preg_replace( '/\s+/', ' ', (string) $text ) ), 30, '…' );
+}
+
+/**
+ * Best share image URL for the current view.
+ */
+function kspt_share_image() {
+	$id = is_singular() ? get_queried_object_id() : ( is_home() ? (int) get_option( 'page_for_posts' ) : (int) get_option( 'page_on_front' ) );
+	$url = $id ? get_the_post_thumbnail_url( $id, 'large' ) : '';
+	return $url ? $url : '';
+}
+
+/**
+ * The agency node, referenced from everywhere else by @id.
+ */
+function kspt_agency_node() {
+	$home = home_url( '/' );
+	$node = array(
+		'@type'       => 'TravelAgency',
+		'@id'         => $home . '#agency',
+		'name'        => trim( get_bloginfo( 'name' ) . ' ' . get_bloginfo( 'description' ) ),
+		'url'         => $home,
+		'description' => 'Luxury, tailor-made holidays designed personally by Katherine Scott, drawing on thirty years in the travel industry. Enquiry-led: every journey begins with a conversation.',
+		'founder'     => array( '@id' => $home . '#katherine' ),
+		'priceRange'  => '£££',
+		'knowsAbout'  => array( 'Luxury travel', 'Tailor-made holidays', 'Honeymoons', 'Safari', 'Villa holidays', 'Luxury cruises' ),
+	);
+	if ( kspt_opt( 'phone' ) ) {
+		$node['telephone'] = kspt_opt( 'phone' );
+	}
+	if ( kspt_opt( 'email' ) ) {
+		$node['email'] = kspt_opt( 'email' );
+	}
+	$address = array_filter(
+		array(
+			'@type'           => 'PostalAddress',
+			'addressLocality' => kspt_opt( 'locality' ),
+			'addressRegion'   => kspt_opt( 'region' ),
+			'addressCountry'  => kspt_opt( 'country' ),
+		)
+	);
+	if ( count( $address ) > 1 ) {
+		$node['address'] = $address;
+	}
+	if ( kspt_opt( 'country' ) ) {
+		$node['areaServed'] = kspt_opt( 'country' );
+	}
+	if ( has_site_icon() ) {
+		$node['logo'] = get_site_icon_url( 512 );
+	}
+	$img = kspt_share_image();
+	if ( $img ) {
+		$node['image'] = $img;
+	}
+	$same = array_values( kspt_social_profiles() );
+	if ( $same ) {
+		$node['sameAs'] = $same;
+	}
+	return $node;
+}
+
+/**
+ * Katherine as a Person.
+ */
+function kspt_person_node() {
+	$home = home_url( '/' );
+	$node = array(
+		'@type'      => 'Person',
+		'@id'        => $home . '#katherine',
+		'name'       => 'Katherine Scott',
+		'jobTitle'   => 'Founder and luxury travel specialist',
+		'worksFor'   => array( '@id' => $home . '#agency' ),
+		'url'        => home_url( '/about-me/' ),
+		'knowsAbout' => array( 'Luxury travel', 'Tailor-made itineraries', 'Destination expertise' ),
+	);
+	$same = array_values( array_intersect_key( kspt_social_profiles(), array_flip( array( 'linkedin', 'instagram' ) ) ) );
+	if ( $same ) {
+		$node['sameAs'] = $same;
+	}
+	return $node;
+}
+
+/**
+ * Build the @graph for the current request.
+ */
+function kspt_graph() {
+	$home  = home_url( '/' );
+	$graph = array(
+		kspt_agency_node(),
+		kspt_person_node(),
+		array(
+			'@type'      => 'WebSite',
+			'@id'        => $home . '#website',
+			'url'        => $home,
+			'name'       => trim( get_bloginfo( 'name' ) . ' ' . get_bloginfo( 'description' ) ),
+			'publisher'  => array( '@id' => $home . '#agency' ),
+			'inLanguage' => get_bloginfo( 'language' ),
+		),
+	);
+
+	if ( ! is_singular() ) {
+		return $graph;
+	}
+
+	$post  = get_queried_object();
+	$url   = get_permalink( $post );
+	$image = get_the_post_thumbnail_url( $post, 'large' );
+	$desc  = kspt_description();
+	$crumb = array( array( 'Home', $home ) );
+
+	if ( 'post' === $post->post_type ) {
+		$escapes = (int) get_option( 'page_for_posts' );
+		if ( $escapes ) {
+			$crumb[] = array( get_the_title( $escapes ), get_permalink( $escapes ) );
+		}
+		$graph[] = array_filter(
+			array(
+				'@type'            => 'BlogPosting',
+				'@id'              => $url . '#article',
+				'headline'         => get_the_title( $post ),
+				'description'      => $desc,
+				'image'            => $image,
+				'datePublished'    => get_the_date( 'c', $post ),
+				'dateModified'     => get_the_modified_date( 'c', $post ),
+				'author'           => array( '@id' => $home . '#katherine' ),
+				'publisher'        => array( '@id' => $home . '#agency' ),
+				'mainEntityOfPage' => $url,
+				'inLanguage'       => get_bloginfo( 'language' ),
+			)
+		);
+	} elseif ( 'ks_destination' === $post->post_type ) {
+		$crumb[] = array( 'Destinations', home_url( '/destinations/' ) );
+		$graph[] = array_filter(
+			array(
+				'@type'       => 'TouristDestination',
+				'@id'         => $url . '#destination',
+				'name'        => get_the_title( $post ),
+				'description' => $desc,
+				'image'       => $image,
+				'url'         => $url,
+				'provider'    => array( '@id' => $home . '#agency' ),
+			)
+		);
+	} elseif ( 'ks_experience' === $post->post_type ) {
+		$crumb[] = array( 'Experiences', home_url( '/experiences/' ) );
+		$graph[] = array_filter(
+			array(
+				'@type'       => 'TouristTrip',
+				'@id'         => $url . '#trip',
+				'name'        => get_the_title( $post ),
+				'description' => $desc,
+				'image'       => $image,
+				'url'         => $url,
+				'provider'    => array( '@id' => $home . '#agency' ),
+			)
+		);
+	} elseif ( 'page' === $post->post_type && 'about-me' === $post->post_name ) {
+		$graph[] = array(
+			'@type'      => 'AboutPage',
+			'@id'        => $url . '#webpage',
+			'url'        => $url,
+			'name'       => get_the_title( $post ),
+			'mainEntity' => array( '@id' => $home . '#katherine' ),
+		);
+	} elseif ( 'page' === $post->post_type && 'contact' === $post->post_name ) {
+		$graph[] = array(
+			'@type'  => 'ContactPage',
+			'@id'    => $url . '#webpage',
+			'url'    => $url,
+			'name'   => get_the_title( $post ),
+			'about'  => array( '@id' => $home . '#agency' ),
+		);
+		$faq = kspt_faq_from_blocks( $post->post_content );
+		if ( $faq ) {
+			$graph[] = array(
+				'@type'      => 'FAQPage',
+				'@id'        => $url . '#faq',
+				'mainEntity' => $faq,
+			);
+		}
+	}
+
+	if ( ! is_front_page() ) {
+		$crumb[] = array( get_the_title( $post ), $url );
+		$items   = array();
+		foreach ( $crumb as $i => $c ) {
+			$items[] = array(
+				'@type'    => 'ListItem',
+				'position' => $i + 1,
+				'name'     => $c[0],
+				'item'     => $c[1],
+			);
+		}
+		$graph[] = array(
+			'@type'           => 'BreadcrumbList',
+			'@id'             => $url . '#breadcrumb',
+			'itemListElement' => $items,
+		);
+	}
+	return $graph;
+}
+
+/**
+ * Turn core/details blocks (class ks-faq) into FAQPage questions.
+ *
+ * @param string $content Post content.
+ * @return array
+ */
+function kspt_faq_from_blocks( $content ) {
+	$out = array();
+	foreach ( parse_blocks( $content ) as $block ) {
+		$stack = array( $block );
+		while ( $stack ) {
+			$b = array_pop( $stack );
+			if ( 'core/details' === $b['blockName'] && false !== strpos( $b['attrs']['className'] ?? '', 'ks-faq' ) ) {
+				if ( preg_match( '#<summary>(.*?)</summary>#s', $b['innerHTML'], $m ) ) {
+					$answer = '';
+					foreach ( $b['innerBlocks'] as $inner ) {
+						$answer .= render_block( $inner );
+					}
+					$out[] = array(
+						'@type'          => 'Question',
+						'name'           => wp_strip_all_tags( $m[1] ),
+						'acceptedAnswer' => array(
+							'@type' => 'Answer',
+							'text'  => trim( wp_strip_all_tags( $answer ) ),
+						),
+					);
+				}
+			}
+			foreach ( $b['innerBlocks'] as $inner ) {
+				$stack[] = $inner;
+			}
+		}
+	}
+	return $out;
+}
+
+add_action(
+	'wp_head',
+	function () {
+		$json = wp_json_encode(
+			array(
+				'@context' => 'https://schema.org',
+				'@graph'   => kspt_graph(),
+			),
+			JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG
+		);
+		echo "<script type=\"application/ld+json\">{$json}</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput
+
+		if ( kspt_seo_plugin_active() ) {
+			return;
+		}
+		$desc  = kspt_description();
+		$title = wp_get_document_title();
+		$img   = kspt_share_image();
+		$url   = is_singular() ? get_permalink() : home_url( add_query_arg( array() ) );
+		$tags  = array(
+			array( 'name', 'description', $desc ),
+			array( 'property', 'og:type', is_singular( 'post' ) ? 'article' : 'website' ),
+			array( 'property', 'og:site_name', get_bloginfo( 'name' ) ),
+			array( 'property', 'og:title', $title ),
+			array( 'property', 'og:description', $desc ),
+			array( 'property', 'og:url', $url ),
+			array( 'property', 'og:locale', str_replace( '-', '_', get_bloginfo( 'language' ) ) ),
+			array( 'name', 'twitter:card', $img ? 'summary_large_image' : 'summary' ),
+		);
+		if ( $img ) {
+			$tags[] = array( 'property', 'og:image', $img );
+		}
+		foreach ( $tags as $t ) {
+			if ( '' !== $t[2] ) {
+				printf( '<meta %s="%s" content="%s">' . "\n", esc_attr( $t[0] ), esc_attr( $t[1] ), esc_attr( $t[2] ) );
+			}
+		}
+	},
+	5
+);
