@@ -52,18 +52,30 @@ add_filter(
 		if ( $html || ! $src ) {
 			return $html;
 		}
+		$attr  = is_array( $attr ) ? $attr : array();
 		$alt   = get_post_meta( $post_id, '_ks_image_alt', true );
-		$style = is_array( $attr ) && ! empty( $attr['style'] ) ? $attr['style'] : '';
+		$class = isset( $attr['class'] ) ? $attr['class'] : '';
+		$cover = false !== strpos( $class, 'wp-block-cover__image-background' );
 		$set   = array();
-		foreach ( array( 600, 900, 1400 ) as $w ) {
+		foreach ( array( 600, 900, 1400, 2000 ) as $w ) {
 			$set[] = esc_url( add_query_arg( 'w', $w, $src ) ) . ' ' . $w . 'w';
 		}
+		$extra = '';
+		foreach ( $attr as $key => $val ) {
+			if ( 0 === strpos( $key, 'data-' ) ) {
+				$extra .= sprintf( ' %s="%s"', esc_attr( $key ), esc_attr( $val ) );
+			}
+		}
 		return sprintf(
-			'<img src="%1$s" srcset="%2$s" sizes="(max-width: 781px) 100vw, 33vw" alt="%3$s" style="%4$s" loading="lazy" decoding="async">',
-			esc_url( add_query_arg( 'w', 1200, $src ) ),
+			'<img src="%1$s" srcset="%2$s" sizes="%3$s" alt="%4$s" class="%5$s" style="%6$s"%7$s%8$s decoding="async">',
+			esc_url( add_query_arg( 'w', $cover ? 2000 : 1200, $src ) ),
 			esc_attr( implode( ', ', $set ) ),
+			$cover ? '100vw' : '(max-width: 781px) 100vw, 33vw',
 			esc_attr( $alt ),
-			esc_attr( $style )
+			esc_attr( $class ),
+			esc_attr( isset( $attr['style'] ) ? $attr['style'] : '' ),
+			$extra,
+			$cover ? ' fetchpriority="high"' : ' loading="lazy"'
 		);
 	},
 	10,
