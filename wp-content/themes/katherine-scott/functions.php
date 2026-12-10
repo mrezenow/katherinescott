@@ -25,6 +25,17 @@ add_action(
 	function () {
 		$ver = wp_get_theme()->get( 'Version' );
 		wp_enqueue_style( 'katherine-scott', get_theme_file_uri( 'assets/css/theme.css' ), array(), $ver );
+		// Keeps the mobile burger working if the Interactivity API module is blocked or rewritten.
+		wp_enqueue_script(
+			'katherine-scott-nav',
+			get_theme_file_uri( 'assets/js/nav-fallback.js' ),
+			array(),
+			$ver,
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
 	}
 );
 
