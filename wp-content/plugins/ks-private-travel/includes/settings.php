@@ -15,23 +15,24 @@ defined( 'ABSPATH' ) || exit;
  */
 function kspt_fields() {
 	return array(
-		'phone'           => array( __( 'Telephone', 'ks-private-travel' ), 'business', 'text' ),
-		'email'           => array( __( 'Public email', 'ks-private-travel' ), 'business', 'email' ),
-		'enquiry_to'      => array( __( 'Send enquiries to (defaults to admin email)', 'ks-private-travel' ), 'business', 'email' ),
-		'locality'        => array( __( 'Town / city', 'ks-private-travel' ), 'business', 'text' ),
-		'region'          => array( __( 'County / region', 'ks-private-travel' ), 'business', 'text' ),
-		'country'         => array( __( 'Country code (e.g. GB)', 'ks-private-travel' ), 'business', 'text' ),
-		'company_number'  => array( __( 'Company registration number', 'ks-private-travel' ), 'business', 'text' ),
-		'abta'            => array( __( 'ABTA number', 'ks-private-travel' ), 'business', 'text' ),
-		'atol'            => array( __( 'ATOL number', 'ks-private-travel' ), 'business', 'text' ),
-		'google_reviews'  => array( __( 'Google reviews link', 'ks-private-travel' ), 'social', 'url' ),
-		'instagram'       => array( 'Instagram', 'social', 'url' ),
-		'facebook'        => array( 'Facebook', 'social', 'url' ),
-		'linkedin'        => array( 'LinkedIn', 'social', 'url' ),
-		'pinterest'       => array( 'Pinterest', 'social', 'url' ),
-		'youtube'         => array( 'YouTube', 'social', 'url' ),
-		'tiktok'          => array( 'TikTok', 'social', 'url' ),
-		'x'               => array( 'X (Twitter)', 'social', 'url' ),
+		'phone'          => array( __( 'Telephone', 'ks-private-travel' ), 'business', 'text' ),
+		'email'          => array( __( 'Public email', 'ks-private-travel' ), 'business', 'email' ),
+		'enquiry_to'     => array( __( 'Send enquiries to', 'ks-private-travel' ), 'business', 'email' ),
+		'autoreply'      => array( __( 'Email each client a short confirmation (turn on once SMTP is set up)', 'ks-private-travel' ), 'business', 'checkbox' ),
+		'locality'       => array( __( 'Town / city', 'ks-private-travel' ), 'business', 'text' ),
+		'region'         => array( __( 'County / region', 'ks-private-travel' ), 'business', 'text' ),
+		'country'        => array( __( 'Country code (e.g. GB)', 'ks-private-travel' ), 'business', 'text' ),
+		'company_number' => array( __( 'Company registration number', 'ks-private-travel' ), 'business', 'text' ),
+		'abta'           => array( __( 'ABTA number', 'ks-private-travel' ), 'business', 'text' ),
+		'atol'           => array( __( 'ATOL number', 'ks-private-travel' ), 'business', 'text' ),
+		'google_reviews' => array( __( 'Google reviews link', 'ks-private-travel' ), 'social', 'url' ),
+		'instagram'      => array( 'Instagram', 'social', 'url' ),
+		'facebook'       => array( 'Facebook', 'social', 'url' ),
+		'linkedin'       => array( 'LinkedIn', 'social', 'url' ),
+		'pinterest'      => array( 'Pinterest', 'social', 'url' ),
+		'youtube'        => array( 'YouTube', 'social', 'url' ),
+		'tiktok'         => array( 'TikTok', 'social', 'url' ),
+		'x'              => array( 'X (Twitter)', 'social', 'url' ),
 	);
 }
 
@@ -60,11 +61,43 @@ function kspt_opt( $key ) {
  */
 function kspt_defaults() {
 	return array(
-		'locality'  => 'Harrogate',
-		'region'    => 'North Yorkshire',
-		'country'   => 'GB',
-		'instagram' => 'https://www.instagram.com/kscottprivatetravelharrogate/',
+		'phone'      => '07805 756309',
+		'email'      => 'enquiries@katherinescott.travel',
+		'enquiry_to' => 'enquiries@katherinescott.travel',
+		'locality'   => 'Harrogate',
+		'region'     => 'North Yorkshire',
+		'country'    => 'GB',
+		'instagram'  => 'https://www.instagram.com/kscottprivatetravelharrogate/',
 	);
+}
+
+/**
+ * The phone number in international form, e.g. "+44 7805 756309".
+ *
+ * UK numbers are stored the way British clients read them (07805 756309); the
+ * tel: link and the structured data need the +44 form so they work from abroad.
+ *
+ * @return string
+ */
+function kspt_phone_international() {
+	$phone = trim( kspt_opt( 'phone' ) );
+	if ( '' === $phone || '+' === $phone[0] ) {
+		return $phone;
+	}
+	if ( 'GB' === strtoupper( kspt_opt( 'country' ) ) && '0' === $phone[0] ) {
+		return '+44 ' . ltrim( substr( $phone, 1 ) );
+	}
+	return $phone;
+}
+
+/**
+ * The phone number as a tel: URI, e.g. "tel:+447805756309".
+ *
+ * @return string
+ */
+function kspt_phone_uri() {
+	$digits = preg_replace( '/[^0-9+]/', '', kspt_phone_international() );
+	return $digits ? 'tel:' . $digits : '';
 }
 
 /**
@@ -94,7 +127,9 @@ add_action(
 					$clean = array();
 					foreach ( kspt_fields() as $key => $field ) {
 						$val = isset( $input[ $key ] ) ? trim( (string) $input[ $key ] ) : '';
-						if ( 'url' === $field[2] ) {
+						if ( 'checkbox' === $field[2] ) {
+							$clean[ $key ] = $val ? '1' : '';
+						} elseif ( 'url' === $field[2] ) {
 							$clean[ $key ] = esc_url_raw( $val );
 						} elseif ( 'email' === $field[2] ) {
 							$clean[ $key ] = sanitize_email( $val );
@@ -138,12 +173,16 @@ function kspt_render_settings() {
 			if ( $group !== $field[1] ) {
 				continue;
 			}
+			if ( 'checkbox' === $field[2] ) {
+				$input = sprintf( '<input type="checkbox" id="kspt_%1$s" name="kspt_settings[%1$s]" value="1"%2$s>', esc_attr( $key ), checked( kspt_opt( $key ), '1', false ) );
+			} else {
+				$input = sprintf( '<input class="regular-text" type="%1$s" id="kspt_%2$s" name="kspt_settings[%2$s]" value="%3$s">', esc_attr( $field[2] ), esc_attr( $key ), esc_attr( kspt_opt( $key ) ) );
+			}
 			printf(
-				'<tr><th scope="row"><label for="kspt_%1$s">%2$s</label></th><td><input class="regular-text" type="%3$s" id="kspt_%1$s" name="kspt_settings[%1$s]" value="%4$s"></td></tr>',
+				'<tr><th scope="row"><label for="kspt_%1$s">%2$s</label></th><td>%3$s</td></tr>',
 				esc_attr( $key ),
 				esc_html( $field[0] ),
-				esc_attr( $field[2] ),
-				esc_attr( kspt_opt( $key ) )
+				$input // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above.
 			);
 		}
 		echo '</table>';

@@ -51,7 +51,14 @@ add_action(
  */
 function kspt_get_testimonials( $limit = 8 ) {
 	$items = array();
-	foreach ( get_posts( array( 'post_type' => 'ks_testimonial', 'numberposts' => $limit, 'orderby' => 'menu_order date', 'order' => 'ASC' ) ) as $p ) {
+	foreach ( get_posts(
+		array(
+			'post_type'   => 'ks_testimonial',
+			'numberposts' => $limit,
+			'orderby'     => 'menu_order date',
+			'order'       => 'ASC',
+		)
+	) as $p ) {
 		$items[] = array(
 			'quote'  => wp_strip_all_tags( $p->post_content ),
 			'name'   => get_the_title( $p ),
@@ -75,7 +82,16 @@ add_shortcode(
 		if ( ! $items ) {
 			return '';
 		}
-		wp_enqueue_script( 'kspt-testimonials', plugins_url( 'assets/testimonials.js', KSPT_FILE ), array(), '0.2.0', array( 'in_footer' => true, 'strategy' => 'defer' ) );
+		wp_enqueue_script(
+			'kspt-testimonials',
+			plugins_url( 'assets/testimonials.js', KSPT_FILE ),
+			array(),
+			'0.2.0',
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
 
 		$google = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.35 11.1H12v2.98h5.35c-.23 1.43-1.66 4.2-5.35 4.2a5.98 5.98 0 0 1 0-11.96c1.84 0 3.07.78 3.78 1.46l2.58-2.49A9.4 9.4 0 0 0 12 2.6a9.4 9.4 0 1 0 0 18.8c5.42 0 9.02-3.81 9.02-9.18 0-.62-.07-1.09-.15-1.56z"/></svg>';
 

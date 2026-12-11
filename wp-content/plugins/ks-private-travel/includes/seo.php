@@ -5,8 +5,14 @@
  * 1. schema.org JSON-LD on every page: TravelAgency + WebSite site-wide, Person on
  *    About Me, BlogPosting on Postcards, TouristDestination / TouristTrip on
  *    destinations and experiences, FAQPage from the Contact page FAQ, BreadcrumbList.
- * 2. Meta description, Open Graph and Twitter tags, but only when no SEO plugin
- *    (Yoast, Rank Math, SEOPress, AIOSEO) is active, so nothing is duplicated.
+ * 2. Meta description, canonical (archives), Open Graph and Twitter tags, but only
+ *    when no SEO plugin (Yoast, Rank Math, SEOPress, AIOSEO) is active.
+ * 3. One schema graph only: if an SEO plugin is active, its own JSON-LD is switched
+ *    off so search engines never see two competing Organization entities. Return
+ *    false from the `kspt_output_schema` filter to keep the SEO plugin's instead.
+ * 4. Sitemap, noindex and /llms.txt tidy-ups. robots.txt is left to WordPress
+ *    (it already lists the sitemap); search results are noindexed instead of
+ *    blocked, as Google advises against combining the two.
  *
  * @package ks-private-travel
  */
@@ -24,6 +30,10 @@ function kspt_seo_plugin_active() {
  * Best plain-text description for the current view.
  */
 function kspt_description() {
+	static $cache = null;
+	if ( null !== $cache ) {
+		return $cache;
+	}
 	if ( is_singular() ) {
 		$post = get_queried_object();
 		$text = has_excerpt( $post ) ? $post->post_excerpt : wp_strip_all_tags( strip_shortcodes( $post->post_content ) );
@@ -36,14 +46,50 @@ function kspt_description() {
 	} else {
 		$text = get_bloginfo( 'description' );
 	}
-	return wp_trim_words( trim( preg_replace( '/\s+/', ' ', (string) $text ) ), 30, '…' );
+	$text = trim( preg_replace( '/\s+/', ' ', (string) $text ) );
+	// A bare tagline ("Travel Collection") makes a poor snippet; use the agency summary.
+	if ( str_word_count( $text ) < 6 ) {
+		$text = kspt_agency_summary();
+	}
+	$cache = wp_trim_words( $text, 30, '…' );
+	return $cache;
+}
+
+/**
+ * One-sentence summary of the business, used in schema, meta and llms.txt.
+ *
+ * @return string
+ */
+function kspt_agency_summary() {
+	$who = kspt_opt( 'locality' ) ? 'a ' . kspt_opt( 'locality' ) . '-based travel specialist' : 'a travel specialist';
+	return 'Luxury, tailor-made holidays designed personally by Katherine Scott, ' . $who . ' with thirty years in the industry. Enquiry-led: every journey begins with a conversation.';
+}
+
+/**
+ * Canonical URL for views WordPress core does not cover (posts page, archives).
+ *
+ * @return string
+ */
+function kspt_archive_canonical() {
+	if ( is_home() ) {
+		$base = get_option( 'page_for_posts' ) ? get_permalink( (int) get_option( 'page_for_posts' ) ) : home_url( '/' );
+	} elseif ( is_category() || is_tag() || is_tax() ) {
+		$base = get_term_link( get_queried_object() );
+	} else {
+		return '';
+	}
+	if ( is_wp_error( $base ) ) {
+		return '';
+	}
+	$paged = (int) get_query_var( 'paged' );
+	return $paged > 1 ? user_trailingslashit( trailingslashit( $base ) . 'page/' . $paged ) : $base;
 }
 
 /**
  * Best share image URL for the current view.
  */
 function kspt_share_image() {
-	$id = is_singular() ? get_queried_object_id() : ( is_home() ? (int) get_option( 'page_for_posts' ) : (int) get_option( 'page_on_front' ) );
+	$id  = is_singular() ? get_queried_object_id() : ( is_home() ? (int) get_option( 'page_for_posts' ) : (int) get_option( 'page_on_front' ) );
 	$url = $id ? get_the_post_thumbnail_url( $id, 'large' ) : '';
 	return $url ? $url : '';
 }
@@ -58,13 +104,13 @@ function kspt_agency_node() {
 		'@id'         => $home . '#agency',
 		'name'        => trim( get_bloginfo( 'name' ) . ' ' . get_bloginfo( 'description' ) ),
 		'url'         => $home,
-		'description' => 'Luxury, tailor-made holidays designed personally by Katherine Scott, drawing on thirty years in the travel industry. Enquiry-led: every journey begins with a conversation.',
+		'description' => kspt_agency_summary(),
 		'founder'     => array( '@id' => $home . '#katherine' ),
 		'priceRange'  => '£££',
 		'knowsAbout'  => array( 'Luxury travel', 'Tailor-made holidays', 'Honeymoons', 'Safari', 'Villa holidays', 'Luxury cruises' ),
 	);
 	if ( kspt_opt( 'phone' ) ) {
-		$node['telephone'] = kspt_opt( 'phone' );
+		$node['telephone'] = kspt_phone_international();
 	}
 	if ( kspt_opt( 'email' ) ) {
 		$node['email'] = kspt_opt( 'email' );
@@ -91,7 +137,7 @@ function kspt_agency_node() {
 	if ( kspt_opt( 'country' ) ) {
 		$served[] = array(
 			'@type' => 'Country',
-			'name'  => kspt_opt( 'country' ),
+			'name'  => 'GB' === strtoupper( kspt_opt( 'country' ) ) ? 'United Kingdom' : kspt_opt( 'country' ),
 		);
 	}
 	if ( $served ) {
@@ -216,13 +262,13 @@ function kspt_graph() {
 		);
 	} elseif ( 'page' === $post->post_type && 'contact' === $post->post_name ) {
 		$graph[] = array(
-			'@type'  => 'ContactPage',
-			'@id'    => $url . '#webpage',
-			'url'    => $url,
-			'name'   => get_the_title( $post ),
-			'about'  => array( '@id' => $home . '#agency' ),
+			'@type' => 'ContactPage',
+			'@id'   => $url . '#webpage',
+			'url'   => $url,
+			'name'  => get_the_title( $post ),
+			'about' => array( '@id' => $home . '#agency' ),
 		);
-		$faq = kspt_faq_from_blocks( $post->post_content );
+		$faq     = kspt_faq_from_blocks( $post->post_content );
 		if ( $faq ) {
 			$graph[] = array(
 				'@type'      => 'FAQPage',
@@ -270,14 +316,18 @@ function kspt_faq_from_blocks( $content ) {
 					foreach ( $b['innerBlocks'] as $inner ) {
 						$answer .= render_block( $inner );
 					}
-					$out[] = array(
-						'@type'          => 'Question',
-						'name'           => wp_strip_all_tags( $m[1] ),
-						'acceptedAnswer' => array(
-							'@type' => 'Answer',
-							'text'  => trim( wp_strip_all_tags( $answer ) ),
-						),
-					);
+					$answer = trim( wp_strip_all_tags( $answer ) );
+					// Draft answers ("Placeholder…") are never published as structured data.
+					if ( '' !== $answer && 0 !== stripos( $answer, 'placeholder' ) ) {
+						$out[] = array(
+							'@type'          => 'Question',
+							'name'           => wp_strip_all_tags( $m[1] ),
+							'acceptedAnswer' => array(
+								'@type' => 'Answer',
+								'text'  => $answer,
+							),
+						);
+					}
 				}
 			}
 			foreach ( $b['innerBlocks'] as $inner ) {
@@ -291,23 +341,32 @@ function kspt_faq_from_blocks( $content ) {
 add_action(
 	'wp_head',
 	function () {
-		$json = wp_json_encode(
-			array(
-				'@context' => 'https://schema.org',
-				'@graph'   => kspt_graph(),
-			),
-			JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG
-		);
-		echo "<script type=\"application/ld+json\">{$json}</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput
+		if ( is_404() ) {
+			return;
+		}
+		if ( apply_filters( 'kspt_output_schema', true ) ) {
+			$json = wp_json_encode(
+				array(
+					'@context' => 'https://schema.org',
+					'@graph'   => kspt_graph(),
+				),
+				JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG
+			);
+			echo '<script type="application/ld+json">' . $json . "</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput -- JSON_HEX_TAG makes it safe inside <script>.
+		}
 
 		if ( kspt_seo_plugin_active() ) {
 			return;
 		}
-		$desc  = kspt_description();
-		$title = wp_get_document_title();
-		$img   = kspt_share_image();
-		$url   = is_singular() ? get_permalink() : home_url( add_query_arg( array() ) );
-		$tags  = array(
+		$desc      = kspt_description();
+		$title     = wp_get_document_title();
+		$img       = kspt_share_image();
+		$canonical = kspt_archive_canonical();
+		$url       = is_singular() ? wp_get_canonical_url() : ( $canonical ? $canonical : home_url( '/' ) );
+		if ( $canonical ) {
+			printf( '<link rel="canonical" href="%s">' . "\n", esc_url( $canonical ) );
+		}
+		$tags = array(
 			array( 'name', 'description', $desc ),
 			array( 'property', 'og:type', is_singular( 'post' ) ? 'article' : 'website' ),
 			array( 'property', 'og:site_name', get_bloginfo( 'name' ) ),
@@ -328,3 +387,126 @@ add_action(
 	},
 	5
 );
+
+/*
+ * One schema graph: silence the SEO plugin's JSON-LD while ours is on.
+ * Their meta tags, canonicals and sitemaps keep working.
+ */
+add_action(
+	'wp',
+	function () {
+		if ( ! apply_filters( 'kspt_output_schema', true ) ) {
+			return;
+		}
+		add_filter( 'wpseo_json_ld_output', '__return_false' );       // Yoast SEO.
+		add_filter( 'rank_math/json_ld', '__return_empty_array', 99 ); // Rank Math.
+		add_filter( 'aioseo_schema_disable', '__return_true' );        // All in One SEO.
+	}
+);
+
+/*
+ * Search results, form result pages (?enquiry=) and prefilled forms (?interest=)
+ * stay out of the index.
+ */
+add_filter(
+	'wp_robots',
+	function ( $robots ) {
+		if ( is_search() || isset( $_GET['enquiry'] ) || isset( $_GET['interest'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+			$robots['noindex'] = true;
+			$robots['follow']  = true;
+		}
+		return $robots;
+	}
+);
+
+/*
+ * Sitemap (core wp-sitemap.xml): no user sitemap, which would publish the admin
+ * login name. Author archives are pointless on a one-person site, so they (and
+ * ?author=N lookups) redirect to About Me.
+ */
+add_filter(
+	'wp_sitemaps_add_provider',
+	function ( $provider, $name ) {
+		return 'users' === $name ? false : $provider;
+	},
+	10,
+	2
+);
+add_action(
+	'template_redirect',
+	function () {
+		if ( is_author() ) {
+			wp_safe_redirect( home_url( '/about-me/' ), 301 );
+			exit;
+		}
+	}
+);
+
+/*
+ * /llms.txt: a plain-text map of the site for AI assistants (llmstxt.org proposal).
+ * Built from live content, so it never goes stale. Cheap to serve; benefit unproven.
+ */
+add_action(
+	'parse_request',
+	function () {
+		$path = wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '', PHP_URL_PATH );
+		if ( untrailingslashit( (string) wp_parse_url( home_url( '/llms.txt' ), PHP_URL_PATH ) ) !== $path || ! get_option( 'blog_public' ) ) {
+			return;
+		}
+		header( 'Content-Type: text/plain; charset=utf-8' );
+		header( 'Cache-Control: public, max-age=3600' );
+		echo kspt_llms_txt(); // phpcs:ignore WordPress.Security.EscapeOutput -- plain text, built from stripped strings.
+		exit;
+	}
+);
+
+/**
+ * Markdown body for /llms.txt.
+ *
+ * @return string
+ */
+function kspt_llms_txt() {
+	$clean    = function ( $text ) {
+		return trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( (string) $text ) ) );
+	};
+	$out      = '# ' . $clean( get_bloginfo( 'name' ) . ' ' . get_bloginfo( 'description' ) ) . "\n\n";
+	$out     .= '> ' . kspt_agency_summary() . " Not a booking site: clients enquire and Katherine designs each holiday personally.\n\n";
+	$contact  = array_filter(
+		array(
+			kspt_opt( 'phone' ) ? 'Telephone: ' . kspt_phone_international() : '',
+			kspt_opt( 'email' ) ? 'Email: ' . kspt_opt( 'email' ) : '',
+			kspt_opt( 'locality' ) ? 'Based in: ' . implode( ', ', array_filter( array( kspt_opt( 'locality' ), kspt_opt( 'region' ) ) ) ) : '',
+			'Enquire: ' . home_url( '/contact/' ),
+		)
+	);
+	$out     .= '- ' . implode( "\n- ", $contact ) . "\n";
+	$sections = array(
+		'Pages'        => 'page',
+		'Destinations' => 'ks_destination',
+		'Experiences'  => 'ks_experience',
+		'Postcards'    => 'post',
+	);
+	foreach ( $sections as $label => $type ) {
+		$posts = get_posts(
+			array(
+				'post_type'   => $type,
+				'numberposts' => 50,
+				'orderby'     => 'page' === $type ? 'menu_order title' : 'date',
+				'order'       => 'page' === $type ? 'ASC' : 'DESC',
+			)
+		);
+		if ( ! $posts ) {
+			continue;
+		}
+		$out .= "\n## {$label}\n\n";
+		foreach ( $posts as $p ) {
+			$summary = $clean( $p->post_excerpt );
+			$out    .= '- [' . $clean( get_the_title( $p ) ) . '](' . get_permalink( $p ) . ')' . ( $summary ? ': ' . $summary : '' ) . "\n";
+		}
+	}
+	$social = kspt_social_profiles();
+	if ( $social ) {
+		$out .= "\n## Elsewhere\n\n- " . implode( "\n- ", $social ) . "\n";
+	}
+	return $out;
+}

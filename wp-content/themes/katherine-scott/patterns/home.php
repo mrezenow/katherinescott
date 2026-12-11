@@ -5,12 +5,15 @@
  * Categories: katherine-scott
  * Description: Full home page: hero, introduction, experiences, destinations, how it works, testimonials, postcards.
  * Inserter: true
+ *
+ * @package katherine-scott
  */
+
 $hero  = katherine_scott_img( 'photo-1612698093158-e07ac200d44e', 2400 );
 $intro = katherine_scott_img( 'photo-1586611292717-f828b167408c', 1400 );
 ?>
-<!-- wp:cover {"url":"<?php echo $hero; ?>","alt":"Colourful houses on the Amalfi cliffside above the sea","dimRatio":100,"customGradient":"linear-gradient(90deg,rgba(26,37,43,.80) 0%,rgba(26,37,43,.40) 55%,rgba(26,37,43,.08) 100%)","minHeight":88,"minHeightUnit":"vh","contentPosition":"center left","isDark":true,"align":"full","className":"ks-hero","layout":{"type":"constrained","contentSize":"1240px"}} -->
-<div class="wp-block-cover alignfull is-dark has-custom-content-position is-position-center-left ks-hero" style="min-height:88vh"><span aria-hidden="true" class="wp-block-cover__background has-background-dim-100 has-background-dim wp-block-cover__gradient-background has-background-gradient" style="background:linear-gradient(90deg,rgba(26,37,43,.80) 0%,rgba(26,37,43,.40) 55%,rgba(26,37,43,.08) 100%)"></span><img class="wp-block-cover__image-background" alt="Colourful houses on the Amalfi cliffside above the sea" src="<?php echo $hero; ?>" data-object-fit="cover" fetchpriority="high"/><div class="wp-block-cover__inner-container">
+<!-- wp:cover {"url":"<?php echo esc_url( $hero ); ?>","alt":"Colourful houses on the Amalfi cliffside above the sea","dimRatio":100,"customGradient":"linear-gradient(90deg,rgba(26,37,43,.80) 0%,rgba(26,37,43,.40) 55%,rgba(26,37,43,.08) 100%)","minHeight":88,"minHeightUnit":"vh","contentPosition":"center left","isDark":true,"align":"full","className":"ks-hero","layout":{"type":"constrained","contentSize":"1240px"}} -->
+<div class="wp-block-cover alignfull is-dark has-custom-content-position is-position-center-left ks-hero" style="min-height:88vh"><span aria-hidden="true" class="wp-block-cover__background has-background-dim-100 has-background-dim wp-block-cover__gradient-background has-background-gradient" style="background:linear-gradient(90deg,rgba(26,37,43,.80) 0%,rgba(26,37,43,.40) 55%,rgba(26,37,43,.08) 100%)"></span><img class="wp-block-cover__image-background" alt="Colourful houses on the Amalfi cliffside above the sea" src="<?php echo esc_url( $hero ); ?>" data-object-fit="cover" fetchpriority="high"/><div class="wp-block-cover__inner-container">
 <!-- wp:group {"className":"ks-hero-copy","layout":{"type":"default"}} -->
 <div class="wp-block-group ks-hero-copy">
 <!-- wp:paragraph {"className":"ks-eyebrow"} -->
@@ -70,7 +73,7 @@ $intro = katherine_scott_img( 'photo-1586611292717-f828b167408c', 1400 );
 <!-- wp:column {"verticalAlignment":"center"} -->
 <div class="wp-block-column is-vertically-aligned-center">
 <!-- wp:image {"aspectRatio":"4/5","scale":"cover","sizeSlug":"large","className":"is-style-ks-arch"} -->
-<figure class="wp-block-image size-large is-style-ks-arch"><img src="<?php echo $intro; ?>" alt="Wooden loungers on a jetty over calm turquoise water" style="aspect-ratio:4/5;object-fit:cover" loading="lazy"/></figure>
+<figure class="wp-block-image size-large is-style-ks-arch"><img src="<?php echo esc_url( $intro ); ?>" alt="Wooden loungers on a jetty over calm turquoise water" style="aspect-ratio:4/5;object-fit:cover" loading="lazy"/></figure>
 <!-- /wp:image -->
 </div>
 <!-- /wp:column -->

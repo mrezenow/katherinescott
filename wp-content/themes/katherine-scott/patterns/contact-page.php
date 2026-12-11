@@ -5,7 +5,10 @@
  * Categories: katherine-scott
  * Description: Enquiry form beside contact details and common questions.
  * Inserter: true
+ *
+ * @package katherine-scott
  */
+
 ?>
 <!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained","contentSize":"1240px"}} -->
 <div class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)">

@@ -41,7 +41,7 @@ add_shortcode(
 		$phone = kspt_opt( 'phone' );
 		$email = kspt_opt( 'email' );
 		if ( $phone ) {
-			$rows[] = '<li><span>' . esc_html__( 'Telephone', 'ks-private-travel' ) . '</span><a href="tel:' . esc_attr( preg_replace( '/[^0-9+]/', '', $phone ) ) . '">' . esc_html( $phone ) . '</a></li>';
+			$rows[] = '<li><span>' . esc_html__( 'Telephone', 'ks-private-travel' ) . '</span><a href="' . esc_url( kspt_phone_uri(), array( 'tel' ) ) . '">' . esc_html( $phone ) . '</a></li>';
 		}
 		if ( $email ) {
 			$rows[] = '<li><span>' . esc_html__( 'Email', 'ks-private-travel' ) . '</span><a href="mailto:' . esc_attr( antispambot( $email ) ) . '">' . esc_html( antispambot( $email ) ) . '</a></li>';

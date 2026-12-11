@@ -19,12 +19,12 @@ Home, About Me, Experiences, Destinations, Postcards and Contact. In the desktop
 
 ## Installing on a WordPress site
 
-Requires WordPress 6.5+ and PHP 7.4+.
+Requires WordPress 6.5+ and PHP 7.4+ (tested on WordPress 7.2 with PHP 8.3; passes the WordPress coding standards and PHPCompatibility checks for PHP 7.4 to 8.4).
 
 1. Copy both folders into the site's `wp-content/` (or zip each and upload via Appearance → Themes and Plugins → Add New).
 2. Activate the **KS Travel Collection** plugin, then the **Katherine Scott Travel Collection** theme.
 3. Go to **Tools → KS Starter Content → Import starter content**. This creates the pages, 9 destinations, 6 experiences and 3 sample postcards, sets the home page and posts page, and downloads the draft photos into the Media Library.
-4. Go to **Settings → Travel Collection** and fill in phone, email, location, ABTA/ATOL numbers and the social profile URLs. Blank profiles are hidden; filled ones appear in the footer, on the Contact page and in the structured data (`sameAs`), which links the website to Katherine's existing accounts for Google and AI assistants.
+4. Go to **Settings → Travel Collection** and check phone (07805 756309), email and enquiry address (enquiries@katherinescott.travel) and location, which are pre-set, then add ABTA/ATOL numbers and the social profile URLs. Blank profiles are hidden; filled ones appear in the footer, on the Contact page and in the structured data (`sameAs`), which links the website to Katherine's existing accounts for Google and AI assistants.
 5. Settings → Permalinks: confirm "Post name".
 6. Upload a square site icon (Appearance → Editor → Site Identity, or Settings → General): it is also used as the logo in structured data.
 
@@ -38,15 +38,46 @@ Google reviews, later: reviews can be merged into the same carousel through the 
 
 ## Enquiries
 
-Submissions are saved under **Enquiries** in wp-admin and emailed to the address in Settings → Travel Collection (or the admin email). Spam protection: nonce, honeypot, minimum fill time, 5 per hour per IP. Reliable email needs an SMTP plugin (for example WP Mail SMTP) on most hosts.
+Every "Enquire" button leads to one form, `[ks_enquiry_form]` on the Contact page (`/contact/#enquiry`). Destination and experience pages link to it with `?interest=<name>` so the form arrives prefilled.
+
+What happens on submit:
+
+1. The enquiry is **saved first** under **Enquiries** in wp-admin (private, with email and phone columns), so a lead survives even if email fails. The list shows "Failed: reply from here" when an email could not be sent.
+2. It is **emailed** to Settings → Travel Collection → *Send enquiries to* (default `enquiries@katherinescott.travel`) with **Reply-To set to the client**, so Katherine just presses Reply.
+3. Optionally the client gets a short **acknowledgement** (Settings → *Email each client a short confirmation*). Off by default: turn it on only after SMTP and DNS below are done, or it will land in clients' spam folders.
+4. The visitor sees a thank-you message. If something is wrong (missing name, bad email, no consent tick) the form comes back with their answers still filled in.
+
+Spam protection, no third-party scripts: honeypot field, minimum fill time (3 s), strict validation (dropdowns accept only their own options, length limits), five enquiries per hour per connection (after that the visitor is shown the phone number and email instead). A nonce is checked for logged-in users only: WordPress nonces are the same for every logged-out visitor, so they stop no bot, and they expire on cached pages, which would silently reject real clients. If spam gets through later, add Cloudflare Turnstile or Akismet rather than a CAPTCHA.
+
+Stored enquiries are included in Tools → Export / Erase Personal Data (UK GDPR). Decide a retention period and delete old enquiries accordingly.
+
+### Email deliverability (do this before launch)
+
+WordPress sends with PHP `mail()` by default. On shared hosting that mail is often unauthenticated and lands in spam or disappears. Before launch:
+
+1. Install an SMTP / transactional email plugin (for example WP Mail SMTP, FluentSMTP or Post SMTP) and connect it to the mailbox provider for `katherinescott.travel` (Google Workspace, Microsoft 365) or a transactional service (Brevo, Postmark, Mailgun, Amazon SES).
+2. In the `katherinescott.travel` DNS add **SPF** (authorise that sender), **DKIM** (the signing key the provider gives you) and **DMARC** (start with `v=DMARC1; p=none; rua=mailto:...`, tighten to `quarantine` once reports are clean). Google and Yahoo have required SPF/DKIM/DMARC for bulk senders since February 2024, and unauthenticated mail is increasingly rejected.
+3. Send a test enquiry and check it arrives in the inbox, not spam, with Reply-To pointing at the client.
 
 ## SEO and AI search
 
-- JSON-LD on every page: `TravelAgency`, `Person` (Katherine), `WebSite`; plus `BlogPosting`, `TouristDestination`, `TouristTrip`, `AboutPage`, `ContactPage`, `FAQPage` (from the Contact page FAQ) and `BreadcrumbList` where relevant.
-- Meta description, Open Graph and Twitter tags are output only when no SEO plugin is active. If you install Yoast, Rank Math, SEOPress or AIOSEO, the plugin steps back from meta tags and keeps only the structured data.
+- **One JSON-LD graph** on every page: `TravelAgency` (phone in +44 form, email, Harrogate address, `areaServed`, `sameAs` → Instagram and any other profile filled in), `Person` (Katherine), `WebSite`; plus `BlogPosting`, `TouristDestination`, `TouristTrip`, `AboutPage`, `ContactPage`, `FAQPage` and `BreadcrumbList` where relevant. FAQ answers that still start with "Placeholder" are left out.
+- **SEO plugins:** with Yoast, Rank Math, SEOPress or AIOSEO active, this plugin stops printing meta description, canonical and Open Graph tags, and switches off the SEO plugin's own JSON-LD, so there is never a second, competing Organization. To keep the SEO plugin's schema instead: `add_filter( 'kspt_output_schema', '__return_false' );`.
+- Without an SEO plugin: meta description, Open Graph/Twitter tags, and canonicals for the Postcards page and archives (WordPress core already handles posts and pages).
+- **Indexing:** core sitemap at `/wp-sitemap.xml` without the user sitemap (which would publish the admin login name); author archives redirect to About Me; search results and form result URLs (`?enquiry=`, `?interest=`) are `noindex`.
+- **/llms.txt** is generated from live content (summary, contact details, every page, destination, experience and postcard). It costs nothing to serve, but no major AI search engine has said it reads it, so treat it as a bonus, not a strategy.
 - Page excerpts are used as the hero subtitle and the meta description, so write them for both.
+
+## Performance
+
+- Fonts are self-hosted with `font-display: swap`; the two faces used above the fold (Cormorant 500, Jost 300) are preloaded.
+- JavaScript is two small deferred files (mobile menu fallback, testimonials carousel, the latter only on pages that show it). No jQuery.
+- Emoji scripts, the generator tag, RSD and shortlink tags are removed (`includes/lean-head.php`).
+- Draft Unsplash images get a responsive `srcset`, so phones download a phone-sized hero. Media Library images get this from WordPress automatically.
+- Nothing in the theme or plugin varies per visitor, so full-page caching (host cache, LiteSpeed Cache, WP Super Cache) is safe, including on the Contact page.
 
 ## Draft-stage notes
 
 - Photos are free-licence Unsplash images (see `CREDITS.md`). A few decorative ones in the theme patterns (home introduction, enquiry band, Postcards header, About portrait) are hotlinked from Unsplash's CDN; swap them in the editor for Media Library images before launch.
+- Header, footer and page links are root-relative (`/contact/`), so install WordPress at the domain root, not in a subfolder.
 - All copy is placeholder. Lines starting "Placeholder" need Katherine's own words.

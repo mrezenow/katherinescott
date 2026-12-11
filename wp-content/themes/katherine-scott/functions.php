@@ -40,12 +40,12 @@ add_action(
 );
 
 /**
- * Preload the two fonts used above the fold so the hero renders without a flash.
+ * Preload the two faces used above the fold: Cormorant 500 (headings) and Jost 300 (body text, per theme.json).
  */
 add_action(
 	'wp_head',
 	function () {
-		foreach ( array( 'cormorant-garamond-latin-500-normal.woff2', 'jost-latin-400-normal.woff2' ) as $font ) {
+		foreach ( array( 'cormorant-garamond-latin-500-normal.woff2', 'jost-latin-300-normal.woff2' ) as $font ) {
 			printf(
 				'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
 				esc_url( get_theme_file_uri( 'assets/fonts/' . $font ) )

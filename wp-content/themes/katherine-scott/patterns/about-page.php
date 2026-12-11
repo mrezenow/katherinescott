@@ -5,7 +5,10 @@
  * Categories: katherine-scott
  * Description: Katherine's story, values and credentials.
  * Inserter: true
+ *
+ * @package katherine-scott
  */
+
 $portrait = katherine_scott_img( 'photo-1559339352-11d035aa65de', 1200 );
 ?>
 <!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained","contentSize":"1240px"}} -->
@@ -15,7 +18,7 @@ $portrait = katherine_scott_img( 'photo-1559339352-11d035aa65de', 1200 );
 <!-- wp:column {"width":"42%"} -->
 <div class="wp-block-column" style="flex-basis:42%">
 <!-- wp:image {"aspectRatio":"4/5","scale":"cover","sizeSlug":"large","className":"is-style-ks-arch"} -->
-<figure class="wp-block-image size-large is-style-ks-arch"><img src="<?php echo $portrait; ?>" alt="Placeholder: replace with a portrait of Katherine" style="aspect-ratio:4/5;object-fit:cover" loading="lazy"/><figcaption class="wp-element-caption">Portrait of Katherine to follow</figcaption></figure>
+<figure class="wp-block-image size-large is-style-ks-arch"><img src="<?php echo esc_url( $portrait ); ?>" alt="Placeholder: replace with a portrait of Katherine" style="aspect-ratio:4/5;object-fit:cover" loading="lazy"/><figcaption class="wp-element-caption">Portrait of Katherine to follow</figcaption></figure>
 <!-- /wp:image -->
 </div>
 <!-- /wp:column -->

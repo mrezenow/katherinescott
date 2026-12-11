@@ -47,7 +47,7 @@ function kspt_set_photo( $post_id, $photo ) {
 		return;
 	}
 	list( $file, $slug, $author, $alt ) = $photo;
-	$remote = 'https://images.unsplash.com/' . $file . '?q=80&auto=format&fit=crop';
+	$remote                             = 'https://images.unsplash.com/' . $file . '?q=80&auto=format&fit=crop';
 	update_post_meta( $post_id, '_ks_image_credit', sprintf( 'Photo: %s on Unsplash (https://unsplash.com/photos/%s)', $author, $slug ) );
 
 	if ( ! ( defined( 'KSPT_NO_SIDELOAD' ) && KSPT_NO_SIDELOAD ) ) {
@@ -157,7 +157,10 @@ function kspt_import_starter_content() {
 	update_option( 'page_for_posts', $ids['postcards'] );
 
 	// Destinations and experiences.
-	foreach ( array( 'ks_destination' => $data['destinations'], 'ks_experience' => $data['experiences'] ) as $type => $items ) {
+	foreach ( array(
+		'ks_destination' => $data['destinations'],
+		'ks_experience'  => $data['experiences'],
+	) as $type => $items ) {
 		foreach ( $items as $order => $item ) {
 			$title   = $item[0];
 			$region  = 'ks_destination' === $type ? $item[1] : '';
@@ -206,7 +209,13 @@ function kspt_import_starter_content() {
 	}
 
 	// Sample testimonials (only if none exist yet).
-	if ( ! get_posts( array( 'post_type' => 'ks_testimonial', 'numberposts' => 1, 'post_status' => 'any' ) ) ) {
+	if ( ! get_posts(
+		array(
+			'post_type'   => 'ks_testimonial',
+			'numberposts' => 1,
+			'post_status' => 'any',
+		)
+	) ) {
 		foreach ( $data['testimonials'] as $order => $t ) {
 			wp_insert_post(
 				array(

@@ -81,3 +81,30 @@ add_filter(
 	10,
 	5
 );
+
+/*
+ * Draft photos placed directly in patterns (cover and image blocks) point at one
+ * large Unsplash file. Give them a srcset so phones download a phone-sized image.
+ * Media Library images get this from WordPress itself, so this does nothing once
+ * the final photography is uploaded.
+ */
+$kspt_unsplash_srcset = function ( $html ) {
+	if ( false === strpos( $html, 'images.unsplash.com' ) || false !== strpos( $html, 'srcset=' ) ) {
+		return $html;
+	}
+	return preg_replace_callback(
+		'#<img\b([^>]*?)\ssrc="(https://images\.unsplash\.com/[^"?]+)\?[^"]*"#',
+		function ( $m ) {
+			$set = array();
+			foreach ( array( 640, 1024, 1600, 2400 ) as $w ) {
+				$set[] = esc_url( $m[2] . '?w=' . $w . '&q=80&auto=format&fit=crop' ) . ' ' . $w . 'w';
+			}
+			$sizes = false !== strpos( $m[1], 'wp-block-cover__image-background' ) ? '100vw' : '(max-width: 781px) 100vw, 50vw';
+			return '<img' . $m[1] . ' src="' . esc_url( $m[2] . '?w=1600&q=80&auto=format&fit=crop' ) . '" srcset="' . esc_attr( implode( ', ', $set ) ) . '" sizes="' . $sizes . '"';
+		},
+		$html
+	);
+};
+add_filter( 'render_block_core/cover', $kspt_unsplash_srcset );
+add_filter( 'render_block_core/image', $kspt_unsplash_srcset );
+unset( $kspt_unsplash_srcset );
