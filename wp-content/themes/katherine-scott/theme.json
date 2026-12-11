@@ -15,23 +15,28 @@
 			"palette": [
 				{
 					"slug": "slate",
-					"name": "Primary grey",
-					"color": "#5c676d"
+					"name": "Ocean depth (primary)",
+					"color": "#395b63"
 				},
 				{
 					"slug": "slate-deep",
-					"name": "Primary deep",
-					"color": "#40484d"
+					"name": "Ocean deep",
+					"color": "#27424a"
 				},
 				{
 					"slug": "gold",
-					"name": "Gold",
-					"color": "#c8a56a"
+					"name": "Sunset peach (accent)",
+					"color": "#e9a67c"
 				},
 				{
 					"slug": "gold-light",
-					"name": "Gold light",
-					"color": "#e7cb9c"
+					"name": "Citrus zest",
+					"color": "#e6c15a"
+				},
+				{
+					"slug": "terracotta",
+					"name": "Terracotta (accent text)",
+					"color": "#7f5234"
 				},
 				{
 					"slug": "ivory",
@@ -40,18 +45,28 @@
 				},
 				{
 					"slug": "sand",
-					"name": "Sand",
-					"color": "#ede5d8"
+					"name": "Sand dune",
+					"color": "#ead4b5"
+				},
+				{
+					"slug": "sea-breeze",
+					"name": "Sea breeze",
+					"color": "#a9c6c2"
+				},
+				{
+					"slug": "palm-leaf",
+					"name": "Palm leaf",
+					"color": "#8fa98b"
 				},
 				{
 					"slug": "ink",
 					"name": "Ink",
-					"color": "#20282c"
+					"color": "#1e2f34"
 				},
 				{
 					"slug": "muted",
-					"name": "Muted text (warm taupe)",
-					"color": "#6b6259"
+					"name": "Muted text (deep palm)",
+					"color": "#526150"
 				},
 				{
 					"slug": "white",
@@ -63,7 +78,7 @@
 				{
 					"slug": "veil",
 					"name": "Veil",
-					"gradient": "linear-gradient(90deg, rgba(26,37,43,.78) 0%, rgba(26,37,43,.35) 55%, rgba(26,37,43,.05) 100%)"
+					"gradient": "linear-gradient(90deg, rgba(30,47,52,.78) 0%, rgba(30,47,52,.35) 55%, rgba(30,47,52,.05) 100%)"
 				}
 			]
 		},
@@ -303,7 +318,7 @@
 				},
 				":hover": {
 					"color": {
-						"text": "var(--wp--preset--color--gold)"
+						"text": "var(--wp--preset--color--terracotta)"
 					}
 				}
 			},
