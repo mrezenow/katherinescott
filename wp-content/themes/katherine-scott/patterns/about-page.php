@@ -5,8 +5,11 @@
  * Categories: katherine-scott
  * Description: Katherine's story, values and credentials.
  * Inserter: true
+ *
+ * @package katherine-scott
  */
-$portrait = katherine_scott_img( 'photo-1559339352-11d035aa65de', 1200 );
+
+$portrait = get_theme_file_uri( 'assets/images/katherine-scott-800.webp' );
 ?>
 <!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained","contentSize":"1240px"}} -->
 <div class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--60)">
@@ -14,8 +17,8 @@ $portrait = katherine_scott_img( 'photo-1559339352-11d035aa65de', 1200 );
 <div class="wp-block-columns alignwide">
 <!-- wp:column {"width":"42%"} -->
 <div class="wp-block-column" style="flex-basis:42%">
-<!-- wp:image {"aspectRatio":"4/5","scale":"cover","sizeSlug":"large","className":"is-style-ks-arch"} -->
-<figure class="wp-block-image size-large is-style-ks-arch"><img src="<?php echo $portrait; ?>" alt="Placeholder: replace with a portrait of Katherine" style="aspect-ratio:4/5;object-fit:cover" loading="lazy"/><figcaption class="wp-element-caption">Portrait of Katherine to follow</figcaption></figure>
+<!-- wp:image {"aspectRatio":"4/5","scale":"cover","sizeSlug":"large","className":"is-style-ks-arch ks-sticky"} -->
+<figure class="wp-block-image size-large is-style-ks-arch ks-sticky"><img src="<?php echo esc_url( $portrait ); ?>" alt="Katherine Scott, founder of Katherine Scott Travel Collection, smiling in a sunlit garden" style="aspect-ratio:4/5;object-fit:cover" loading="lazy"/></figure>
 <!-- /wp:image -->
 </div>
 <!-- /wp:column -->
@@ -25,16 +28,31 @@ $portrait = katherine_scott_img( 'photo-1559339352-11d035aa65de', 1200 );
 <p class="ks-eyebrow ks-eyebrow--dark">Katherine Scott</p>
 <!-- /wp:paragraph -->
 <!-- wp:heading -->
-<h2 class="wp-block-heading">Thirty years of knowing exactly who to call</h2>
+<h2 class="wp-block-heading">The person behind your journey</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>I have spent my whole career in luxury travel. Placeholder: Katherine's own story goes here, including where she started, the companies and roles that shaped her, and the moment she decided to set up on her own.</p>
+<p>My love of travel began in my teens, when I was fortunate enough to explore far-flung corners of the world from a young age. Those early adventures sparked a lifelong passion for discovering new destinations, experiencing different cultures and creating unforgettable memories along the way.</p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph -->
-<p>Over those years I have stayed in the hotels I recommend, met the owners and guides I work with, and learned which room has the view and which month has the light. That first-hand knowledge is what you are paying for, and it is something no website can replicate.</p>
+<p>What began as a personal passion soon became my career. Having spent my entire professional life in the travel industry, I have built up extensive knowledge and experience, with the last 15 years dedicated to the world of luxury travel. As a mum of three, I also understand just how important it is to find the right holiday for the whole family. From family-friendly luxury resorts to multi-generational escapes and memorable adventures, I appreciate that every family is different and that getting the details right makes all the difference. I love helping families discover destinations and experiences that everyone can enjoy, creating memories to treasure for years to come.</p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph -->
-<p>Starting Katherine Scott Travel Collection means I can give every client the time I always wanted to give: fewer clients, more attention, and journeys planned without compromise.</p>
+<p>Today, I bring together my first-hand travel experiences, industry expertise and genuine enthusiasm for discovering the very best the world has to offer. From exceptional hotels and beautiful resorts to unique experiences and hidden gems, I love uncovering those special touches that transform a holiday into something truly extraordinary.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Some of my favourite destinations include Italy, Australia, Sri Lanka, Africa, and the Caribbean, although I’m always excited by the opportunity to discover somewhere new.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Based in North Yorkshire, I offer a truly bespoke service, combining my destination knowledge, trusted relationships with specialist travel partners and meticulous attention to detail to create exceptional journeys, thoughtfully tailored to each individual client.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>I understand that planning a holiday can take time, so my aim is to make the entire experience as effortless and enjoyable as possible. From the initial inspiration to your return home, you’ll have one dedicated point of contact, honest expert advice and personal support throughout your journey, including 24/7 assistance should you need it.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>For me, travel is about so much more than the destination. It’s about the experiences, the people you meet and the memories you create. I feel incredibly fortunate to have turned my passion into a career and to help others discover just how wonderful the world can be.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"ks-pullline"} -->
+<p class="ks-pullline">Because the best journeys aren’t simply booked, they’re beautifully planned and personally experienced.</p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"ks-signature"} -->
 <p class="ks-signature">Katherine</p>

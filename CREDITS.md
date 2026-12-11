@@ -2,6 +2,8 @@
 
 All draft photography is from [Unsplash](https://unsplash.com) under the [Unsplash License](https://unsplash.com/license): free for commercial use, no permission needed, attribution appreciated but not required. It is placeholder imagery for the first draft; replace it with Katherine's own or supplier photography before launch where possible.
 
+**Portrait of Katherine Scott** (`themes/katherine-scott/assets/images/katherine-scott*`): owned by Katherine; no photo credit required.
+
 | Used for | Photographer | Unsplash page |
 |---|---|---|
 | Page: Home | Tom Podmore | https://unsplash.com/photos/colorful-buildings-on-amalfi-cliffside-1zkHXas1GIo |
@@ -27,7 +29,5 @@ All draft photography is from [Unsplash](https://unsplash.com) under the [Unspla
 | Postcard: Chasing the northern lights in comfort | Vincent Guth | https://unsplash.com/photos/silhouette-of-trees-near-aurora-borealis-at-night-62V7ntlKgL8 |
 | Postcard: Kyoto in the quiet season | Su San Lee | https://unsplash.com/photos/pagoda-surrounded-by-trees-E_eWwM29wfU |
 | Postcard: Venice, after the day-trippers leave | Henrique Ferreira | https://unsplash.com/photos/venice-italy-during-daytime-RKsLQoSnuTc |
-| Home: introduction | Yuliya Pankevich | https://unsplash.com/photos/brown-wooden-lounge-chairs-near-body-of-water-during-daytime-oyxsG2Lh_uA |
 | Enquiry band | Lewis J Goetz | https://unsplash.com/photos/white-concrete-building-near-body-of-water-during-daytime-ZAPIBe5pbx0 |
 | Postcards header | big.tiny.belly | https://unsplash.com/photos/infinity-pool-overlooking-blue-bay-XtnNrQYC7ts |
-| About Me: portrait placeholder | Albert | https://unsplash.com/photos/a-restaurant-with-a-view-of-the-water-YYZU0Lo1uXE |

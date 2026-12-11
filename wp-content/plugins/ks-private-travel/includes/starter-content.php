@@ -2,7 +2,7 @@
 /**
  * One-click starter content: Tools → KS Starter Content.
  *
- * Creates the six pages, nine destinations, six experiences, sample testimonials and three
+ * Creates the six pages, nine destinations, six experiences, client testimonials and three
  * Postcards, sets the front page and posts page, and imports the draft photography.
  * Safe to run twice: anything that already exists (matched by slug) is skipped.
  *
@@ -47,7 +47,7 @@ function kspt_set_photo( $post_id, $photo ) {
 		return;
 	}
 	list( $file, $slug, $author, $alt ) = $photo;
-	$remote = 'https://images.unsplash.com/' . $file . '?q=80&auto=format&fit=crop';
+	$remote                             = 'https://images.unsplash.com/' . $file . '?q=80&auto=format&fit=crop';
 	update_post_meta( $post_id, '_ks_image_credit', sprintf( 'Photo: %s on Unsplash (https://unsplash.com/photos/%s)', $author, $slug ) );
 
 	if ( ! ( defined( 'KSPT_NO_SIDELOAD' ) && KSPT_NO_SIDELOAD ) ) {
@@ -157,7 +157,10 @@ function kspt_import_starter_content() {
 	update_option( 'page_for_posts', $ids['postcards'] );
 
 	// Destinations and experiences.
-	foreach ( array( 'ks_destination' => $data['destinations'], 'ks_experience' => $data['experiences'] ) as $type => $items ) {
+	foreach ( array(
+		'ks_destination' => $data['destinations'],
+		'ks_experience'  => $data['experiences'],
+	) as $type => $items ) {
 		foreach ( $items as $order => $item ) {
 			$title   = $item[0];
 			$region  = 'ks_destination' === $type ? $item[1] : '';
@@ -205,21 +208,38 @@ function kspt_import_starter_content() {
 		$log[] = "Created postcard {$title}";
 	}
 
-	// Sample testimonials (only if none exist yet).
-	if ( ! get_posts( array( 'post_type' => 'ks_testimonial', 'numberposts' => 1, 'post_status' => 'any' ) ) ) {
-		foreach ( $data['testimonials'] as $order => $t ) {
-			wp_insert_post(
-				array(
-					'post_type'    => 'ks_testimonial',
-					'post_status'  => 'publish',
-					'post_title'   => $t[0],
-					'post_content' => $t[1],
-					'post_excerpt' => $t[2],
-					'menu_order'   => $order,
-				)
-			);
+	// Testimonials: add any missing (matched by name); remove the old draft samples.
+	$have  = get_posts(
+		array(
+			'post_type'   => 'ks_testimonial',
+			'numberposts' => -1,
+			'post_status' => 'any',
+		)
+	);
+	$names = array();
+	foreach ( $have as $p ) {
+		if ( 0 === strpos( $p->post_title, 'Sample review' ) ) {
+			wp_delete_post( $p->ID, true );
+			$log[] = 'Removed a sample testimonial';
+		} else {
+			$names[] = $p->post_title;
 		}
-		$log[] = 'Created sample testimonials';
+	}
+	foreach ( $data['testimonials'] as $order => $t ) {
+		if ( in_array( $t[0], $names, true ) ) {
+			continue;
+		}
+		wp_insert_post(
+			array(
+				'post_type'    => 'ks_testimonial',
+				'post_status'  => 'publish',
+				'post_title'   => $t[0],
+				'post_content' => $t[1],
+				'post_excerpt' => $t[2],
+				'menu_order'   => $order,
+			)
+		);
+		$log[] = 'Added testimonial: ' . $t[0];
 	}
 
 	// Remove WordPress's sample content if untouched.

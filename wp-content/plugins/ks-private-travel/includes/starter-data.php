@@ -17,12 +17,12 @@ return array(
 	'regions'      => array( 'Europe', 'Indian Ocean', 'Africa', 'Asia', 'South Pacific', 'The Americas' ),
 
 	'pages'        => array(
-		'home'             => array( 'Home', 'katherine-scott/home', '', 'Thoughtfully planned luxury holidays, shaped entirely around you, from a travel specialist with thirty years in the industry.', array( 'photo-1612698093158-e07ac200d44e', 'colorful-buildings-on-amalfi-cliffside-1zkHXas1GIo', 'Tom Podmore', 'Colourful houses on the Amalfi cliffside above the sea' ) ),
-		'about-me'         => array( 'About Me', 'katherine-scott/about-page', 'page-hero', 'Thirty years in luxury travel, and the reason I now plan every journey personally.', array( 'photo-1596142332133-327e2a0ff006', 'vineyard-rows-on-tuscan-hillside-pnigODapPek', 'Johny Goerend', 'Vineyard rows on a Tuscan hillside' ) ),
-		'experiences'      => array( 'Experiences', 'katherine-scott/experiences-page', 'page-hero', 'Honeymoons, family safaris, private yachts and grand rail journeys, each designed around how you want to feel.', array( 'photo-1561501900-3701fa6a0864', 'building-with-infinity-pool-MA82mPIZeGI', 'Roberto Nickson', 'Infinity pool at a hillside hotel' ) ),
-		'destinations'     => array( 'Destinations', 'katherine-scott/destinations-page', 'page-hero', 'The places I know best, and the hotels, guides and quiet corners that make them special.', array( 'photo-1533656338503-b22f63e96cd8', 'landscape-photo-of-village-houses-near-ocean-kAE6Kd7W2UA', 'silvia trigo', 'Village houses stepping down to the sea on the Amalfi Coast' ) ),
-		'postcards' => array( 'Postcards', '', '', 'Journeys I have taken, hotels I have stayed in and the small details that make a holiday unforgettable.', null ),
-		'contact'          => array( 'Contact', 'katherine-scott/contact-page', 'page-hero', 'Start planning your next holiday with Katherine Scott. Share a few details and I will be in touch personally.', array( 'photo-1582719508461-905c673771fd', 'brown-wooden-lounge-chairs-on-brown-wooden-dock-during-daytime-xEaAoizNFV8', 'Sasha Kaunas', 'Wooden loungers on a dock above clear water' ) ),
+		'home'         => array( 'Home', 'katherine-scott/home', '', 'Thoughtfully planned luxury holidays, shaped entirely around you, from a travel specialist with thirty years in the industry.', array( 'photo-1612698093158-e07ac200d44e', 'colorful-buildings-on-amalfi-cliffside-1zkHXas1GIo', 'Tom Podmore', 'Colourful houses on the Amalfi cliffside above the sea' ) ),
+		'about-me'     => array( 'About Me', 'katherine-scott/about-page', 'page-hero', 'Thirty years in luxury travel, and the reason I now plan every journey personally.', array( 'photo-1596142332133-327e2a0ff006', 'vineyard-rows-on-tuscan-hillside-pnigODapPek', 'Johny Goerend', 'Vineyard rows on a Tuscan hillside' ) ),
+		'experiences'  => array( 'Experiences', 'katherine-scott/experiences-page', 'page-hero', 'Honeymoons, family safaris, private yachts and grand rail journeys, each designed around how you want to feel.', array( 'photo-1561501900-3701fa6a0864', 'building-with-infinity-pool-MA82mPIZeGI', 'Roberto Nickson', 'Infinity pool at a hillside hotel' ) ),
+		'destinations' => array( 'Destinations', 'katherine-scott/destinations-page', 'page-hero', 'The places I know best, and the hotels, guides and quiet corners that make them special.', array( 'photo-1533656338503-b22f63e96cd8', 'landscape-photo-of-village-houses-near-ocean-kAE6Kd7W2UA', 'silvia trigo', 'Village houses stepping down to the sea on the Amalfi Coast' ) ),
+		'postcards'    => array( 'Postcards', '', '', 'Journeys I have taken, hotels I have stayed in and the small details that make a holiday unforgettable.', null ),
+		'contact'      => array( 'Contact', 'katherine-scott/contact-page', 'page-hero', 'Start planning your next holiday with Katherine Scott. Share a few details and I will be in touch personally.', array( 'photo-1582719508461-905c673771fd', 'brown-wooden-lounge-chairs-on-brown-wooden-dock-during-daytime-xEaAoizNFV8', 'Sasha Kaunas', 'Wooden loungers on a dock above clear water' ) ),
 	),
 
 	'destinations' => array(
@@ -52,19 +52,18 @@ return array(
 		array( 'Venice, after the day-trippers leave', 'Placeholder postcard: the hour when Venice falls quiet, and the hotels that let you enjoy it.', '-2 days', array( 'photo-1514890547357-a9ee288728e0', 'venice-italy-during-daytime-RKsLQoSnuTc', 'Henrique Ferreira', 'Gondolas on the Grand Canal in Venice' ) ),
 	),
 
-	// Sample testimonials: wording is illustrative only. Replace with genuine client words before launch.
+	// Testimonials: [ name, quote, trip ]. All genuine client words, added whenever
+	// missing (matched by name). Shown in this order.
 	'testimonials' => array(
-		array( 'Sample review: replace with a client', 'Sample text. Every detail had been thought of, from the boat waiting at the airport to the table for two on the sandbank at sunset. We never once had to ask for anything.', 'Honeymoon, the Maldives' ),
-		array( 'Sample review: replace with a client', 'Sample text. Katherine listened to what three generations of our family wanted and somehow made it all work. The children still talk about the elephants.', 'Family safari, Kenya' ),
-		array( 'Sample review: replace with a client', 'Sample text. Thirty years of knowledge really shows. Every hotel was exactly right for us, and when a flight changed she had sorted it before we even knew.', 'Amalfi Coast and Lake Como' ),
-		array( 'Sample review: replace with a client', 'Sample text. It felt like travelling with a friend who knows everyone. The private tea ceremony in Kyoto was the highlight of our year.', 'Japan in autumn' ),
+		array( 'Tim', "Katherine has been providing travel services for around 10 years to me and my family. We have used Katherine for many short haul holidays (Italy/Greece) as well as more extensive trips such as New Zealand. In addition, Katherine has also provided us with ad hoc travel advice as well as helping us amend flights and resolve travel issues.\n\nKatherine is very professional and excellent at what she does. She is very responsive, proactive and highly customer focused. I cannot recommend her enough and we look forward to continue using her excellent service in the future.", 'Client for ten years: Italy, Greece and New Zealand' ),
+		array( 'Mr & Mrs F', 'Hi Katherine, we are having the most incredible time in Kenya. I can hardly put it into words how wonderful it all is. Hotels and staff have all been fantastic and the wildlife just phenomenal!! The hot air flight was an absolute highlight - so thankful you for arranging this for us.', 'Safari and hot-air balloon flight, Kenya' ),
+		array( 'Mrs S', "I absolutely LOVED the whole thing..!! We were beautifully looked after by the people on the ground from the moment we got OFF the plane in Cairo, to the Departure area at Luxor Airport.\n\nI think this has been the BEST holiday I've ever had... certainly for a VERY long time! Egypt was everything and more I hoped it would be.\n\nSo - Katherine - this is a VERY BIG THANK YOU for all your suggestions and your brilliant arrangements, and for looking after us SO very well.", 'Egypt, from Cairo to Luxor' ),
+		array( 'Tom & Anna', "We had the most amazing time on honeymoon, thank you SO much for all your help in making it the best trip ever! Everything was very very easy - all the transfers, flights etc - thank you!\n\nMauritius was wonderful - perfect opportunity to relax after a full on few weeks. The hotel was great with lots of options of places to sit/eat/drink. We understood why there were so many other couples on honeymoon - it was perfectly designed for it!\n\nWe loved the Safari too - our guide was fantastic and we saw so much (lions, cubs, elephants, cheetahs, rhinos!). Such a fantastic experience and a really lovely place with fab food and service! We can't believe it's all over!! Would love to go back and do it all again!!\n\nThanks again for all your help.", 'Honeymoon: safari and Mauritius' ),
 	),
 
 	// Hotlinked in theme patterns; listed here so CREDITS.md is complete.
 	'theme_photos' => array(
-		array( 'photo-1586611292717-f828b167408c', 'brown-wooden-lounge-chairs-near-body-of-water-during-daytime-oyxsG2Lh_uA', 'Yuliya Pankevich', 'Home: introduction' ),
 		array( 'photo-1586974726316-c6302de6a160', 'white-concrete-building-near-body-of-water-during-daytime-ZAPIBe5pbx0', 'Lewis J Goetz', 'Enquiry band' ),
 		array( 'photo-1543489822-c49534f3271f', 'infinity-pool-overlooking-blue-bay-XtnNrQYC7ts', 'big.tiny.belly', 'Postcards header' ),
-		array( 'photo-1559339352-11d035aa65de', 'a-restaurant-with-a-view-of-the-water-YYZU0Lo1uXE', 'Albert', 'About Me: portrait placeholder' ),
 	),
 );

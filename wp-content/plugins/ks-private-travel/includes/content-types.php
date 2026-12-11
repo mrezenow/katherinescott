@@ -35,7 +35,10 @@ function kspt_register_content_types() {
 					'edit_item'     => __( 'Edit destination', 'ks-private-travel' ),
 				),
 				'menu_icon' => 'dashicons-location-alt',
-				'rewrite'   => array( 'slug' => 'destinations', 'with_front' => false ),
+				'rewrite'   => array(
+					'slug'       => 'destinations',
+					'with_front' => false,
+				),
 			)
 		)
 	);
@@ -52,7 +55,10 @@ function kspt_register_content_types() {
 					'edit_item'     => __( 'Edit experience', 'ks-private-travel' ),
 				),
 				'menu_icon' => 'dashicons-star-filled',
-				'rewrite'   => array( 'slug' => 'experiences', 'with_front' => false ),
+				'rewrite'   => array(
+					'slug'       => 'experiences',
+					'with_front' => false,
+				),
 			)
 		)
 	);

@@ -5,7 +5,10 @@
  * Categories: katherine-scott
  * Description: Introduction and grid of every Experiences entry.
  * Inserter: true
+ *
+ * @package katherine-scott
  */
+
 ?>
 <!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|30"}}},"layout":{"type":"constrained","contentSize":"720px"}} -->
 <div class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--30)">

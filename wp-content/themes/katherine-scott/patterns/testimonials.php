@@ -5,7 +5,10 @@
  * Categories: katherine-scott
  * Description: Client testimonials carousel, fed from Testimonials in wp-admin.
  * Inserter: true
+ *
+ * @package katherine-scott
  */
+
 ?>
 <!-- wp:group {"align":"full","className":"ks-testimonials","backgroundColor":"white","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained","contentSize":"880px"}} -->
 <div class="wp-block-group alignfull ks-testimonials has-white-background-color has-background" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)">
