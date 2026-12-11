@@ -80,8 +80,22 @@ function kspt_agency_node() {
 	if ( count( $address ) > 1 ) {
 		$node['address'] = $address;
 	}
+	// Local base first (Harrogate), then the whole country she sells to.
+	$served = array();
+	if ( kspt_opt( 'locality' ) ) {
+		$served[] = array(
+			'@type' => 'City',
+			'name'  => kspt_opt( 'locality' ),
+		);
+	}
 	if ( kspt_opt( 'country' ) ) {
-		$node['areaServed'] = kspt_opt( 'country' );
+		$served[] = array(
+			'@type' => 'Country',
+			'name'  => kspt_opt( 'country' ),
+		);
+	}
+	if ( $served ) {
+		$node['areaServed'] = $served;
 	}
 	if ( has_site_icon() ) {
 		$node['logo'] = get_site_icon_url( 512 );

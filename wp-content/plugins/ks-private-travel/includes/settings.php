@@ -43,7 +43,28 @@ function kspt_fields() {
  */
 function kspt_opt( $key ) {
 	$opts = get_option( 'kspt_settings', array() );
-	return isset( $opts[ $key ] ) ? (string) $opts[ $key ] : '';
+	if ( isset( $opts[ $key ] ) ) {
+		return (string) $opts[ $key ];
+	}
+	$defaults = kspt_defaults();
+	return $defaults[ $key ] ?? '';
+}
+
+/**
+ * Known facts used until the settings page is first saved.
+ *
+ * Once saved, the saved values win, including a field deliberately left blank.
+ * Networks Katherine is not on stay empty so no icon links to a generic site.
+ *
+ * @return array<string,string>
+ */
+function kspt_defaults() {
+	return array(
+		'locality'  => 'Harrogate',
+		'region'    => 'North Yorkshire',
+		'country'   => 'GB',
+		'instagram' => 'https://www.instagram.com/kscottprivatetravelharrogate/',
+	);
 }
 
 /**
