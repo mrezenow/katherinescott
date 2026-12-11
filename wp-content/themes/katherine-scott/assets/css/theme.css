@@ -314,3 +314,5 @@ p { text-wrap: pretty; }
 .has-slate-background-color .ks-eyebrow { color: var(--wp--preset--color--sand); }
 .ks-contact-card .ks-contact-list span { opacity: 1; }
 .has-slate-background-color a:not(.wp-block-button__link) { color: var(--wp--preset--color--white); }
+/* Footer: Explore sits centred in the space between the brand column and Get in touch. */
+@media (min-width: 782px) { .ks-footer-cols { justify-content: space-between; } .ks-footer-cols > .wp-block-column:not(:first-child) { flex: 0 0 auto !important; } }
