@@ -291,7 +291,6 @@ p { text-wrap: pretty; }
 .ks-carousel__track::-webkit-scrollbar { display: none; }
 .ks-carousel__track:focus-visible { outline: 1px solid var(--ks-line); outline-offset: 8px; }
 .ks-quote { flex: 0 0 100%; min-width: 0; scroll-snap-align: center; margin: 0; padding: 0 clamp(0rem, 4vw, 3rem); text-align: center; box-sizing: border-box; }
-.ks-quote__stars { color: var(--wp--preset--color--gold); letter-spacing: .35em; font-size: .85rem; margin-bottom: 1.25rem; }
 .ks-quote blockquote { margin: 0; padding: 0; border: 0; }
 .ks-quote blockquote p { font-family: var(--wp--preset--font-family--display); font-style: italic; font-weight: 400; font-size: clamp(1.4rem, 2.6vw, 2rem); line-height: 1.45; color: var(--wp--preset--color--slate); margin: 0; }
 .ks-quote blockquote p + p { margin-top: 1em; }

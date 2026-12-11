@@ -2,7 +2,7 @@
 
 All draft photography is from [Unsplash](https://unsplash.com) under the [Unsplash License](https://unsplash.com/license): free for commercial use, no permission needed, attribution appreciated but not required. It is placeholder imagery for the first draft; replace it with Katherine's own or supplier photography before launch where possible.
 
-**Portrait of Katherine Scott** (`themes/katherine-scott/assets/images/katherine-scott*`): supplied by Katherine for this site. Photographer and any credit line required by their licence: to confirm.
+**Portrait of Katherine Scott** (`themes/katherine-scott/assets/images/katherine-scott*`): owned by Katherine; no photo credit required.
 
 | Used for | Photographer | Unsplash page |
 |---|---|---|
