@@ -39,7 +39,7 @@ p { text-wrap: pretty; }
 
 /* Header: white, edged top and bottom in slate and gold */
 .ks-header { position: sticky; top: 0; z-index: 50; padding: 6px !important; }
-.ks-header > .ks-header__row { max-width: none !important; border: 1px solid var(--wp--preset--color--slate); border-radius: 10px; padding: .75rem clamp(1.25rem, 3vw, 2.5rem) .75rem .75rem; box-sizing: border-box; }
+.ks-header > .ks-header__row { max-width: none !important; border: 1px solid var(--wp--preset--color--slate); border-radius: 10px; padding: 1.1rem clamp(1.25rem, 3vw, 2.5rem) 1.1rem .75rem; box-sizing: border-box; }
 .admin-bar .ks-header { top: 32px; }
 .ks-nav-wrap { gap: 2.25rem; align-items: center; }
 .ks-nav { gap: clamp(1.1rem, 2vw, 2rem) !important; font-size: .8rem !important; letter-spacing: .16em !important; text-transform: uppercase; }
@@ -53,7 +53,7 @@ p { text-wrap: pretty; }
 /* Mobile menu overlay: the header frame stays put, the menu unfolds beneath it */
 .ks-menu-brand, .ks-menu-foot { display: none; }
 .ks-nav .wp-block-navigation__responsive-container.is-menu-open {
-	--ks-menu-bar: 3.25rem; /* matches the mobile header frame */
+	--ks-menu-bar: 3.75rem; /* matches the mobile header frame */
 	padding: 6px !important; background: var(--wp--preset--color--ivory) !important; color: var(--wp--preset--color--slate) !important;
 	animation: ks-menu-fade .3s ease both;
 }
@@ -136,25 +136,25 @@ p { text-wrap: pretty; }
 	.ks-header .ks-brand { --ks-name: .92rem; --ks-tag: .52rem; --ks-gap: .28rem; column-gap: .55rem; }
 	.ks-wordmark { letter-spacing: .1em; }
 	.ks-tagline { letter-spacing: .34em; }
-	.ks-header > .ks-header__row { padding: .5rem .75rem .5rem .5rem; }
+	.ks-header > .ks-header__row { padding: .75rem .75rem .75rem .5rem; }
 }
 
 /* Header on the primary grey: ivory type, gold-light hairline frame, ivory Enquire button */
-.ks-header { --ks-header-line: rgba(231, 203, 156, .55); background: var(--wp--preset--color--slate); color: var(--wp--preset--color--ivory); }
+.ks-header { --ks-header-line: rgba(231, 203, 156, .55); background: var(--wp--preset--color--slate-deep); color: var(--wp--preset--color--ivory); }
 .ks-header > .ks-header__row { border-color: var(--ks-header-line); }
 .ks-header .ks-wordmark a { color: var(--wp--preset--color--ivory); }
 .ks-header .ks-tagline { color: var(--wp--preset--color--gold-light); }
-.ks-header .ks-monogram a { color: var(--wp--preset--color--ivory); border-color: var(--wp--preset--color--gold-light); box-shadow: inset 0 0 0 4px var(--wp--preset--color--slate), inset 0 0 0 5px var(--ks-header-line); }
+.ks-header .ks-monogram a { color: var(--wp--preset--color--ivory); border-color: var(--wp--preset--color--gold-light); box-shadow: inset 0 0 0 4px var(--wp--preset--color--slate-deep), inset 0 0 0 5px var(--ks-header-line); }
 .ks-header .ks-nav a { color: var(--wp--preset--color--ivory); background-image: linear-gradient(var(--wp--preset--color--gold-light), var(--wp--preset--color--gold-light)); }
 .ks-header .ks-nav a:hover, .ks-header .ks-nav .current-menu-item > a, .ks-header .ks-nav a[aria-current="page"] { color: var(--wp--preset--color--white); }
 .ks-header .ks-header-cta { border-left-color: var(--ks-header-line); }
-.ks-header .ks-btn-slate .wp-block-button__link { background: var(--wp--preset--color--ivory); color: var(--wp--preset--color--slate); }
+.ks-header .ks-btn-slate .wp-block-button__link { background: var(--wp--preset--color--ivory); color: var(--wp--preset--color--slate-deep); }
 .ks-header .ks-btn-slate .wp-block-button__link:hover { background: var(--wp--preset--color--gold-light); color: var(--wp--preset--color--slate-deep); }
 .ks-header .ks-nav .wp-block-navigation__responsive-container-open { color: var(--wp--preset--color--ivory); }
 
 /* Overlay: the same grey bar across the top, ivory menu beneath */
 .ks-header .ks-nav .wp-block-navigation__responsive-container.is-menu-open {
-	background: linear-gradient(var(--wp--preset--color--slate), var(--wp--preset--color--slate)) top / 100% calc(var(--ks-menu-bar) + 12px) no-repeat, var(--wp--preset--color--ivory) !important;
+	background: linear-gradient(var(--wp--preset--color--slate-deep), var(--wp--preset--color--slate-deep)) top / 100% calc(var(--ks-menu-bar) + 12px) no-repeat, var(--wp--preset--color--ivory) !important;
 }
 .ks-header .ks-nav .is-menu-open .ks-menu-brand { border-color: var(--ks-header-line); }
 .ks-header .ks-nav .is-menu-open .wp-block-navigation__responsive-container-close { color: var(--wp--preset--color--ivory); }
