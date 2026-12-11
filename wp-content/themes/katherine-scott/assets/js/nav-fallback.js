@@ -63,12 +63,34 @@
 	} );
 
 	document.addEventListener( 'keydown', function ( e ) {
-		if ( e.key !== 'Escape' ) {
+		var open = document.querySelector( '.wp-block-navigation__responsive-container.is-menu-open' );
+		if ( ! open ) {
 			return;
 		}
-		var open = document.querySelector( '.wp-block-navigation__responsive-container.is-menu-open' );
-		if ( open ) {
+		if ( e.key === 'Escape' ) {
 			later( open, false );
+			return;
+		}
+		// Keep Tab inside the open menu (WordPress does this itself when its script runs).
+		if ( e.key === 'Tab' && ! e.defaultPrevented ) {
+			var items = Array.prototype.filter.call(
+				open.querySelectorAll( 'a[href], button:not([disabled])' ),
+				function ( el ) { return el.offsetParent !== null && el.tabIndex !== -1; }
+			);
+			if ( ! items.length ) {
+				return;
+			}
+			var first = items[ 0 ], last = items[ items.length - 1 ];
+			if ( e.shiftKey && document.activeElement === first ) {
+				last.focus();
+				e.preventDefault();
+			} else if ( ! e.shiftKey && document.activeElement === last ) {
+				first.focus();
+				e.preventDefault();
+			} else if ( ! open.contains( document.activeElement ) ) {
+				first.focus();
+				e.preventDefault();
+			}
 		}
 	} );
 }() );

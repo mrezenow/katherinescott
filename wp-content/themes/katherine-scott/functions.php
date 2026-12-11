@@ -91,3 +91,59 @@ add_action(
 function katherine_scott_img( $photo, $width = 2000 ) {
 	return esc_url( 'https://images.unsplash.com/' . $photo . '?w=' . (int) $width . '&q=80&auto=format&fit=crop' );
 }
+
+/**
+ * Dress the mobile menu overlay.
+ *
+ * The core Navigation overlay is a bare list of links. For the header menu
+ * (class "ks-nav") this adds the brand lockup above the links and an enquiry
+ * call to action plus social links below them. Both are hidden by CSS unless
+ * the overlay is open, so the desktop menu is unchanged.
+ */
+add_filter(
+	'render_block_core/navigation',
+	function ( $html, $block ) {
+		$class = $block['attrs']['className'] ?? '';
+		if ( ! preg_match( '/(^|\s)ks-nav(\s|$)/', $class ) || 'never' === ( $block['attrs']['overlayMenu'] ?? 'mobile' ) ) {
+			return $html;
+		}
+		if ( ! preg_match( '/<div\s+class="wp-block-navigation__responsive-container-content"[^>]*>/', $html, $m, PREG_OFFSET_CAPTURE ) ) {
+			return $html;
+		}
+		$at = $m[0][1] + strlen( $m[0][0] );
+		return substr_replace( $html, katherine_scott_menu_extras(), $at, 0 );
+	},
+	10,
+	2
+);
+
+/**
+ * Markup added inside the mobile menu overlay.
+ *
+ * Social icons come from the KS Travel Collection plugin (Settings → Travel
+ * Collection); with no profiles saved, that row is simply left out.
+ *
+ * @return string
+ */
+function katherine_scott_menu_extras() {
+	$home    = esc_url( home_url( '/' ) );
+	$name    = esc_html( get_bloginfo( 'name' ) );
+	$tagline = esc_html( get_bloginfo( 'description' ) );
+	$social  = shortcode_exists( 'ks_social_links' ) ? do_shortcode( '[ks_social_links]' ) : '';
+
+	$brand = '<div class="ks-menu-brand ks-brand">'
+		. '<p class="ks-monogram"><a href="' . $home . '" aria-hidden="true" tabindex="-1">KS</a></p>'
+		. '<p class="ks-wordmark"><a href="' . $home . '" rel="home">' . $name . '</a></p>'
+		. ( $tagline ? '<p class="ks-tagline">' . $tagline . '</p>' : '' )
+		. '</div>';
+
+	$foot = '<div class="ks-menu-foot">'
+		. '<p class="ks-menu-note">' . esc_html__( 'Every journey begins with a conversation.', 'katherine-scott' ) . '</p>'
+		. '<div class="wp-block-buttons"><div class="wp-block-button ks-btn-slate">'
+		. '<a class="wp-block-button__link wp-element-button" href="' . esc_url( home_url( '/contact/#enquiry' ) ) . '">' . esc_html__( 'Begin your enquiry', 'katherine-scott' ) . '</a>'
+		. '</div></div>'
+		. $social
+		. '</div>';
+
+	return $brand . $foot;
+}
