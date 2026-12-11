@@ -12,9 +12,8 @@
  * add a "Read all reviews on Google" link under the carousel. To pull reviews in
  * automatically later, hook the `kspt_testimonials` filter (see README).
  *
- * No star ratings are shown (clients give words, not scores) and no Review /
- * AggregateRating schema is output: Google ignores self-serving reviews of a
- * business on its own site.
+ * No Review / AggregateRating schema is output on purpose: Google ignores
+ * self-serving reviews of a business on its own site.
  *
  * @package ks-private-travel
  */
@@ -101,14 +100,15 @@ add_shortcode(
 			$badge   = 'google' === $t['source'] ? '<span class="ks-quote__source">' . $google . esc_html__( 'Google review', 'ks-private-travel' ) . '</span>' : '';
 			$name    = $t['url'] ? '<a href="' . esc_url( $t['url'] ) . '" rel="noopener" target="_blank">' . esc_html( $t['name'] ) . '</a>' : esc_html( $t['name'] );
 			$slides .= sprintf(
-				'<figure class="ks-quote%6$s" role="group" aria-roledescription="slide" aria-label="%1$s"><blockquote>%2$s</blockquote><figcaption><span class="ks-quote__name">%3$s</span>%4$s%5$s</figcaption></figure>',
+				'<figure class="ks-quote%7$s" role="group" aria-roledescription="slide" aria-label="%1$s"><div class="ks-quote__stars" aria-label="%2$s">★★★★★</div><blockquote>%3$s</blockquote><figcaption><span class="ks-quote__name">%4$s</span>%5$s%6$s</figcaption></figure>',
 				/* translators: 1: slide number, 2: total */
 				esc_attr( sprintf( __( '%1$d of %2$d', 'ks-private-travel' ), $i + 1, count( $items ) ) ),
+				esc_attr__( 'Five stars', 'ks-private-travel' ),
 				wpautop( esc_html( $t['quote'] ) ),
 				$name,
 				$t['trip'] ? '<span class="ks-quote__trip">' . esc_html( $t['trip'] ) . '</span>' : '',
 				$badge,
-				strlen( $t['quote'] ) > 280 ? ' ks-quote--long' : ''
+				strlen( $t['quote'] ) > 280 ? ' ks-quote--long' . ( strlen( $t['quote'] ) > 600 ? ' ks-quote--xlong' : '' ) : ''
 			);
 		}
 

@@ -291,11 +291,14 @@ p { text-wrap: pretty; }
 .ks-carousel__track::-webkit-scrollbar { display: none; }
 .ks-carousel__track:focus-visible { outline: 1px solid var(--ks-line); outline-offset: 8px; }
 .ks-quote { flex: 0 0 100%; min-width: 0; scroll-snap-align: center; margin: 0; padding: 0 clamp(0rem, 4vw, 3rem); text-align: center; box-sizing: border-box; }
+.ks-quote__stars { color: var(--wp--preset--color--gold); letter-spacing: .35em; font-size: .85rem; margin-bottom: 1.25rem; }
 .ks-quote blockquote { margin: 0; padding: 0; border: 0; }
 .ks-quote blockquote p { font-family: var(--wp--preset--font-family--display); font-style: italic; font-weight: 400; font-size: clamp(1.4rem, 2.6vw, 2rem); line-height: 1.45; color: var(--wp--preset--color--slate); margin: 0; }
 .ks-quote blockquote p + p { margin-top: 1em; }
 .ks-quote blockquote p:first-child::before { content: "\201C"; } .ks-quote blockquote p:last-child::after { content: "\201D"; }
 .ks-quote--long blockquote p { font-size: clamp(1.15rem, 1rem + .9vw, 1.5rem); line-height: 1.5; }
+.ks-quote--xlong blockquote p { font-size: clamp(1.05rem, .95rem + .55vw, 1.25rem); }
+.ks-carousel__track { align-items: center; }
 .ks-quote figcaption { margin-top: 1.75rem; display: flex; flex-direction: column; align-items: center; gap: .3rem; }
 .ks-quote__name { font-size: .78rem; letter-spacing: .22em; text-transform: uppercase; color: var(--wp--preset--color--slate); }
 .ks-quote__name a { color: inherit; text-decoration: none; }

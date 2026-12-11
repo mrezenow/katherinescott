@@ -2,7 +2,7 @@
 /**
  * One-click starter content: Tools → KS Starter Content.
  *
- * Creates the six pages, nine destinations, six experiences, sample testimonials and three
+ * Creates the six pages, nine destinations, six experiences, client testimonials and three
  * Postcards, sets the front page and posts page, and imports the draft photography.
  * Safe to run twice: anything that already exists (matched by slug) is skipped.
  *
@@ -208,7 +208,7 @@ function kspt_import_starter_content() {
 		$log[] = "Created postcard {$title}";
 	}
 
-	// Testimonials: genuine ones whenever missing (matched by name), samples only on a fresh site.
+	// Testimonials: add any missing (matched by name); remove the old draft samples.
 	$have  = get_posts(
 		array(
 			'post_type'   => 'ks_testimonial',
@@ -216,10 +216,17 @@ function kspt_import_starter_content() {
 			'post_status' => 'any',
 		)
 	);
-	$names = wp_list_pluck( $have, 'post_title' );
+	$names = array();
+	foreach ( $have as $p ) {
+		if ( 0 === strpos( $p->post_title, 'Sample review' ) ) {
+			wp_delete_post( $p->ID, true );
+			$log[] = 'Removed a sample testimonial';
+		} else {
+			$names[] = $p->post_title;
+		}
+	}
 	foreach ( $data['testimonials'] as $order => $t ) {
-		$genuine = ! empty( $t[3] );
-		if ( $genuine ? in_array( $t[0], $names, true ) : (bool) $have ) {
+		if ( in_array( $t[0], $names, true ) ) {
 			continue;
 		}
 		wp_insert_post(
@@ -229,7 +236,7 @@ function kspt_import_starter_content() {
 				'post_title'   => $t[0],
 				'post_content' => $t[1],
 				'post_excerpt' => $t[2],
-				'menu_order'   => $genuine ? -10 + $order : $order,
+				'menu_order'   => $order,
 			)
 		);
 		$log[] = 'Added testimonial: ' . $t[0];

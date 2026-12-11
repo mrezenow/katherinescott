@@ -30,7 +30,7 @@ Requires WordPress 6.5+ and PHP 7.4+ (tested on WordPress 7.2 with PHP 8.3; pass
 
 ## Testimonials
 
-Add them under **Testimonials** in wp-admin: title = client name as shown ("Sarah & James, London"), content = the quote, excerpt = the trip. They appear in the carousel on the Home and About Me pages (pattern "Testimonials carousel", shortcode `[ks_testimonials]`). The four starter testimonials are labelled samples and must be replaced with genuine client words.
+Add them under **Testimonials** in wp-admin: title = client name as shown ("Sarah & James, London"), content = the quote, excerpt = the trip. They appear in the carousel on the Home and About Me pages (pattern "Testimonials carousel", shortcode `[ks_testimonials]`). The importer adds the four genuine client testimonials (Tim, Mr & Mrs F, Mrs S, Tom & Anna) and removes the old draft samples. Each shows five stars.
 
 Google reviews, now: paste the Google reviews link into Settings → Travel Collection to show "Read all reviews on Google" under the carousel. Mark an individual testimonial as a Google review by adding the custom fields `_ks_source` = `google` and `_ks_source_url` = link to the review.
 
