@@ -171,6 +171,15 @@ function kspt_person_node() {
 		'url'        => home_url( '/about-me/' ),
 		'knowsAbout' => array( 'Luxury travel', 'Tailor-made itineraries', 'Destination expertise' ),
 	);
+	/**
+	 * Filter the URL of Katherine's portrait (the theme supplies it).
+	 *
+	 * @param string $url Image URL.
+	 */
+	$image = (string) apply_filters( 'kspt_person_image', '' );
+	if ( $image ) {
+		$node['image'] = $image;
+	}
 	$same = array_values( array_intersect_key( kspt_social_profiles(), array_flip( array( 'linkedin', 'instagram' ) ) ) );
 	if ( $same ) {
 		$node['sameAs'] = $same;

@@ -60,7 +60,7 @@ function kspt_get_testimonials( $limit = 8 ) {
 		)
 	) as $p ) {
 		$items[] = array(
-			'quote'  => wp_strip_all_tags( $p->post_content ),
+			'quote'  => trim( wp_strip_all_tags( $p->post_content ) ),
 			'name'   => get_the_title( $p ),
 			'trip'   => $p->post_excerpt,
 			'source' => (string) get_post_meta( $p->ID, '_ks_source', true ),
@@ -100,14 +100,15 @@ add_shortcode(
 			$badge   = 'google' === $t['source'] ? '<span class="ks-quote__source">' . $google . esc_html__( 'Google review', 'ks-private-travel' ) . '</span>' : '';
 			$name    = $t['url'] ? '<a href="' . esc_url( $t['url'] ) . '" rel="noopener" target="_blank">' . esc_html( $t['name'] ) . '</a>' : esc_html( $t['name'] );
 			$slides .= sprintf(
-				'<figure class="ks-quote" role="group" aria-roledescription="slide" aria-label="%1$s"><div class="ks-quote__stars" aria-label="%2$s">★★★★★</div><blockquote><p>%3$s</p></blockquote><figcaption><span class="ks-quote__name">%4$s</span>%5$s%6$s</figcaption></figure>',
+				'<figure class="ks-quote%7$s" role="group" aria-roledescription="slide" aria-label="%1$s"><div class="ks-quote__stars" aria-label="%2$s">★★★★★</div><blockquote>%3$s</blockquote><figcaption><span class="ks-quote__name">%4$s</span>%5$s%6$s</figcaption></figure>',
 				/* translators: 1: slide number, 2: total */
 				esc_attr( sprintf( __( '%1$d of %2$d', 'ks-private-travel' ), $i + 1, count( $items ) ) ),
 				esc_attr__( 'Five stars', 'ks-private-travel' ),
-				esc_html( $t['quote'] ),
+				wpautop( esc_html( $t['quote'] ) ),
 				$name,
 				$t['trip'] ? '<span class="ks-quote__trip">' . esc_html( $t['trip'] ) . '</span>' : '',
-				$badge
+				$badge,
+				strlen( $t['quote'] ) > 280 ? ' ks-quote--long' : ''
 			);
 		}
 

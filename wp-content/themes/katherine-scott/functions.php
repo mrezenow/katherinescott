@@ -147,3 +147,31 @@ function katherine_scott_menu_extras() {
 
 	return $brand . $foot;
 }
+
+/**
+ * Katherine's portrait ships with the theme in three WebP widths. Give any image
+ * block that uses it a srcset, so phones fetch the 480px file.
+ */
+add_filter(
+	'render_block_core/image',
+	function ( $html ) {
+		if ( false === strpos( $html, 'assets/images/katherine-scott-800.webp' ) || false !== strpos( $html, 'srcset=' ) ) {
+			return $html;
+		}
+		$set = array();
+		foreach ( array( 480, 800, 1179 ) as $w ) {
+			$set[] = esc_url( get_theme_file_uri( 'assets/images/katherine-scott-' . $w . '.webp' ) ) . ' ' . $w . 'w';
+		}
+		return preg_replace( '/<img\b/', '<img srcset="' . esc_attr( implode( ', ', $set ) ) . '" sizes="(max-width: 781px) 92vw, 40vw" width="1179" height="1798"', $html, 1 );
+	}
+);
+
+/**
+ * Use the portrait for Katherine in the structured data (schema.org Person).
+ */
+add_filter(
+	'kspt_person_image',
+	function () {
+		return get_theme_file_uri( 'assets/images/katherine-scott.jpg' );
+	}
+);

@@ -52,8 +52,10 @@ return array(
 		array( 'Venice, after the day-trippers leave', 'Placeholder postcard: the hour when Venice falls quiet, and the hotels that let you enjoy it.', '-2 days', array( 'photo-1514890547357-a9ee288728e0', 'venice-italy-during-daytime-RKsLQoSnuTc', 'Henrique Ferreira', 'Gondolas on the Grand Canal in Venice' ) ),
 	),
 
-	// Sample testimonials: wording is illustrative only. Replace with genuine client words before launch.
+	// Testimonials: [ name, quote, trip, genuine ]. Genuine ones are added even when
+	// testimonials already exist; samples (illustrative only) only on a fresh site.
 	'testimonials' => array(
+		array( 'Tim', "Katherine has been providing travel services for around 10 years to me and my family. We have used Katherine for many short haul holidays (Italy/Greece) as well as more extensive trips such as New Zealand. In addition, Katherine has also provided us with ad hoc travel advice as well as helping us amend flights and resolve travel issues.\n\nKatherine is very professional and excellent at what she does. She is very responsive, proactive and highly customer focused. I cannot recommend her enough and we look forward to continue using her excellent service in the future.", 'Client for ten years: Italy, Greece and New Zealand', true ),
 		array( 'Sample review: replace with a client', 'Sample text. Every detail had been thought of, from the boat waiting at the airport to the table for two on the sandbank at sunset. We never once had to ask for anything.', 'Honeymoon, the Maldives' ),
 		array( 'Sample review: replace with a client', 'Sample text. Katherine listened to what three generations of our family wanted and somehow made it all work. The children still talk about the elephants.', 'Family safari, Kenya' ),
 		array( 'Sample review: replace with a client', 'Sample text. Thirty years of knowledge really shows. Every hotel was exactly right for us, and when a flight changed she had sorted it before we even knew.', 'Amalfi Coast and Lake Como' ),
@@ -62,9 +64,7 @@ return array(
 
 	// Hotlinked in theme patterns; listed here so CREDITS.md is complete.
 	'theme_photos' => array(
-		array( 'photo-1586611292717-f828b167408c', 'brown-wooden-lounge-chairs-near-body-of-water-during-daytime-oyxsG2Lh_uA', 'Yuliya Pankevich', 'Home: introduction' ),
 		array( 'photo-1586974726316-c6302de6a160', 'white-concrete-building-near-body-of-water-during-daytime-ZAPIBe5pbx0', 'Lewis J Goetz', 'Enquiry band' ),
 		array( 'photo-1543489822-c49534f3271f', 'infinity-pool-overlooking-blue-bay-XtnNrQYC7ts', 'big.tiny.belly', 'Postcards header' ),
-		array( 'photo-1559339352-11d035aa65de', 'a-restaurant-with-a-view-of-the-water-YYZU0Lo1uXE', 'Albert', 'About Me: portrait placeholder' ),
 	),
 );

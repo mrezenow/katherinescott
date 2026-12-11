@@ -198,6 +198,8 @@ p { text-wrap: pretty; }
 /* Lead + signature */
 .ks-lead { font-family: var(--wp--preset--font-family--display); font-size: clamp(1.4rem, 2.2vw, 1.75rem); line-height: 1.45; color: var(--wp--preset--color--slate); }
 .ks-signature { font-family: var(--wp--preset--font-family--display); font-style: italic; font-size: 2rem; color: #9a7a45; margin-block: .5rem 1.5rem; }
+.ks-pullline { font-family: var(--wp--preset--font-family--display); font-style: italic; font-size: clamp(1.35rem, 1.1rem + 1vw, 1.75rem); line-height: 1.35; color: var(--wp--preset--color--slate); margin-block: 2rem 0; }
+@media (min-width: 782px) { .ks-sticky { position: sticky; top: 8rem; } }
 
 /* Arch image */
 .is-style-ks-arch img { border-radius: 999px 999px 4px 4px; }
@@ -292,7 +294,9 @@ p { text-wrap: pretty; }
 .ks-quote__stars { color: var(--wp--preset--color--gold); letter-spacing: .35em; font-size: .85rem; margin-bottom: 1.25rem; }
 .ks-quote blockquote { margin: 0; padding: 0; border: 0; }
 .ks-quote blockquote p { font-family: var(--wp--preset--font-family--display); font-style: italic; font-weight: 400; font-size: clamp(1.4rem, 2.6vw, 2rem); line-height: 1.45; color: var(--wp--preset--color--slate); margin: 0; }
-.ks-quote blockquote p::before { content: "\201C"; } .ks-quote blockquote p::after { content: "\201D"; }
+.ks-quote blockquote p + p { margin-top: 1em; }
+.ks-quote blockquote p:first-child::before { content: "\201C"; } .ks-quote blockquote p:last-child::after { content: "\201D"; }
+.ks-quote--long blockquote p { font-size: clamp(1.15rem, 1rem + .9vw, 1.5rem); line-height: 1.5; }
 .ks-quote figcaption { margin-top: 1.75rem; display: flex; flex-direction: column; align-items: center; gap: .3rem; }
 .ks-quote__name { font-size: .78rem; letter-spacing: .22em; text-transform: uppercase; color: var(--wp--preset--color--slate); }
 .ks-quote__name a { color: inherit; text-decoration: none; }

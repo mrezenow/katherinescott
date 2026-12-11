@@ -208,27 +208,31 @@ function kspt_import_starter_content() {
 		$log[] = "Created postcard {$title}";
 	}
 
-	// Sample testimonials (only if none exist yet).
-	if ( ! get_posts(
+	// Testimonials: genuine ones whenever missing (matched by name), samples only on a fresh site.
+	$have  = get_posts(
 		array(
 			'post_type'   => 'ks_testimonial',
-			'numberposts' => 1,
+			'numberposts' => -1,
 			'post_status' => 'any',
 		)
-	) ) {
-		foreach ( $data['testimonials'] as $order => $t ) {
-			wp_insert_post(
-				array(
-					'post_type'    => 'ks_testimonial',
-					'post_status'  => 'publish',
-					'post_title'   => $t[0],
-					'post_content' => $t[1],
-					'post_excerpt' => $t[2],
-					'menu_order'   => $order,
-				)
-			);
+	);
+	$names = wp_list_pluck( $have, 'post_title' );
+	foreach ( $data['testimonials'] as $order => $t ) {
+		$genuine = ! empty( $t[3] );
+		if ( $genuine ? in_array( $t[0], $names, true ) : (bool) $have ) {
+			continue;
 		}
-		$log[] = 'Created sample testimonials';
+		wp_insert_post(
+			array(
+				'post_type'    => 'ks_testimonial',
+				'post_status'  => 'publish',
+				'post_title'   => $t[0],
+				'post_content' => $t[1],
+				'post_excerpt' => $t[2],
+				'menu_order'   => $genuine ? -10 + $order : $order,
+			)
+		);
+		$log[] = 'Added testimonial: ' . $t[0];
 	}
 
 	// Remove WordPress's sample content if untouched.
