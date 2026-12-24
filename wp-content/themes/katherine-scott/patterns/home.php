@@ -50,7 +50,7 @@ $intro = get_theme_file_uri( 'assets/images/katherine-scott-800.webp' );
 <p class="ks-eyebrow ks-eyebrow--dark">A personal approach</p>
 <!-- /wp:paragraph -->
 <!-- wp:heading -->
-<h2 class="wp-block-heading">Thirty years of travel, now one conversation at a time</h2>
+<h2 class="wp-block-heading">Luxury travel, personally curated</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
 <p>After three decades designing holidays for some of the most discerning travellers, I have started Katherine Scott Travel Collection to do the part I love most: listening to my clients’ needs, and then building a journey that could only be yours.</p>
