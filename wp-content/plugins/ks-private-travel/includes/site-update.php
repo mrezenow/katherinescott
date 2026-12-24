@@ -32,7 +32,7 @@ function kspt_run_site_update() {
 			kspt_update_about_photo(),
 			kspt_replace_text( 'about-me', array( 'Placeholder: ATOL and ABTA (or equivalent) membership numbers go here once confirmed.', $first ), $protection, 'About Me: ABTA, IATA, ATOL and AITO wording' ),
 			kspt_replace_text( 'contact', array( 'Placeholder answer: ATOL and ABTA details once confirmed.', $first ), $protection, 'Contact: financial protection answer' ),
-			kspt_replace_text( 'destinations', '>The right hotel, the right room, the right time of year.', '>From the cliffs of the Amalfi Coast to the lagoons of French Polynesia, these are the places I know intimately: the right hotel, the right room, the right time of year.', 'Destinations: introduction kept as it was (versions 0.4.0 and 0.5.0 shortened it)' ),
+			kspt_remove_destinations_intro(),
 			kspt_update_destinations_line( $data['pages']['destinations'][3] ),
 			kspt_swap_photo( 'destinations', 'page', 'silvia trigo', $data['pages']['destinations'][4], 'Destinations: world map' ),
 			kspt_swap_photo( 'grand-rail-journeys', 'ks_experience', 'Jennifer Latuperisa-Andresen', $experiences['Grand Rail Journeys'][2], 'Grand Rail Journeys: photo' ),
@@ -124,6 +124,33 @@ function kspt_update_destinations_line( $new ) {
 		return "Not changed – {$label} (the original line has been edited)";
 	}
 	return kspt_save_page( $page->ID, array( 'post_excerpt' => $new ), $label );
+}
+
+/**
+ * Remove the paragraph under the Destinations header, which the new line replaces.
+ *
+ * Matches the original paragraph and the shorter one written by version 0.4.0.
+ *
+ * @return string Log line.
+ */
+function kspt_remove_destinations_intro() {
+	$label = 'Destinations: old introduction removed, so the new line stands alone';
+	$page  = get_page_by_path( 'destinations' );
+	if ( ! $page ) {
+		return "Not changed – {$label} (page not found)";
+	}
+	$intro   = '(?:From the cliffs of the Amalfi Coast to the lagoons of French Polynesia, these are the places I know intimately: the|The) right hotel, the right room, the right time of year\. Each is a starting point; your holiday will be designed from scratch\.';
+	$content = preg_replace(
+		'#<!-- wp:group [^\n]*?-->\s*<div[^>]*>\s*<!-- wp:paragraph [^\n]*?-->\s*<p class="ks-lead">' . $intro . '</p>\s*<!-- /wp:paragraph -->\s*</div>\s*<!-- /wp:group -->\s*#',
+		'',
+		$page->post_content,
+		1,
+		$count
+	);
+	if ( ! $count ) {
+		return false === strpos( $page->post_content, 'ks-lead' ) ? "Already done – {$label}" : "Not changed – {$label} (the original text has been edited)";
+	}
+	return kspt_save_page( $page->ID, array( 'post_content' => $content ), $label );
 }
 
 /**
