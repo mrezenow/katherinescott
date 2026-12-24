@@ -61,7 +61,7 @@ function kspt_enquiry_fields() {
 		'ks_interest'   => array( __( 'Where are you dreaming of?', 'ks-private-travel' ), 'text', false, 200 ),
 		'ks_when'       => array( __( 'When would you like to travel?', 'ks-private-travel' ), 'text', false, 200 ),
 		'ks_party'      => array( __( 'Who is travelling?', 'ks-private-travel' ), 'select', false, array( 'Just me', 'Two of us', 'Family with children', 'Group of friends', 'Not sure yet' ) ),
-		'ks_budget'     => array( __( 'Approximate budget', 'ks-private-travel' ), 'select', false, array( 'Under £5,000', '£5,000 to £10,000', '£10,000 to £20,000', '£20,000 and above', 'Prefer to discuss' ) ),
+		'ks_budget'     => array( __( 'Approximate budget', 'ks-private-travel' ), 'text', false, 100 ),
 		'ks_message'    => array( __( 'Tell me a little more', 'ks-private-travel' ), 'textarea', false, 5000 ),
 	);
 }

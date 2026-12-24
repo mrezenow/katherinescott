@@ -23,13 +23,15 @@ function kspt_run_site_update() {
 	}
 	$data        = require KSPT_DIR . 'includes/starter-data.php';
 	$experiences = array_column( $data['experiences'], null, 0 );
-	$protection  = 'I work through Select World Travel (ABTA 89917, IATA 9123382-2). The protection that applies depends on what you book, so I will explain exactly what covers your holiday before you pay anything.';
+	$rest        = ' The protection that applies depends on what you book, so I will explain exactly what covers your holiday before you pay anything.';
+	$first       = 'I work through Select World Travel (ABTA 89917, IATA 9123382-2).' . $rest; // Wording used by version 0.4.0.
+	$protection  = 'I work through Select World Travel (ABTA 89917, IATA 9123382-2, ATOL 3262), which is also a member of AITO, the Specialist Travel Association.' . $rest;
 
 	return array_merge(
 		array(
 			kspt_update_about_photo(),
-			kspt_replace_text( 'about-me', 'Placeholder: ATOL and ABTA (or equivalent) membership numbers go here once confirmed.', $protection, 'About Me: ABTA and IATA wording' ),
-			kspt_replace_text( 'contact', 'Placeholder answer: ATOL and ABTA details once confirmed.', $protection, 'Contact: financial protection answer' ),
+			kspt_replace_text( 'about-me', array( 'Placeholder: ATOL and ABTA (or equivalent) membership numbers go here once confirmed.', $first ), $protection, 'About Me: ABTA, IATA, ATOL and AITO wording' ),
+			kspt_replace_text( 'contact', array( 'Placeholder answer: ATOL and ABTA details once confirmed.', $first ), $protection, 'Contact: financial protection answer' ),
 			kspt_replace_text( 'destinations', 'From the cliffs of the Amalfi Coast to the lagoons of French Polynesia, these are the places I know intimately: the right hotel, the right room, the right time of year.', 'The right hotel, the right room, the right time of year.', 'Destinations: introduction shortened so it does not repeat the new line' ),
 			kspt_update_destinations_line( $data['pages']['destinations'][3] ),
 			kspt_swap_photo( 'destinations', 'page', 'silvia trigo', $data['pages']['destinations'][4], 'Destinations: world map' ),
@@ -37,17 +39,17 @@ function kspt_run_site_update() {
 			kspt_swap_photo( 'villas-private-homes', 'ks_experience', 'VJ Von Art', $experiences['Villas & Private Homes'][2], 'Villas & Private Homes: photo' ),
 		),
 		kspt_swap_city_breaks( $experiences['Wellness'], array_search( 'Wellness', array_column( $data['experiences'], 0 ), true ) ),
-		array( kspt_fill_blank_settings( array( 'abta', 'facebook' ) ) )
+		array( kspt_fill_blank_settings( array( 'abta', 'atol', 'facebook' ) ) )
 	);
 }
 
 /**
- * Replace one exact passage in a page.
+ * Replace one exact passage in a page. Several earlier versions of it may be given.
  *
- * @param string $slug  Page slug.
- * @param string $old   Original passage.
- * @param string $new   Replacement.
- * @param string $label Name of the change, for the log.
+ * @param string          $slug  Page slug.
+ * @param string|string[] $old   Original passage, or each version of it.
+ * @param string          $new   Replacement.
+ * @param string          $label Name of the change, for the log.
  * @return string Log line.
  */
 function kspt_replace_text( $slug, $old, $new, $label ) {
@@ -55,10 +57,11 @@ function kspt_replace_text( $slug, $old, $new, $label ) {
 	if ( ! $page ) {
 		return "Not changed – {$label} (page not found)";
 	}
-	if ( false === strpos( $page->post_content, $old ) ) {
+	$content = str_replace( $old, $new, $page->post_content );
+	if ( $content === $page->post_content ) {
 		return false !== strpos( $page->post_content, $new ) ? "Already done – {$label}" : "Not changed – {$label} (the original text has been edited)";
 	}
-	return kspt_save_page( $page->ID, array( 'post_content' => str_replace( $old, $new, $page->post_content ) ), $label );
+	return kspt_save_page( $page->ID, array( 'post_content' => $content ), $label );
 }
 
 /**
@@ -194,7 +197,7 @@ function kspt_swap_city_breaks( $wellness, $order ) {
  * @return string Log line.
  */
 function kspt_fill_blank_settings( $keys ) {
-	$label    = 'Settings: ABTA number and Facebook link';
+	$label    = 'Settings: ABTA and ATOL numbers and Facebook link';
 	$saved    = get_option( 'kspt_settings' );
 	$defaults = kspt_defaults();
 	if ( ! is_array( $saved ) ) {

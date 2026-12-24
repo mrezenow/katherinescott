@@ -33,7 +33,7 @@ add_action(
 					echo '<div class="notice notice-success"><p>' . esc_html__( 'Done.', 'ks-private-travel' ) . '</p><ul><li>' . implode( '</li><li>', array_map( 'esc_html', $log ) ) . '</li></ul></div>';
 				}
 				echo '<h2>' . esc_html__( 'Apply the 24 December changes', 'ks-private-travel' ) . '</h2>';
-				echo '<p>' . esc_html__( 'For a site that is already set up. Puts the Maldives photo on About Me and the world map and new wording on Destinations, changes the Grand Rail and Villas photos, swaps City Breaks for Wellness, and fills in the ABTA, IATA and Facebook details. It replaces only the original text and photos: anything you have since rewritten is left alone and listed for you. Safe to press twice.', 'ks-private-travel' ) . '</p>';
+				echo '<p>' . esc_html__( 'For a site that is already set up. Puts the Maldives photo on About Me and the world map and new wording on Destinations, changes the Grand Rail and Villas photos, swaps City Breaks for Wellness, and fills in the ABTA, IATA, ATOL, AITO and Facebook details. It replaces only the original text and photos: anything you have since rewritten is left alone and listed for you. Safe to press twice.', 'ks-private-travel' ) . '</p>';
 				echo '<form method="post">';
 				wp_nonce_field( 'kspt_import' );
 				submit_button( __( 'Apply changes', 'ks-private-travel' ), 'primary', 'kspt_update' );

@@ -89,7 +89,7 @@ $portrait = get_theme_file_uri( 'assets/images/katherine-scott-800.webp' );
 <!-- wp:column -->
 <div class="wp-block-column">
 <!-- wp:heading {"level":3} --><h3 class="wp-block-heading">Your financial protection</h3><!-- /wp:heading -->
-<!-- wp:paragraph --><p>I work through Select World Travel (ABTA 89917, IATA 9123382-2). The protection that applies depends on what you book, so I will explain exactly what covers your holiday before you pay anything.</p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p>I work through Select World Travel (ABTA 89917, IATA 9123382-2, ATOL 3262), which is also a member of AITO, the Specialist Travel Association. The protection that applies depends on what you book, so I will explain exactly what covers your holiday before you pay anything.</p><!-- /wp:paragraph -->
 </div>
 <!-- /wp:column -->
 </div>
