@@ -180,7 +180,7 @@ function kspt_person_node() {
 	if ( $image ) {
 		$node['image'] = $image;
 	}
-	$same = array_values( array_intersect_key( kspt_social_profiles(), array_flip( array( 'linkedin', 'instagram' ) ) ) );
+	$same = array_values( array_intersect_key( kspt_social_profiles(), array_flip( array( 'linkedin', 'instagram', 'facebook' ) ) ) );
 	if ( $same ) {
 		$node['sameAs'] = $same;
 	}
