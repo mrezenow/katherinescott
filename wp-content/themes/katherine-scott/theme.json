@@ -15,13 +15,13 @@
 			"palette": [
 				{
 					"slug": "slate",
-					"name": "Primary grey",
-					"color": "#5c676d"
+					"name": "Primary olive",
+					"color": "#6b705a"
 				},
 				{
 					"slug": "slate-deep",
-					"name": "Primary deep",
-					"color": "#40484d"
+					"name": "Deep olive",
+					"color": "#454938"
 				},
 				{
 					"slug": "gold",
@@ -46,7 +46,7 @@
 				{
 					"slug": "ink",
 					"name": "Ink",
-					"color": "#20282c"
+					"color": "#25281f"
 				},
 				{
 					"slug": "muted",
@@ -63,7 +63,7 @@
 				{
 					"slug": "veil",
 					"name": "Veil",
-					"gradient": "linear-gradient(90deg, rgba(26,37,43,.78) 0%, rgba(26,37,43,.35) 55%, rgba(26,37,43,.05) 100%)"
+					"gradient": "linear-gradient(90deg, rgba(34,37,27,.78) 0%, rgba(34,37,27,.35) 55%, rgba(34,37,27,.05) 100%)"
 				}
 			]
 		},

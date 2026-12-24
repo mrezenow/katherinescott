@@ -183,7 +183,7 @@ p { text-wrap: pretty; }
 /* Hero */
 .ks-hero, .ks-page-hero, .ks-enquire-band { padding-left: max(5vw, 1.25rem) !important; padding-right: max(5vw, 1.25rem) !important; }
 .ks-hero-copy { width: 100%; }
-.ks-hero .wp-block-cover__background { background: linear-gradient(90deg, rgba(26,37,43,.9) 0%, rgba(26,37,43,.6) 45%, rgba(26,37,43,.12) 100%) !important; }
+.ks-hero .wp-block-cover__background { background: linear-gradient(90deg, rgba(34,37,27,.9) 0%, rgba(34,37,27,.6) 45%, rgba(34,37,27,.12) 100%) !important; }
 .ks-hero h1, .ks-hero .ks-hero-lede { text-shadow: 0 1px 24px rgba(0,0,0,.25); }
 .ks-hero-copy > * { max-width: 760px; }
 .ks-hero h1 { line-height: 1; margin-block: .5rem 1.25rem; }
@@ -221,7 +221,7 @@ p { text-wrap: pretty; }
 .ks-tile .wp-block-post-featured-image { margin: 0; }
 .ks-tile .wp-block-post-featured-image img { transition: transform 1.4s var(--ks-ease); }
 .ks-tile:hover .wp-block-post-featured-image img { transform: scale(1.05); }
-.ks-tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(26,37,43,0) 45%, rgba(26,37,43,.82) 100%); pointer-events: none; }
+.ks-tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(34,37,27,0) 45%, rgba(34,37,27,.82) 100%); pointer-events: none; }
 .ks-tile__text { position: absolute; left: 1.5rem; right: 1.5rem; bottom: 1.4rem; z-index: 1; }
 .ks-tile__text .wp-block-post-terms { margin: 0; }
 .ks-tile__text .wp-block-post-title { margin: .25rem 0 0; }
@@ -313,8 +313,12 @@ p { text-wrap: pretty; }
 .ks-carousel__dots button[aria-current="true"] { background: var(--wp--preset--color--gold); }
 .ks-reviews-link { text-align: center; margin-top: 1.5rem; }
 
-/* Primary grey bands (#5c676d): small gold text drops below 4.5:1 here, so labels go sand/white */
-.has-slate-background-color .ks-eyebrow { color: var(--wp--preset--color--sand); }
+/* Primary olive bands (#6b705a): small gold text drops below 4.5:1 here, and so does sand, so text here goes ivory/white */
+.has-slate-background-color.has-sand-color { color: var(--wp--preset--color--ivory) !important; }
+.has-slate-background-color .ks-eyebrow { color: var(--wp--preset--color--ivory); }
+.has-slate-background-color .has-gold-light-color { color: var(--wp--preset--color--ivory) !important; }
+/* Olive text on sand is only 4.1:1, so sand bands use the deep olive instead */
+.has-sand-background-color { --wp--preset--color--slate: var(--wp--preset--color--slate-deep); }
 .ks-contact-card .ks-contact-list span { opacity: 1; }
 .has-slate-background-color a:not(.wp-block-button__link) { color: var(--wp--preset--color--white); }
 /* Footer: Explore sits centred in the space between the brand column and Get in touch. */
