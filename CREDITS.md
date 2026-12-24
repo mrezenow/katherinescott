@@ -4,12 +4,15 @@ All draft photography is from [Unsplash](https://unsplash.com) under the [Unspla
 
 **Portrait of Katherine Scott** (`themes/katherine-scott/assets/images/katherine-scott*`): owned by Katherine; no photo credit required.
 
+**Katherine in the Maldives** (`plugins/ks-private-travel/assets/images/katherine-scott-maldives.jpg`): supplied by Ian for Katherine; no photo credit required.
+
+**World map** (`plugins/ks-private-travel/assets/images/destinations-world-map.jpg`): drawn for this site from [Natural Earth](https://www.naturalearthdata.com) data, which is in the public domain.
+
 | Used for | Photographer | Unsplash page |
 |---|---|---|
 | Page: Home | Tom Podmore | https://unsplash.com/photos/colorful-buildings-on-amalfi-cliffside-1zkHXas1GIo |
 | Page: About Me | Johny Goerend | https://unsplash.com/photos/vineyard-rows-on-tuscan-hillside-pnigODapPek |
 | Page: Experiences | Roberto Nickson | https://unsplash.com/photos/building-with-infinity-pool-MA82mPIZeGI |
-| Page: Destinations | silvia trigo | https://unsplash.com/photos/landscape-photo-of-village-houses-near-ocean-kAE6Kd7W2UA |
 | Page: Contact | Sasha Kaunas | https://unsplash.com/photos/brown-wooden-lounge-chairs-on-brown-wooden-dock-during-daytime-xEaAoizNFV8 |
 | Destination: Amalfi Coast | Sebastian Leonhardt | https://unsplash.com/photos/positano-village-on-amalfi-coast-PkWac9CLWVA |
 | Destination: The Maldives | Mike Swigunski | https://unsplash.com/photos/brown-wooden-cottage-on-blue-body-of-water-during-daytime-k9Zeq6EH_bk |
@@ -23,12 +26,12 @@ All draft photography is from [Unsplash](https://unsplash.com) under the [Unspla
 | Experience: Honeymoons & Celebrations | Roméo A. | https://unsplash.com/photos/the-water-is-crystal-blue-and-clear-and-there-are-huts-in-the-water-oSIoto5nhqU |
 | Experience: Family Safaris & Adventures | Wolfgang Hasselmann | https://unsplash.com/photos/brown-elephant-on-green-grass-field-during-daytime-P7L5011nD5s |
 | Experience: Yachts & Private Charters | Michal Vrba | https://unsplash.com/photos/a-luxurious-white-yacht-moored-in-a-scenic-bay-VkplOkPf59g |
-| Experience: Villas & Private Homes | VJ Von Art | https://unsplash.com/photos/white-concrete-building-under-blue-sky-during-daytime-BP1Ze0qcp-c |
-| Experience: Grand Rail Journeys | Jennifer Latuperisa-Andresen | https://unsplash.com/photos/fine-dining-inside-train-VVMegz6DWpM |
+| Experience: Villas & Private Homes | Hector Evertz | https://unsplash.com/photos/swimming-pool-at-tropical-villa-pAefuFxKI-4 |
+| Experience: Grand Rail Journeys | Florian Marette | https://unsplash.com/photos/a-train-car-filled-with-lots-of-wooden-furniture-yheaGy3-m9E |
 | Experience: Private Aviation | Chris Leipelt | https://unsplash.com/photos/private-jet-on-tarmac-at-sunset-6w_dYdazo20 |
 | Experience: Expedition Cruise | Lloyd Kimball | https://unsplash.com/photos/a-cruise-ship-with-a-mountain-in-the-background-iqmMCrpoRJU |
 | Experience: Ski | Baptx | https://unsplash.com/photos/brown-wooden-house-on-snow-covered-mountain-during-daytime-BTQWx51keUY |
-| Experience: City Breaks | David Köhler | https://unsplash.com/photos/colosseum-arena-photography-VFRTXGw1VjU |
+| Experience: Wellness | Patrick Robert Doyle | https://unsplash.com/photos/a-large-indoor-swimming-pool-with-a-view-of-the-trees-ls2i2Mh0M4Q |
 | Postcard: The Maldives | Nabit Photos | https://unsplash.com/photos/an-aerial-view-of-an-island-in-the-middle-of-the-ocean-T9xuc2jbKBA |
 | Postcard: Uganda | Leila Boujnane | https://unsplash.com/photos/black-gorilla-near-green-plants-qSSAO8Rn6ic |
 | Postcard: Puglia | Luca Dimola | https://unsplash.com/photos/boats-on-dock-near-buildings-during-daytime-bIUIhzGo8_U |

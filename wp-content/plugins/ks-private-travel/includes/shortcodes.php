@@ -4,7 +4,8 @@
  *
  * [ks_social_links]    Icon links to every social profile set in Settings → Travel Collection.
  * [ks_contact_details] Phone, email and location.
- * [ks_legal_line]      Copyright, company number, ABTA/ATOL.
+ * [ks_memberships]     Who holds the ABTA and IATA numbers, with their logos once supplied.
+ * [ks_legal_line]      Memberships, then copyright, company number and ATOL.
  *
  * @package ks-private-travel
  */
@@ -54,6 +55,57 @@ add_shortcode(
 	}
 );
 
+/**
+ * One plain sentence saying who holds the ABTA and IATA numbers.
+ *
+ * Katherine works through an agency that is the member. ABTA's Code of Conduct
+ * forbids presenting a non-member as a member, so the agency is always named.
+ *
+ * @return string Plain text, or '' when no number is set.
+ */
+function kspt_memberships_text() {
+	$numbers = array();
+	if ( kspt_opt( 'abta' ) ) {
+		$numbers[] = 'ABTA ' . kspt_opt( 'abta' );
+	}
+	if ( kspt_opt( 'iata' ) ) {
+		$numbers[] = 'IATA ' . kspt_opt( 'iata' );
+	}
+	if ( ! $numbers ) {
+		return '';
+	}
+	$numbers = implode( ', ', $numbers );
+	/* translators: 1: agency name, 2: membership numbers */
+	return kspt_opt( 'agency' ) ? sprintf( __( 'Katherine Scott works through %1$s (%2$s).', 'ks-private-travel' ), kspt_opt( 'agency' ), $numbers ) : $numbers;
+}
+
+/**
+ * The memberships sentence with any logos that have been supplied.
+ *
+ * @return string HTML.
+ */
+function kspt_memberships_html() {
+	$text = kspt_memberships_text();
+	if ( ! $text ) {
+		return '';
+	}
+	$logos = '';
+	foreach ( array(
+		'abta' => 'ABTA',
+		'iata' => 'IATA',
+	) as $key => $name ) {
+		if ( kspt_opt( $key ) && kspt_opt( $key . '_logo' ) ) {
+			$logos .= sprintf(
+				'<img src="%1$s" alt="%2$s" loading="lazy" style="height:3rem;width:auto;background:#fff;padding:.35rem;border-radius:3px">',
+				esc_url( kspt_opt( $key . '_logo' ) ),
+				esc_attr( trim( $name . ', ' . kspt_opt( 'agency' ), ', ' ) )
+			);
+		}
+	}
+	return '<div class="ks-memberships">' . ( $logos ? '<p style="display:flex;gap:.75rem;margin:0 0 .75rem">' . $logos . '</p>' : '' ) . '<p class="ks-legal" style="margin:0 0 .5rem">' . esc_html( $text ) . '</p></div>';
+}
+add_shortcode( 'ks_memberships', 'kspt_memberships_html' );
+
 add_shortcode(
 	'ks_legal_line',
 	function () {
@@ -61,12 +113,9 @@ add_shortcode(
 		if ( kspt_opt( 'company_number' ) ) {
 			$bits[] = esc_html__( 'Company no.', 'ks-private-travel' ) . ' ' . esc_html( kspt_opt( 'company_number' ) );
 		}
-		if ( kspt_opt( 'abta' ) ) {
-			$bits[] = 'ABTA ' . esc_html( kspt_opt( 'abta' ) );
-		}
 		if ( kspt_opt( 'atol' ) ) {
 			$bits[] = 'ATOL ' . esc_html( kspt_opt( 'atol' ) );
 		}
-		return '<p class="ks-legal">' . implode( ' · ', $bits ) . '</p>';
+		return '<div class="ks-legal-block">' . kspt_memberships_html() . '<p class="ks-legal">' . implode( ' · ', $bits ) . '</p></div>';
 	}
 );

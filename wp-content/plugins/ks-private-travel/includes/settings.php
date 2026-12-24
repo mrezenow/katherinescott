@@ -23,7 +23,11 @@ function kspt_fields() {
 		'region'         => array( __( 'County / region', 'ks-private-travel' ), 'business', 'text' ),
 		'country'        => array( __( 'Country code (e.g. GB)', 'ks-private-travel' ), 'business', 'text' ),
 		'company_number' => array( __( 'Company registration number', 'ks-private-travel' ), 'business', 'text' ),
+		'agency'         => array( __( 'Agency that holds the ABTA and IATA numbers (leave blank if they are your own)', 'ks-private-travel' ), 'business', 'text' ),
 		'abta'           => array( __( 'ABTA number', 'ks-private-travel' ), 'business', 'text' ),
+		'abta_logo'      => array( __( 'ABTA logo: Media Library file URL (official artwork only, with permission)', 'ks-private-travel' ), 'business', 'url' ),
+		'iata'           => array( __( 'IATA number', 'ks-private-travel' ), 'business', 'text' ),
+		'iata_logo'      => array( __( 'IATA logo: Media Library file URL (official artwork only, with permission)', 'ks-private-travel' ), 'business', 'url' ),
 		'atol'           => array( __( 'ATOL number', 'ks-private-travel' ), 'business', 'text' ),
 		'google_reviews' => array( __( 'Google reviews link', 'ks-private-travel' ), 'social', 'url' ),
 		'instagram'      => array( 'Instagram', 'social', 'url' ),
@@ -67,7 +71,11 @@ function kspt_defaults() {
 		'locality'   => 'Harrogate',
 		'region'     => 'North Yorkshire',
 		'country'    => 'GB',
+		'agency'     => 'Select World Travel',
+		'abta'       => '89917',
+		'iata'       => '9123382-2',
 		'instagram'  => 'https://www.instagram.com/kscottprivatetravelharrogate/',
+		'facebook'   => 'https://www.facebook.com/katherine.scott.7',
 	);
 }
 

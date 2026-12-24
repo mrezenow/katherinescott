@@ -24,13 +24,17 @@ Requires WordPress 6.5+ and PHP 7.4+ (tested on WordPress 7.2 with PHP 8.3; pass
 1. Copy both folders into the site's `wp-content/` (or zip each and upload via Appearance → Themes and Plugins → Add New).
 2. Activate the **KS Travel Collection** plugin, then the **Katherine Scott Travel Collection** theme.
 3. Go to **Tools → KS Starter Content → Import starter content**. This creates the pages, 9 destinations, 9 experiences and Katherine's 3 postcards (Maldives, Uganda, Puglia), sets the home page and posts page, and downloads the draft photos into the Media Library.
-4. Go to **Settings → Travel Collection** and check phone (07805 756309), email and enquiry address (enquiries@katherinescott.travel) and location, which are pre-set, then add ABTA/ATOL numbers and the social profile URLs. Blank profiles are hidden; filled ones appear in the footer, on the Contact page and in the structured data (`sameAs`), which links the website to Katherine's existing accounts for Google and AI assistants.
+4. Go to **Settings → Travel Collection** and check phone (07805 756309), email and enquiry address (enquiries@katherinescott.travel) and location, which are pre-set, the agency, ABTA and IATA details and the social profile URLs, then add an ATOL number if there is one. Blank profiles are hidden; filled ones appear in the footer, on the Contact page and in the structured data (`sameAs`), which links the website to Katherine's existing accounts for Google and AI assistants.
 5. Settings → Permalinks: confirm "Post name".
 6. Upload a square site icon (Appearance → Editor → Site Identity, or Settings → General): it is also used as the logo in structured data.
 
 ### Updating a site that is already set up
 
-Upload the new plugin zip (Plugins → Add New → Upload → *Replace current with uploaded*), then **Tools → KS Starter Content → Add new postcards and experiences**. It adds only what is missing, leaves pages, settings and existing entries alone, and moves the three old sample postcards to the Bin (recoverable for 30 days) if they still hold placeholder copy. Do not use *Import starter content* on a live site: it resets the site title, tagline and home page setting.
+Upload the new plugin zip (Plugins → Add New → Upload → *Replace current with uploaded*), then **Tools → KS Starter Content → Apply changes**. It applies the changes agreed on 24 December 2026 (`includes/site-update.php`): Maldives photo on About Me, world map and new line on Destinations, new Grand Rail and Villas photos, Wellness in place of City Breaks, and the ABTA, IATA and Facebook details. Each step replaces only the original text or photo; anything edited by hand is left alone and listed on screen. Page edits can be undone from the page's revisions and City Breaks can be restored from the Bin. Do not use *Import starter content* on a live site: it resets the site title, tagline and home page setting.
+
+### ABTA and IATA
+
+The numbers belong to Select World Travel, the agency Katherine works through, so the site always names that agency beside them (Settings → Travel Collection). ABTA's Code of Conduct (6E) forbids presenting a non-member as a member. Logos are not included: paste the Media Library URL of official artwork into the two logo fields once Select World Travel has confirmed Katherine may use it, and they appear in the footer.
 
 To swap a stock photo: open the postcard or experience, then Featured image → Replace. Cards, page header and social sharing image all follow.
 
@@ -86,4 +90,4 @@ WordPress sends with PHP `mail()` by default. On shared hosting that mail is oft
 
 - Photos are free-licence Unsplash images (see `CREDITS.md`). A few decorative ones in the theme patterns (home introduction, enquiry band, Postcards header, About portrait) are hotlinked from Unsplash's CDN; swap them in the editor for Media Library images before launch.
 - Header, footer and page links are root-relative (`/contact/`), so install WordPress at the domain root, not in a subfolder.
-- The three postcards, About Me and the testimonials are genuine. The Expedition Cruise, Ski and City Breaks copy is a draft for Katherine to check. Other copy is placeholder. Lines starting "Placeholder" need Katherine's own words.
+- The three postcards, About Me and the testimonials are genuine. The Expedition Cruise, Ski and Wellness copy is a draft for Katherine to check. Other copy is placeholder. Lines starting "Placeholder" need Katherine's own words.

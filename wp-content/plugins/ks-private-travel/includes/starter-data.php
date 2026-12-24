@@ -6,7 +6,8 @@
  * attribution appreciated but not required). Copy is placeholder for Katherine to
  * rewrite in her own voice, except the postcards and testimonials, which are genuine.
  *
- * Photo tuple: [ Unsplash file id, Unsplash page slug, photographer, alt text ].
+ * Photo tuple: [ Unsplash file id, Unsplash page slug, photographer, alt text ], or
+ * [ 'file' => name, 'alt' => text ] for a picture shipped in assets/images/.
  *
  * @package ks-private-travel
  */
@@ -20,7 +21,7 @@ return array(
 		'home'         => array( 'Home', 'katherine-scott/home', '', 'Thoughtfully planned luxury holidays, shaped entirely around you, from a travel specialist with thirty years in the industry.', array( 'photo-1612698093158-e07ac200d44e', 'colorful-buildings-on-amalfi-cliffside-1zkHXas1GIo', 'Tom Podmore', 'Colourful houses on the Amalfi cliffside above the sea' ) ),
 		'about-me'     => array( 'About Me', 'katherine-scott/about-page', 'page-hero', 'Thirty years in travel, and the reason I now plan every journey personally.', array( 'photo-1596142332133-327e2a0ff006', 'vineyard-rows-on-tuscan-hillside-pnigODapPek', 'Johny Goerend', 'Vineyard rows on a Tuscan hillside' ) ),
 		'experiences'  => array( 'Experiences', 'katherine-scott/experiences-page', 'page-hero', 'Honeymoons, family safaris, private yachts and grand rail journeys, each designed around how you want to feel.', array( 'photo-1561501900-3701fa6a0864', 'building-with-infinity-pool-MA82mPIZeGI', 'Roberto Nickson', 'Infinity pool at a hillside hotel' ) ),
-		'destinations' => array( 'Destinations', 'katherine-scott/destinations-page', 'page-hero', 'The places I know best, and the hotels, guides and quiet corners that make them special.', array( 'photo-1533656338503-b22f63e96cd8', 'landscape-photo-of-village-houses-near-ocean-kAE6Kd7W2UA', 'silvia trigo', 'Village houses stepping down to the sea on the Amalfi Coast' ) ),
+		'destinations' => array( 'Destinations', 'katherine-scott/destinations-page', 'page-hero', 'From Europe’s most enchanting destinations to the world’s most extraordinary hidden corners. These are the places I know best, and every journey is thoughtfully crafted around you.', array( 'file' => 'destinations-world-map.jpg', 'alt' => 'World map with dotted lines from Yorkshire to nine destinations marked in gold' ) ),
 		'postcards'    => array( 'Postcards', '', '', 'Journeys I have taken, hotels I have stayed in and the small details that make a holiday unforgettable.', null ),
 		'contact'      => array( 'Contact', 'katherine-scott/contact-page', 'page-hero', 'Start planning your next holiday with Katherine Scott. Share a few details and I will be in touch personally.', array( 'photo-1582719508461-905c673771fd', 'brown-wooden-lounge-chairs-on-brown-wooden-dock-during-daytime-xEaAoizNFV8', 'Sasha Kaunas', 'Wooden loungers on a dock above clear water' ) ),
 	),
@@ -41,13 +42,13 @@ return array(
 		array( 'Honeymoons & Celebrations', 'Milestones deserve more than a nice hotel. Surprise dinners, private islands and moments planned to the minute.', array( 'photo-1738762932370-468a90e0ff68', 'the-water-is-crystal-blue-and-clear-and-there-are-huts-in-the-water-oSIoto5nhqU', 'Roméo A.', 'Overwater bungalows in a crystal-clear lagoon' ) ),
 		array( 'Family Safaris & Adventures', 'Holidays that work for every generation, with guides who know how to keep children spellbound.', array( 'photo-1581852017103-68ac65514cf7', 'brown-elephant-on-green-grass-field-during-daytime-P7L5011nD5s', 'Wolfgang Hasselmann', 'Elephant on green grassland' ) ),
 		array( 'Yachts & Private Charters', 'Crewed yachts and gulets along the Amalfi Coast, the Greek islands and beyond.', array( 'photo-1781872324499-e51350ed640e', 'a-luxurious-white-yacht-moored-in-a-scenic-bay-VkplOkPf59g', 'Michal Vrba', 'White motor yacht moored in a scenic bay' ) ),
-		array( 'Villas & Private Homes', 'Fully staffed villas and exclusive-use estates for families and friends who want space together.', array( 'photo-1622015663319-e97e697503ee', 'white-concrete-building-under-blue-sky-during-daytime-BP1Ze0qcp-c', 'VJ Von Art', 'White villa with pool under a blue sky' ) ),
-		array( 'Grand Rail Journeys', 'Slow travel at its most glamorous, from the Alps to the African bush.', array( 'photo-1524053416559-e97f3122abac', 'fine-dining-inside-train-VVMegz6DWpM', 'Jennifer Latuperisa-Andresen', 'Table laid for fine dining inside a luxury train' ) ),
+		array( 'Villas & Private Homes', 'Fully staffed villas and exclusive-use estates for families and friends who want space together.', array( 'photo-1789687433997-c3cfb65e3387', 'swimming-pool-at-tropical-villa-pAefuFxKI-4', 'Hector Evertz', 'Private villa pool reflecting palm trees at dusk, with the sea beyond' ) ),
+		array( 'Grand Rail Journeys', 'Slow travel at its most glamorous, from the Alps to the African bush.', array( 'photo-1633084071043-7fb96fe530b1', 'a-train-car-filled-with-lots-of-wooden-furniture-yheaGy3-m9E', 'Florian Marette', 'Wing armchairs and decorative glass panels in a wood-panelled vintage train carriage' ) ),
 		array( 'Private Aviation', 'Multi-centre journeys made effortless with private jets and seaplane transfers.', array( 'photo-1474302770737-173ee21bab63', 'private-jet-on-tarmac-at-sunset-6w_dYdazo20', 'Chris Leipelt', 'Private jet on the tarmac at sunset' ) ),
 		// The fourth item names a body file in includes/content/. Draft copy for Katherine to check.
 		array( 'Expedition Cruise', 'Small ships, expert guides and landings by inflatable boat, from Antarctica to the Galápagos.', array( 'photo-1703178650419-7dac0606db6f', 'a-cruise-ship-with-a-mountain-in-the-background-iqmMCrpoRJU', 'Lloyd Kimball', 'View along a ship’s deck to snow-covered mountains in the Lemaire Channel, Antarctica' ), 'experience-expedition-cruise' ),
 		array( 'Ski', 'The right village, the right chalet and every lesson, lift pass and long lunch arranged before you arrive.', array( 'photo-1610803523148-a0052fa341bb', 'brown-wooden-house-on-snow-covered-mountain-during-daytime-BTQWx51keUY', 'Baptx', 'Wooden chalet under deep snow in Les Gets, French Alps' ), 'experience-ski' ),
-		array( 'City Breaks', 'A few days, beautifully spent: the right hotel on the right street, and the table everyone else is trying to book.', array( 'photo-1552832230-c0197dd311b5', 'colosseum-arena-photography-VFRTXGw1VjU', 'David Köhler', 'The Colosseum in Rome at blue hour' ), 'experience-city-breaks' ),
+		array( 'Wellness', 'Time to rest, properly: restorative retreats, exceptional spas and beautiful places with nothing in the diary.', array( 'photo-1676302144341-10563603f99a', 'a-large-indoor-swimming-pool-with-a-view-of-the-trees-ls2i2Mh0M4Q', 'Patrick Robert Doyle', 'Indoor spa pool with tall windows looking out to trees' ), 'experience-wellness' ),
 	),
 
 	// Postcards: [ title, slug, excerpt, publish date, photo, body file in includes/content/ ].

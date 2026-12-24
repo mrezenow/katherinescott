@@ -6,8 +6,8 @@
  * Katherine's three Postcards, sets the front page and posts page, and imports the draft photography.
  * Safe to run twice: anything that already exists (matched by slug) is skipped.
  *
- * A second button on the same screen adds only the newer postcards and experiences, for a
- * site that has been edited since the first import: it touches no page, setting or existing entry.
+ * A second button on the same screen applies the latest agreed changes to a site that is
+ * already set up and has been edited by hand: see site-update.php.
  *
  * @package ks-private-travel
  */
@@ -29,14 +29,14 @@ add_action(
 					echo '<div class="notice notice-success"><p>' . esc_html__( 'Done.', 'ks-private-travel' ) . '</p><ul><li>' . implode( '</li><li>', array_map( 'esc_html', $log ) ) . '</li></ul></div>';
 				}
 				if ( isset( $_POST['kspt_update'] ) && check_admin_referer( 'kspt_import' ) ) {
-					$log = kspt_add_new_entries();
+					$log = kspt_run_site_update();
 					echo '<div class="notice notice-success"><p>' . esc_html__( 'Done.', 'ks-private-travel' ) . '</p><ul><li>' . implode( '</li><li>', array_map( 'esc_html', $log ) ) . '</li></ul></div>';
 				}
-				echo '<h2>' . esc_html__( 'Add the new postcards and experiences', 'ks-private-travel' ) . '</h2>';
-				echo '<p>' . esc_html__( 'For a site that is already set up. Adds the Maldives, Uganda and Puglia postcards and the Expedition Cruise, Ski and City Breaks experiences, then moves the three sample postcards (Northern Lights, Kyoto, Venice) to the Bin if they still hold placeholder copy. Nothing else is changed.', 'ks-private-travel' ) . '</p>';
+				echo '<h2>' . esc_html__( 'Apply the 24 December changes', 'ks-private-travel' ) . '</h2>';
+				echo '<p>' . esc_html__( 'For a site that is already set up. Puts the Maldives photo on About Me and the world map and new wording on Destinations, changes the Grand Rail and Villas photos, swaps City Breaks for Wellness, and fills in the ABTA, IATA and Facebook details. It replaces only the original text and photos: anything you have since rewritten is left alone and listed for you. Safe to press twice.', 'ks-private-travel' ) . '</p>';
 				echo '<form method="post">';
 				wp_nonce_field( 'kspt_import' );
-				submit_button( __( 'Add new postcards and experiences', 'ks-private-travel' ), 'primary', 'kspt_update' );
+				submit_button( __( 'Apply changes', 'ks-private-travel' ), 'primary', 'kspt_update' );
 				echo '</form>';
 				echo '<h2>' . esc_html__( 'Set up a new site', 'ks-private-travel' ) . '</h2>';
 				echo '<p>' . esc_html__( 'Creates the draft pages, destinations, experiences and Postcards, with free-licence photography. Existing items with the same slug are left alone, but the site title, tagline and home page setting are reset and any deleted draft item is created again.', 'ks-private-travel' ) . '</p>';
@@ -58,6 +58,14 @@ add_action(
  */
 function kspt_set_photo( $post_id, $photo ) {
 	if ( ! $photo ) {
+		return;
+	}
+	if ( isset( $photo['file'] ) ) {
+		$id = kspt_import_bundled_image( $photo['file'], $photo['alt'], $post_id );
+		if ( $id ) {
+			set_post_thumbnail( $post_id, $id );
+			delete_post_meta( $post_id, '_ks_image_credit' );
+		}
 		return;
 	}
 	list( $file, $slug, $author, $alt ) = $photo;
@@ -89,6 +97,52 @@ function kspt_set_photo( $post_id, $photo ) {
 	}
 	update_post_meta( $post_id, '_ks_image_url', $remote );
 	update_post_meta( $post_id, '_ks_image_alt', $alt );
+}
+
+/**
+ * Copy a picture shipped with the plugin into the Media Library, once.
+ *
+ * @param string $file    File name in assets/images/.
+ * @param string $alt     Alt text.
+ * @param int    $post_id Post it belongs to.
+ * @return int Attachment ID, or 0 on failure.
+ */
+function kspt_import_bundled_image( $file, $alt, $post_id ) {
+	$have = get_posts(
+		array(
+			'post_type'   => 'attachment',
+			'post_status' => 'inherit',
+			'numberposts' => 1,
+			'fields'      => 'ids',
+			'meta_key'    => '_kspt_bundled', // phpcs:ignore WordPress.DB.SlowDBQuery -- admin-only, rare.
+			'meta_value'  => $file, // phpcs:ignore WordPress.DB.SlowDBQuery
+		)
+	);
+	if ( $have ) {
+		return (int) $have[0];
+	}
+	require_once ABSPATH . 'wp-admin/includes/media.php';
+	require_once ABSPATH . 'wp-admin/includes/file.php';
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+	$tmp = wp_tempnam( $file );
+	if ( ! $tmp || ! copy( KSPT_DIR . 'assets/images/' . $file, $tmp ) ) {
+		return 0;
+	}
+	$id = media_handle_sideload(
+		array(
+			'name'     => $file,
+			'tmp_name' => $tmp,
+		),
+		$post_id,
+		$alt
+	);
+	if ( is_wp_error( $id ) ) {
+		wp_delete_file( $tmp );
+		return 0;
+	}
+	update_post_meta( $id, '_wp_attachment_image_alt', $alt );
+	update_post_meta( $id, '_kspt_bundled', $file );
+	return (int) $id;
 }
 
 /**
@@ -300,6 +354,9 @@ function kspt_import_starter_content() {
 
 	// Postcards, and the experiences that come with finished copy.
 	$log = array_merge( $log, kspt_add_new_entries() );
+
+	// Katherine's Maldives photo on About Me.
+	$log[] = kspt_update_about_photo();
 
 	// Testimonials: add any missing (matched by name); remove the old draft samples.
 	$have  = get_posts(
