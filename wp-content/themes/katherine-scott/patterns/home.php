@@ -53,10 +53,10 @@ $intro = get_theme_file_uri( 'assets/images/katherine-scott-800.webp' );
 <h2 class="wp-block-heading">Thirty years of travel, now one conversation at a time</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>After three decades designing holidays for some of the most discerning travellers in the industry, I have started Katherine Scott Travel Collection to do the part I love most: listening properly, and then building a journey that could only be yours.</p>
+<p>After three decades designing holidays for some of the most discerning travellers, I have started Katherine Scott Travel Collection to do the part I love most: listening to my clients’ needs, and then building a journey that could only be yours.</p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph -->
-<p>There is no booking engine here and no package to choose from. Every trip begins with a conversation and is shaped by my own knowledge of the places, the hotels and the people who make them special.</p>
+<p>There is no booking engine here and no package to choose from. Every trip begins with a conversation and is shaped by my own knowledge of the places, experiences, stays and the people who help make them so special.</p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"ks-signature"} -->
 <p class="ks-signature">Katherine</p>
