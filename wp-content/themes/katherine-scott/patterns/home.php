@@ -23,7 +23,7 @@ $intro = get_theme_file_uri( 'assets/images/katherine-scott-800.webp' );
 <h1 class="wp-block-heading has-white-color has-text-color has-display-font-size">The Art of Travel</h1>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"className":"ks-hero-lede","fontSize":"large"} -->
-<p class="ks-hero-lede has-large-font-size">Thoughtfully planned luxury holidays shaped entirely around you. Three decades of experience. A world of possibilities.</p>
+<p class="ks-hero-lede has-large-font-size">Thoughtfully planned luxury holidays, shaped entirely around you. Thirty years of knowing the world, personally curated.</p>
 <!-- /wp:paragraph -->
 <!-- wp:buttons -->
 <div class="wp-block-buttons">
@@ -50,7 +50,7 @@ $intro = get_theme_file_uri( 'assets/images/katherine-scott-800.webp' );
 <p class="ks-eyebrow ks-eyebrow--dark">A personal approach</p>
 <!-- /wp:paragraph -->
 <!-- wp:heading -->
-<h2 class="wp-block-heading">Luxury travel, personally curated</h2>
+<h2 class="wp-block-heading">Thirty years of travel, now one conversation at a time</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
 <p>After three decades designing holidays for some of the most discerning travellers, I have started Katherine Scott Travel Collection to do the part I love most: listening to my clients’ needs, and then building a journey that could only be yours.</p>
