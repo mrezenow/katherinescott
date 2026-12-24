@@ -32,7 +32,7 @@ function kspt_run_site_update() {
 			kspt_update_about_photo(),
 			kspt_replace_text( 'about-me', array( 'Placeholder: ATOL and ABTA (or equivalent) membership numbers go here once confirmed.', $first ), $protection, 'About Me: ABTA, IATA, ATOL and AITO wording' ),
 			kspt_replace_text( 'contact', array( 'Placeholder answer: ATOL and ABTA details once confirmed.', $first ), $protection, 'Contact: financial protection answer' ),
-			kspt_replace_text( 'destinations', 'From the cliffs of the Amalfi Coast to the lagoons of French Polynesia, these are the places I know intimately: the right hotel, the right room, the right time of year.', 'The right hotel, the right room, the right time of year.', 'Destinations: introduction shortened so it does not repeat the new line' ),
+			kspt_replace_text( 'destinations', '>The right hotel, the right room, the right time of year.', '>From the cliffs of the Amalfi Coast to the lagoons of French Polynesia, these are the places I know intimately: the right hotel, the right room, the right time of year.', 'Destinations: introduction kept as it was (versions 0.4.0 and 0.5.0 shortened it)' ),
 			kspt_update_destinations_line( $data['pages']['destinations'][3] ),
 			kspt_swap_photo( 'destinations', 'page', 'silvia trigo', $data['pages']['destinations'][4], 'Destinations: world map' ),
 			kspt_swap_photo( 'grand-rail-journeys', 'ks_experience', 'Jennifer Latuperisa-Andresen', $experiences['Grand Rail Journeys'][2], 'Grand Rail Journeys: photo' ),

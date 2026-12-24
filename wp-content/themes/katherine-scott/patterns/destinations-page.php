@@ -13,7 +13,7 @@
 <!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|30"}}},"layout":{"type":"constrained","contentSize":"720px"}} -->
 <div class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--30)">
 <!-- wp:paragraph {"className":"ks-lead"} -->
-<p class="ks-lead">The right hotel, the right room, the right time of year. Each is a starting point; your holiday will be designed from scratch.</p>
+<p class="ks-lead">From the cliffs of the Amalfi Coast to the lagoons of French Polynesia, these are the places I know intimately: the right hotel, the right room, the right time of year. Each is a starting point; your holiday will be designed from scratch.</p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->

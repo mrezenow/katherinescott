@@ -34,7 +34,7 @@ $portrait = get_theme_file_uri( 'assets/images/katherine-scott-800.webp' );
 <p>My love of travel began in my teens, when I was fortunate enough to discover far-flung corners of the world from an early age. Those adventures sparked a lifelong fascination with discovering new destinations, experiencing different cultures and, above all, the joy of seeing the world.</p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph -->
-<p>What began as a personal passion soon became my career. With 30 years in the travel industry, including the last 15 specialising in luxury travel, I have spent my career building the knowledge, experience and relationships that allow me to create truly memorable holidays.</p>
+<p>What began as a personal passion soon became my career. With 30 years in the travel industry, I have spent my career building the knowledge, experience and relationships that allow me to create truly memorable holidays.</p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph -->
 <p>I believe the best journeys are about much more than simply choosing a beautiful hotel or destination. They are about finding those special places, unique experiences and thoughtful touches that make a holiday feel entirely your own. From exceptional hotels and secluded resorts to authentic local experiences and lesser-known treasures, I love discovering the very best the world has to offer and sharing that knowledge with my clients.</p>
