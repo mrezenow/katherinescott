@@ -4,7 +4,7 @@
  *
  * Every photo is from Unsplash under the Unsplash License (free for commercial use,
  * attribution appreciated but not required). Copy is placeholder for Katherine to
- * rewrite in her own voice.
+ * rewrite in her own voice, except the postcards and testimonials, which are genuine.
  *
  * Photo tuple: [ Unsplash file id, Unsplash page slug, photographer, alt text ].
  *
@@ -44,13 +44,23 @@ return array(
 		array( 'Villas & Private Homes', 'Fully staffed villas and exclusive-use estates for families and friends who want space together.', array( 'photo-1622015663319-e97e697503ee', 'white-concrete-building-under-blue-sky-during-daytime-BP1Ze0qcp-c', 'VJ Von Art', 'White villa with pool under a blue sky' ) ),
 		array( 'Grand Rail Journeys', 'Slow travel at its most glamorous, from the Alps to the African bush.', array( 'photo-1524053416559-e97f3122abac', 'fine-dining-inside-train-VVMegz6DWpM', 'Jennifer Latuperisa-Andresen', 'Table laid for fine dining inside a luxury train' ) ),
 		array( 'Private Aviation', 'Multi-centre journeys made effortless with private jets and seaplane transfers.', array( 'photo-1474302770737-173ee21bab63', 'private-jet-on-tarmac-at-sunset-6w_dYdazo20', 'Chris Leipelt', 'Private jet on the tarmac at sunset' ) ),
+		// The fourth item names a body file in includes/content/. Draft copy for Katherine to check.
+		array( 'Expedition Cruise', 'Small ships, expert guides and landings by inflatable boat, from Antarctica to the Galápagos.', array( 'photo-1703178650419-7dac0606db6f', 'a-cruise-ship-with-a-mountain-in-the-background-iqmMCrpoRJU', 'Lloyd Kimball', 'View along a ship’s deck to snow-covered mountains in the Lemaire Channel, Antarctica' ), 'experience-expedition-cruise' ),
+		array( 'Ski', 'The right village, the right chalet and every lesson, lift pass and long lunch arranged before you arrive.', array( 'photo-1610803523148-a0052fa341bb', 'brown-wooden-house-on-snow-covered-mountain-during-daytime-BTQWx51keUY', 'Baptx', 'Wooden chalet under deep snow in Les Gets, French Alps' ), 'experience-ski' ),
+		array( 'City Breaks', 'A few days, beautifully spent: the right hotel on the right street, and the table everyone else is trying to book.', array( 'photo-1552832230-c0197dd311b5', 'colosseum-arena-photography-VFRTXGw1VjU', 'David Köhler', 'The Colosseum in Rome at blue hour' ), 'experience-city-breaks' ),
 	),
 
+	// Postcards: [ title, slug, excerpt, publish date, photo, body file in includes/content/ ].
+	// Katherine's own writing, lightly proofread. Photos are stock until hers arrive, so
+	// the alt text describes the picture and never claims to show her trip.
 	'posts'        => array(
-		array( 'Chasing the northern lights in comfort', 'Placeholder postcard: a winter journey to the Arctic, where glass-roofed lodges mean the aurora comes to you.', '-20 days', array( 'photo-1483347756197-71ef80e95f73', 'silhouette-of-trees-near-aurora-borealis-at-night-62V7ntlKgL8', 'Vincent Guth', 'Aurora borealis glowing above silhouetted trees' ) ),
-		array( 'Kyoto in the quiet season', 'Placeholder postcard: why late autumn, after the crowds and before the cold, is the loveliest time to see Kyoto.', '-9 days', array( 'photo-1545569341-9eb8b30979d9', 'pagoda-surrounded-by-trees-E_eWwM29wfU', 'Su San Lee', 'Pagoda surrounded by autumn trees in Kyoto' ) ),
-		array( 'Venice, after the day-trippers leave', 'Placeholder postcard: the hour when Venice falls quiet, and the hotels that let you enjoy it.', '-2 days', array( 'photo-1514890547357-a9ee288728e0', 'venice-italy-during-daytime-RKsLQoSnuTc', 'Henrique Ferreira', 'Gondolas on the Grand Canal in Venice' ) ),
+		array( 'The Maldives – Made for Island Hopping!', 'maldives-island-hopping', 'Why settle for one island when you can experience three? My advice on island hopping across the North, South and Baa Atolls.', '-1 minute', array( 'photo-1632904034291-021bf214b4e2', 'an-aerial-view-of-an-island-in-the-middle-of-the-ocean-T9xuc2jbKBA', 'Nabit Photos', 'Aerial view of a Maldives island with a white sandbar and overwater villas' ), 'postcard-maldives' ),
+		array( 'Uganda – The Pearl of Africa: A Journey That Took My Breath Away', 'uganda-pearl-of-africa', 'Mountain gorillas in Bwindi, chimpanzees, Murchison Falls and the warmest of welcomes: the journey that completely stole my heart.', '-2 minutes', array( 'photo-1557446125-1407c9264ff0', 'black-gorilla-near-green-plants-qSSAO8Rn6ic', 'Leila Boujnane', 'Mountain gorilla in Bwindi Impenetrable National Park, Uganda' ), 'postcard-uganda' ),
+		array( 'It Pays to Plan in Puglia', 'it-pays-to-plan-in-puglia', 'Two bases, a private boat trip and a chef at the villa: what I learnt about planning a family holiday in southern Italy.', '-3 minutes', array( 'photo-1616086017992-9cb7b4bd1a61', 'boats-on-dock-near-buildings-during-daytime-bIUIhzGo8_U', 'Luca Dimola', 'Fishing boats in the old harbour at Monopoli, Puglia' ), 'postcard-puglia' ),
 	),
+
+	// Slugs of the first draft's sample postcards, moved to the Bin once the real ones are in.
+	'old_samples'  => array( 'chasing-the-northern-lights-in-comfort', 'kyoto-in-the-quiet-season', 'venice-after-the-day-trippers-leave' ),
 
 	// Testimonials: [ name, quote, trip ]. All genuine client words, added whenever
 	// missing (matched by name). Shown in this order.
