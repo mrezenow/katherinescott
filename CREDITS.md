@@ -13,6 +13,7 @@ All draft photography is from [Unsplash](https://unsplash.com) under the [Unspla
 | Page: Home | Tom Podmore | https://unsplash.com/photos/colorful-buildings-on-amalfi-cliffside-1zkHXas1GIo |
 | Page: About Me | Johny Goerend | https://unsplash.com/photos/vineyard-rows-on-tuscan-hillside-pnigODapPek |
 | Page: Experiences | Roberto Nickson | https://unsplash.com/photos/building-with-infinity-pool-MA82mPIZeGI |
+| Page: Testimonials (shipped with the plugin) | Moxin Wang | https://unsplash.com/photos/a-group-of-people-riding-camels-in-front-of-three-pyramids-LqKS08FCehc |
 | Page: Destinations | Angelo Casto | https://unsplash.com/photos/vintage-items-lie-on-a-map-npqPWucl83U |
 | Page: Contact | Sasha Kaunas | https://unsplash.com/photos/brown-wooden-lounge-chairs-on-brown-wooden-dock-during-daytime-xEaAoizNFV8 |
 | Destination: Europe | Stanislav Gulei | https://unsplash.com/photos/a-small-island-with-villa-del-balbianello-on-it-32oHXq6phvA |

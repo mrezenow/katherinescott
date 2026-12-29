@@ -99,6 +99,7 @@ p { text-wrap: pretty; }
 .ks-nav .is-menu-open .wp-block-navigation-item:nth-child(4) { animation-delay: .12s; }
 .ks-nav .is-menu-open .wp-block-navigation-item:nth-child(5) { animation-delay: .16s; }
 .ks-nav .is-menu-open .wp-block-navigation-item:nth-child(6) { animation-delay: .2s; }
+.ks-nav .is-menu-open .wp-block-navigation-item:nth-child(7) { animation-delay: .24s; }
 .ks-nav .is-menu-open .wp-block-navigation-item__content {
 	display: flex !important; align-items: baseline; gap: 1.1rem; width: 100%; padding: clamp(.5rem, 1.5vh, .9rem) 0 !important; background: none !important; color: var(--wp--preset--color--slate);
 }
@@ -109,6 +110,10 @@ p { text-wrap: pretty; }
 .ks-nav .is-menu-open .wp-block-navigation-item__content:hover,
 .ks-nav .is-menu-open .wp-block-navigation-item__content[aria-current="page"],
 .ks-nav .is-menu-open .current-menu-item > .wp-block-navigation-item__content { color: #9a7a45; font-style: italic; }
+
+@media (max-height: 700px) { /* Seven links, the enquiry button and the social icons on a small phone */
+	.ks-nav .is-menu-open .wp-block-navigation-item__content { padding: .35rem 0 !important; }
+}
 
 /* Foot of the menu: one clear next step, then the social profiles */
 .ks-nav .is-menu-open .ks-menu-foot {
@@ -129,7 +134,7 @@ p { text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) {
 	.ks-nav .wp-block-navigation__responsive-container.is-menu-open, .ks-nav .is-menu-open .wp-block-navigation-item, .ks-nav .is-menu-open .ks-menu-foot { animation: none; }
 }
-@media (min-width: 600px) { .ks-nav .ks-nav-contact, .ks-nav .ks-nav-home { display: none; } }
+@media (min-width: 600px) { .ks-nav .ks-nav-contact, .ks-nav .ks-nav-home, .ks-nav .ks-nav-testimonials { display: none; } }
 .ks-btn-slate .wp-block-button__link { white-space: nowrap; }
 @media (max-width: 1240px) { .ks-nav-wrap { gap: 1.5rem; } .ks-header-cta { padding-left: 1.5rem; } .ks-header .ks-brand { --ks-name: 1.6rem; --ks-tag: .72rem; } }
 @media (max-width: 1080px) { .ks-header .ks-brand { --ks-name: 1.35rem; --ks-tag: .64rem; --ks-gap: .35rem; } }
@@ -316,6 +321,21 @@ p { text-wrap: pretty; }
 .ks-carousel__dots button { width: .5rem; height: .5rem; padding: 0; border-radius: 50%; border: 1px solid var(--wp--preset--color--gold); background: transparent; cursor: pointer; }
 .ks-carousel__dots button[aria-current="true"] { background: var(--wp--preset--color--gold); }
 .ks-reviews-link { text-align: center; margin-top: 1.5rem; }
+.ks-quote__more { margin-top: .35rem; font-size: .85rem; color: var(--wp--preset--color--slate); }
+
+/* Testimonials page: trip and client on the left, their words on the right */
+.ks-words { margin-top: var(--wp--preset--spacing--50); }
+.ks-words__item { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); gap: 1.5rem clamp(2rem, 5vw, 4.5rem); padding: clamp(2.25rem, 5vw, 3.5rem) 0; border-top: 1px solid var(--ks-line); scroll-margin-top: 1rem; }
+.ks-words__item:last-child { border-bottom: 1px solid var(--ks-line); }
+.ks-words__trip { display: flex; flex-direction: column; align-items: flex-start; gap: .6rem; }
+.ks-words__trip h2 { margin: 0; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); line-height: 1.2; }
+.ks-words__trip time { font-size: .9rem; color: var(--wp--preset--color--muted); }
+.ks-words__quote { margin: 0; }
+.ks-words__quote .ks-quote__stars { margin-bottom: .9rem; }
+.ks-words__quote blockquote { margin: 0; padding: 0; border: 0; }
+.ks-words__quote blockquote p { margin: 0; line-height: 1.75; }
+.ks-words__quote blockquote p + p { margin-top: 1em; }
+@media (max-width: 781px) { .ks-words__item { grid-template-columns: minmax(0, 1fr); } }
 
 /* Primary grey bands (#5c676d): small gold text drops below 4.5:1 here, so labels go sand/white */
 .has-slate-background-color .ks-eyebrow { color: var(--wp--preset--color--sand); }

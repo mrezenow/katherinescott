@@ -12,7 +12,7 @@ First draft of the WordPress site for Katherine Scott Travel Collection, a luxur
 
 ## Pages
 
-Home, About Me, Experiences, Destinations, Postcards and Contact. In the desktop menu, Home is the logo and Contact is the Enquire button; both appear as text links in the mobile menu and the footer.
+Home, About Me, Experiences, Destinations, Postcards, Testimonials and Contact. In the desktop menu, Home is the logo and Contact is the Enquire button; both, and Testimonials, appear as text links in the mobile menu and the footer.
 
 - **Postcards** is the blog (WordPress "Posts page"). New postcards are ordinary posts.
 - **Destinations** and **Experiences** are pages with an editable introduction followed by a grid of every Destination / Experience entry. Individual entries live at `/destinations/<name>/` and `/experiences/<name>/` and each ends with an "Enquire about …" button that prefills the form.
@@ -32,6 +32,7 @@ Requires WordPress 6.5+ and PHP 7.4+ (tested on WordPress 7.2 with PHP 8.3; pass
 
 Upload the new plugin zip (Plugins → Add New → Upload → *Replace current with uploaded*), then **Tools → KS Starter Content → Apply changes**. Keep the page open until it says Done; if it is interrupted, press the button again and it resumes. It works from any earlier version (`includes/site-update.php`) and applies:
 
+- 29 December 2026: five client testimonials and the Testimonials page (version 0.7.0; the menu and footer links to it come with theme 0.2.4).
 - 29 December 2026: Katherine's own text and photos on six Experiences (Yachts & Private Charters, Villas & Private Homes and Private Aviation are renamed Crewed Yachts & Private Charters, Villa Stays and Private Jets), the new Sporting Journeys & VIP Events, nine new Destinations, and new main pictures for Destinations and Grand Rail Journeys. The nine sample place pages become drafts and their addresses forward to the new pages.
 - 24 December 2026: Maldives photo on About Me, new line on Destinations, new Villas photo, Wellness in place of City Breaks, and the ABTA, IATA, ATOL, AITO and Facebook details.
 
@@ -49,11 +50,25 @@ To swap a stock photo: open the postcard or experience, then Featured image → 
 
 ## Testimonials
 
-Add them under **Testimonials** in wp-admin: title = client name as shown ("Sarah & James, London"), content = the quote, excerpt = the trip. They appear in the carousel on the Home and About Me pages (pattern "Testimonials carousel", shortcode `[ks_testimonials]`). The importer adds the four genuine client testimonials (Tim, Mr & Mrs F, Mrs S, Tom & Anna) and removes the old draft samples. Each shows five stars.
+Add them under **Testimonials** in wp-admin: title = client name as shown ("Sarah & James, London"), content = the quote, excerpt = the trip. The **Review details** box in the sidebar holds the date written, the stars, an optional shorter version for the carousel and the Google link.
 
-Google reviews, now: paste the Google reviews link into Settings → Travel Collection to show "Read all reviews on Google" under the carousel. Mark an individual testimonial as a Google review by adding the custom fields `_ks_source` = `google` and `_ks_source_url` = link to the review.
+- The **carousel** (shortcode `[ks_testimonials]`, on Home and About Me) shows the 12 newest, in the shorter version where there is one. The **Testimonials page** (`/testimonials/`, shortcode `[ks_testimonials_list]`) shows all of them in full.
+- **Newest first**, by the date written. Without a date, the day the testimonial was added sets its place and no date is shown. Testimonials of the same day follow the Order field.
+- The page is linked under the carousel, in the footer and in the mobile menu; the desktop menu is unchanged.
+- Hold each client's permission and contact details before publishing (CAP Code rules on testimonials), and never show stars a client did not give.
 
-Google reviews, later: reviews can be merged into the same carousel through the `kspt_testimonials` filter, fed either by the Google Places API (needs an API key and returns at most five reviews) or by a reviews plugin. No review schema is output, because Google ignores self-serving reviews a business publishes about itself.
+Google reviews, now: paste the Google reviews link into Settings → Travel Collection to show "Read all reviews on Google" under the carousel and the list. Tick "This is a Google review" on a testimonial for the badge.
+
+Google reviews, later: feed them in through the `kspt_testimonials` filter; sorting happens after it, so new reviews go to the front without touching the page or the carousel. Each item needs `quote`, `name` and `date` (Y-m-d), plus `stars`, `source` = `google` and `url`. Two official sources, checked 29 December 2026:
+
+| | Business Profile API | Places API (New) |
+|---|---|---|
+| Reviews returned | All, 50 a page | At most 5 |
+| Order | Newest first by default | By relevance only |
+| Needs | Owner's or manager's Google sign-in, a verified profile active for 60+ days, and Google's approval | An API key |
+| Storage | Up to 30 days, unaltered | None, apart from the place ID |
+
+The Business Profile API is the one that fits "newest first". No review schema is output, because Google gives no stars to reviews of a business on its own site.
 
 ## Enquiries
 

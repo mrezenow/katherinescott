@@ -44,7 +44,13 @@ function kspt_run_site_update( $seconds = 0 ) {
 		array( 'kspt_swap_photo', array( 'destinations' ), 'page', array( 'silvia trigo', 'destinations-world-map.jpg' ), $data['pages']['destinations'][4], 'Destinations: main picture' ),
 		array( 'kspt_swap_city_breaks', $experiences['Wellness'], array_search( 'Wellness', array_column( $data['experiences'], 0 ), true ) ),
 		array( 'kspt_fill_blank_settings', array( 'abta', 'atol', 'facebook' ) ),
+		array( 'kspt_add_testimonials_page' ),
 	);
+	foreach ( $data['testimonials'] as $order => $t ) {
+		if ( $order < 5 ) { // The five of 29 December. The older four came with the first import.
+			$steps[] = array( 'kspt_add_testimonial', $t, $order );
+		}
+	}
 	foreach ( array( 'experiences', 'destinations' ) as $group ) {
 		foreach ( $data[ $group ] as $order => $item ) {
 			$steps[] = array( 'kspt_update_entry', 'experiences' === $group ? 'ks_experience' : 'ks_destination', $item, $order, $data );
@@ -207,6 +213,98 @@ function kspt_update_entry( $type, $item, $order, $data ) {
 		}
 	}
 	return $log ? $log : array( "Already done – {$title}: page" );
+}
+
+/**
+ * Add a client testimonial, unless it is on the site already or has been put in the Bin.
+ *
+ * @param array $t     [ name, quote, trip, optional shorter version ].
+ * @param int   $order Place among testimonials of the same day.
+ * @return string Log line.
+ */
+function kspt_add_testimonial( $t, $order ) {
+	$label = "Testimonial: {$t[0]}, {$t[2]}";
+	$key   = sanitize_title( $t[0] . ' ' . $t[2] );
+	$start = function ( $text ) { // First 30 letters, so punctuation and layout do not matter.
+		return substr( preg_replace( '/[^a-z]/', '', strtolower( html_entity_decode( wp_strip_all_tags( $text ) ) ) ), 0, 30 );
+	};
+	foreach ( get_posts(
+		array(
+			'post_type'   => 'ks_testimonial',
+			'numberposts' => -1,
+			'post_status' => array( 'publish', 'future', 'draft', 'pending', 'private', 'trash' ),
+		)
+	) as $p ) {
+		$same = html_entity_decode( $p->post_title ) === $t[0] && ( $p->post_excerpt === $t[2] || $start( $p->post_content ) === $start( $t[1] ) );
+		if ( $same || get_post_meta( $p->ID, '_kspt_testimonial', true ) === $key ) {
+			return 'trash' === $p->post_status ? "Not changed – {$label} (it is in the Bin)" : "Already done – {$label}";
+		}
+	}
+	$id = wp_insert_post(
+		wp_slash(
+			array(
+				'post_type'    => 'ks_testimonial',
+				'post_status'  => 'publish',
+				'post_title'   => $t[0],
+				'post_content' => $t[1],
+				'post_excerpt' => $t[2],
+				'menu_order'   => $order,
+				'meta_input'   => array(
+					'_kspt_testimonial' => $key,
+					'_ks_stars'         => 5,
+					'_ks_short'         => isset( $t[3] ) ? $t[3] : '',
+				),
+			)
+		),
+		true
+	);
+	return is_wp_error( $id ) ? "Failed – {$label}: " . $id->get_error_message() : "Changed – {$label}";
+}
+
+/**
+ * Create the Testimonials page, unless there is one already.
+ *
+ * @return string Log line.
+ */
+function kspt_add_testimonials_page() {
+	$label = 'Testimonials: page';
+	if ( get_page_by_path( 'testimonials__trashed' ) ) {
+		return "Not changed – {$label} (it is in the Bin)";
+	}
+	$page = get_page_by_path( 'testimonials' );
+	$id   = $page ? $page->ID : wp_insert_post(
+		wp_slash(
+			array(
+				'post_type'    => 'page',
+				'post_status'  => 'publish',
+				'post_title'   => 'Testimonials',
+				'post_name'    => 'testimonials',
+				'post_excerpt' => 'What clients say about the holidays I have planned for them, in their own words.',
+				'post_content' => (string) file_get_contents( KSPT_DIR . 'includes/content/page-testimonials.html' ), // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local file.
+				'menu_order'   => 5,
+				'meta_input'   => array(
+					'_wp_page_template' => 'page-hero',
+					'_kspt_photo_due'   => 1,
+				),
+			)
+		),
+		true
+	);
+	if ( is_wp_error( $id ) ) {
+		return "Failed – {$label}: " . $id->get_error_message();
+	}
+	if ( ! get_post_meta( $id, '_kspt_photo_due', true ) ) { // Ours and finished, or a page made by hand.
+		return "Already done – {$label}";
+	}
+	$photo = has_post_thumbnail( $id ) ? 0 : kspt_import_bundled_image( 'testimonials-giza.jpg', 'The pyramids at Giza, Egypt, under a dark sky', $id );
+	if ( $photo ) {
+		set_post_thumbnail( $id, $photo );
+		update_post_meta( $id, '_ks_image_credit', 'Photo: Moxin Wang on Unsplash (https://unsplash.com/photos/a-group-of-people-riding-camels-in-front-of-three-pyramids-LqKS08FCehc)' );
+	} elseif ( ! has_post_thumbnail( $id ) ) {
+		return "Failed – {$label}: the photo could not be added. Press the button again";
+	}
+	delete_post_meta( $id, '_kspt_photo_due' );
+	return "Changed – {$label}";
 }
 
 /**
