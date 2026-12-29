@@ -23,20 +23,27 @@ Requires WordPress 6.5+ and PHP 7.4+ (tested on WordPress 7.2 with PHP 8.3; pass
 
 1. Copy both folders into the site's `wp-content/` (or zip each and upload via Appearance → Themes and Plugins → Add New).
 2. Activate the **KS Travel Collection** plugin, then the **Katherine Scott Travel Collection** theme.
-3. Go to **Tools → KS Starter Content → Import starter content**. This creates the pages, 9 destinations, 9 experiences and Katherine's 3 postcards (Maldives, Uganda, Puglia), sets the home page and posts page, and downloads the draft photos into the Media Library.
+3. Go to **Tools → KS Starter Content → Import starter content**. This creates the pages, 9 destinations, 10 experiences and Katherine's 3 postcards (Maldives, Uganda, Puglia), sets the home page and posts page, and downloads the photos into the Media Library. It works in short passes and carries on by itself for a few minutes: keep the page open until it says Done.
 4. Go to **Settings → Travel Collection** and check phone (07805 756309), email and enquiry address (enquiries@katherinescott.travel) and location, which are pre-set, the agency and its memberships and the social profile URLs. Blank profiles are hidden; filled ones appear in the footer, on the Contact page and in the structured data (`sameAs`), which links the website to Katherine's existing accounts for Google and AI assistants.
 5. Settings → Permalinks: confirm "Post name".
 6. Upload a square site icon (Appearance → Editor → Site Identity, or Settings → General): it is also used as the logo in structured data.
 
 ### Updating a site that is already set up
 
-Upload the new plugin zip (Plugins → Add New → Upload → *Replace current with uploaded*), then **Tools → KS Starter Content → Apply changes**. It applies the changes agreed on 24 December 2026 (`includes/site-update.php`): Maldives photo on About Me, world map and new line on Destinations, new Grand Rail and Villas photos, Wellness in place of City Breaks, and the ABTA, IATA, ATOL, AITO and Facebook details. Each step replaces only the original text or photo; anything edited by hand is left alone and listed on screen. Page edits can be undone from the page's revisions and City Breaks can be restored from the Bin. Do not use *Import starter content* on a live site: it resets the site title, tagline and home page setting.
+Upload the new plugin zip (Plugins → Add New → Upload → *Replace current with uploaded*), then **Tools → KS Starter Content → Apply changes**. Keep the page open until it says Done; if it is interrupted, press the button again and it resumes. It works from any earlier version (`includes/site-update.php`) and applies:
+
+- 29 December 2026: Katherine's own text and photos on six Experiences (Yachts & Private Charters, Villas & Private Homes and Private Aviation are renamed Crewed Yachts & Private Charters, Villa Stays and Private Jets), the new Sporting Journeys & VIP Events, nine new Destinations, and new main pictures for Destinations and Grand Rail Journeys. The nine sample place pages become drafts and their addresses forward to the new pages.
+- 24 December 2026: Maldives photo on About Me, new line on Destinations, new Villas photo, Wellness in place of City Breaks, and the ABTA, IATA, ATOL, AITO and Facebook details.
+
+Each step replaces only the original text or photo; anything edited by hand is left alone and listed on screen. Page edits can be undone from the page's revisions and City Breaks can be restored from the Bin. Do not use *Import starter content* on a live site: it resets the site title, tagline and home page setting.
 
 ### ABTA, IATA, ATOL and AITO
 
 The memberships belong to Select World Travel, the agency Katherine works through, so the site always names that agency beside them (Settings → Travel Collection). ABTA's Code of Conduct (6E) forbids presenting a non-member as a member, and the CAA requires agents to name the ATOL holder (ORS3, Agency Term 2.2). For the same reason they are not in the structured data.
 
 The four logos in `assets/logos` of the plugin are the bodies' own artwork, supplied by Ian on 24 December 2026, who confirmed Katherine has permission to show them. Do not redraw or recolour them. Each appears in the footer while its number (or the AITO tick box) is set. The ATOL file is a small JPG with a white background, which the white panel behind the logos hides.
+
+**Each January**, update the dates on the Sporting Journeys page: edit the block named "Sports calendar: update each year".
 
 To swap a stock photo: open the postcard or experience, then Featured image → Replace. Cards, page header and social sharing image all follow.
 
@@ -92,4 +99,4 @@ WordPress sends with PHP `mail()` by default. On shared hosting that mail is oft
 
 - Photos are free-licence Unsplash images (see `CREDITS.md`). A few decorative ones in the theme patterns (home introduction, enquiry band, Postcards header, About portrait) are hotlinked from Unsplash's CDN; swap them in the editor for Media Library images before launch.
 - Header, footer and page links are root-relative (`/contact/`), so install WordPress at the domain root, not in a subfolder.
-- The three postcards, About Me and the testimonials are genuine. The Expedition Cruise, Ski and Wellness copy is a draft for Katherine to check. Other copy is placeholder. Lines starting "Placeholder" need Katherine's own words.
+- The Destinations, seven Experiences, three postcards, About Me and the testimonials are genuine. The Expedition Cruise, Ski and Wellness copy is a draft for Katherine to check. Lines starting "Placeholder" need Katherine's own words.

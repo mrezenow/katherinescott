@@ -2,7 +2,7 @@
 /**
  * Destinations and Experiences post types, plus a shared Region taxonomy.
  *
- * Single URLs nest under the matching page (/destinations/amalfi-coast/), so the
+ * Single URLs nest under the matching page (/destinations/europe/), so the
  * Destinations and Experiences pages stay ordinary, editable pages.
  *
  * @package ks-private-travel

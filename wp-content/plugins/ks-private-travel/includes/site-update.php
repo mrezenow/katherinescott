@@ -1,11 +1,15 @@
 <?php
 /**
- * Applies the changes agreed on 24 December 2026 to a site that is already live.
+ * Applies the changes agreed on 24 and 29 December 2026 to a site that is already live.
  *
  * Page text and photos live in the database, so a new theme or plugin file cannot change
  * them. Each step here looks for the original wording or photo and replaces only that;
  * if it has been edited by hand, the step is skipped and reported. Page edits are saved
  * as normal WordPress revisions, so they can be undone from the editor.
+ *
+ * About sixty photos are downloaded, which is more than one page load allows on shared
+ * hosting. The run therefore stops after a set time and carries on when called again:
+ * finished steps report "Already done" and imported photos are reused.
  *
  * @package ks-private-travel
  */
@@ -15,33 +19,275 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Run every step.
  *
- * @return string[] Log lines.
+ * @param int $seconds Stop starting new work after this long. 0 = no limit.
+ * @return array { log: string[], done: int, total: int, finished: bool }
  */
-function kspt_run_site_update() {
+function kspt_run_site_update( $seconds = 0 ) {
 	if ( function_exists( 'set_time_limit' ) ) {
 		set_time_limit( 300 ); // Photo downloads can outlast a 30-second limit.
 	}
+	kspt_out_of_time( $seconds ? time() + $seconds : PHP_INT_MAX );
+
 	$data        = require KSPT_DIR . 'includes/starter-data.php';
 	$experiences = array_column( $data['experiences'], null, 0 );
 	$rest        = ' The protection that applies depends on what you book, so I will explain exactly what covers your holiday before you pay anything.';
 	$first       = 'I work through Select World Travel (ABTA 89917, IATA 9123382-2).' . $rest; // Wording used by version 0.4.0.
 	$protection  = 'I work through Select World Travel (ABTA 89917, IATA 9123382-2, ATOL 3262), which is also a member of AITO, the Specialist Travel Association.' . $rest;
 
-	return array_merge(
-		array(
-			kspt_update_about_photo(),
-			kspt_replace_text( 'about-me', array( 'Placeholder: ATOL and ABTA (or equivalent) membership numbers go here once confirmed.', $first ), $protection, 'About Me: ABTA, IATA, ATOL and AITO wording' ),
-			kspt_replace_text( 'contact', array( 'Placeholder answer: ATOL and ABTA details once confirmed.', $first ), $protection, 'Contact: financial protection answer' ),
-			kspt_remove_destinations_intro(),
-			kspt_update_destinations_line( $data['pages']['destinations'][3] ),
-			kspt_swap_photo( 'destinations', 'page', 'silvia trigo', $data['pages']['destinations'][4], 'Destinations: world map' ),
-			kspt_swap_photo( 'grand-rail-journeys', 'ks_experience', 'Jennifer Latuperisa-Andresen', $experiences['Grand Rail Journeys'][2], 'Grand Rail Journeys: photo' ),
-			kspt_swap_photo( 'villas-private-homes', 'ks_experience', 'VJ Von Art', $experiences['Villas & Private Homes'][2], 'Villas & Private Homes: photo' ),
-		),
-		kspt_swap_city_breaks( $experiences['Wellness'], array_search( 'Wellness', array_column( $data['experiences'], 0 ), true ) ),
-		array( kspt_fill_blank_settings( array( 'abta', 'atol', 'facebook' ) ) )
+	// Each step is [ function, arguments... ]. It returns log lines, or null if it ran out of time.
+	$steps = array(
+		array( 'kspt_update_about_photo' ),
+		array( 'kspt_replace_text', 'about-me', array( 'Placeholder: ATOL and ABTA (or equivalent) membership numbers go here once confirmed.', $first ), $protection, 'About Me: ABTA, IATA, ATOL and AITO wording' ),
+		array( 'kspt_replace_text', 'contact', array( 'Placeholder answer: ATOL and ABTA details once confirmed.', $first ), $protection, 'Contact: financial protection answer' ),
+		array( 'kspt_remove_destinations_intro' ),
+		array( 'kspt_update_destinations_line', $data['pages']['destinations'][3] ),
+		array( 'kspt_swap_photo', array( 'destinations' ), 'page', array( 'silvia trigo', 'destinations-world-map.jpg' ), $data['pages']['destinations'][4], 'Destinations: main picture' ),
+		array( 'kspt_swap_city_breaks', $experiences['Wellness'], array_search( 'Wellness', array_column( $data['experiences'], 0 ), true ) ),
+		array( 'kspt_fill_blank_settings', array( 'abta', 'atol', 'facebook' ) ),
+	);
+	foreach ( array( 'experiences', 'destinations' ) as $group ) {
+		foreach ( $data[ $group ] as $order => $item ) {
+			$steps[] = array( 'kspt_update_entry', 'experiences' === $group ? 'ks_experience' : 'ks_destination', $item, $order, $data );
+		}
+	}
+	$steps[] = array( 'kspt_swap_photo', array( 'grand-rail-journeys' ), 'ks_experience', array( 'Jennifer Latuperisa-Andresen', 'Florian Marette' ), $experiences['Grand Rail Journeys'][2], 'Grand Rail Journeys: main picture' );
+	$steps[] = array( 'kspt_swap_photo', array( 'villa-stays', 'villas-private-homes' ), 'ks_experience', array( 'VJ Von Art' ), $experiences['Villa Stays'][2], 'Villa Stays: main picture' );
+	$steps[] = array( 'kspt_make_room_for_sport' );
+	foreach ( $data['old_places'] as $old => $new ) {
+		$steps[] = array( 'kspt_retire_place', $old, $new );
+	}
+
+	$log  = array();
+	$done = 0;
+	foreach ( $steps as $step ) {
+		$lines = kspt_out_of_time() ? null : call_user_func_array( array_shift( $step ), $step );
+		if ( null === $lines ) {
+			break;
+		}
+		$log = array_merge( $log, (array) $lines );
+		++$done;
+	}
+	return array(
+		'log'      => $log,
+		'done'     => $done,
+		'total'    => count( $steps ),
+		'finished' => count( $steps ) === $done,
 	);
 }
+
+/**
+ * Whether this page load has used its time. Passing a timestamp sets the limit.
+ *
+ * @param int|null $limit New limit.
+ * @return bool
+ */
+function kspt_out_of_time( $limit = null ) {
+	static $until = PHP_INT_MAX;
+	if ( null !== $limit ) {
+		$until = $limit;
+	}
+	return time() >= $until;
+}
+
+/**
+ * Text for a destination or experience, with its photos in place.
+ *
+ * @param string $file    Body file in includes/content/.
+ * @param int    $post_id Post the photos belong to, or 0.
+ * @param array  $data    Starter data.
+ * @return string|null Block markup, or null if time ran out before every photo was in.
+ */
+function kspt_entry_body( $file, $post_id, $data ) {
+	$body = (string) file_get_contents( KSPT_DIR . 'includes/content/' . $file . '.html' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local file.
+	preg_match_all( '#<!-- kspt-photo:([a-z-]+) -->#', $body, $marks );
+	foreach ( $marks[1] as $n => $key ) {
+		if ( kspt_out_of_time() ) {
+			return null;
+		}
+		$photo = $data['inline'][ $key ];
+		$id    = kspt_import_photo( $photo, $post_id, 2000 );
+		$block = sprintf(
+			'<!-- wp:image {%1$s"aspectRatio":"3/2","scale":"cover","sizeSlug":"full","linkDestination":"none","align":"wide"} -->' . "\n"
+			. '<figure class="wp-block-image alignwide size-full"><img src="%2$s" alt="%3$s"%4$s style="aspect-ratio:3/2;object-fit:cover"/></figure>' . "\n"
+			. '<!-- /wp:image -->',
+			$id ? '"id":' . $id . ',' : '',
+			esc_url( $id ? wp_get_attachment_url( $id ) : kspt_photo_url( $photo ) . '&w=1600' ),
+			esc_attr( $photo[3] ),
+			$id ? ' class="wp-image-' . $id . '"' : ''
+		);
+		$body = str_replace( $marks[0][ $n ], $block, $body );
+	}
+	return $body;
+}
+
+/**
+ * Create a destination or experience, or give an existing one its new name, text and summary.
+ *
+ * Only the first draft's wording is replaced. A page whose photos could not be downloaded
+ * shows them from Unsplash and is tried again on the next run.
+ *
+ * @param string $type  Post type.
+ * @param array  $item  [ title, excerpt, photo, body file ].
+ * @param int    $order Menu order.
+ * @param array  $data  Starter data.
+ * @return string[]|null Log lines, or null if time ran out.
+ */
+function kspt_update_entry( $type, $item, $order, $data ) {
+	list( $title, $excerpt, $photo, $file ) = $item;
+
+	$slug = sanitize_title( $title );
+	$old  = isset( $data['renamed'][ $title ] ) ? $data['renamed'][ $title ] : null;
+	$post = get_page_by_path( $slug, OBJECT, $type );
+	if ( ! $post && $old ) {
+		$post = get_page_by_path( $old[1], OBJECT, $type );
+	}
+
+	if ( ! $post ) {
+		foreach ( array_filter( array( $slug, $old ? $old[1] : '' ) ) as $name ) {
+			if ( get_page_by_path( $name . '__trashed', OBJECT, $type ) ) {
+				return array( "Not changed – {$title} (it is in the Bin)" );
+			}
+		}
+		$body = kspt_entry_body( $file, 0, $data );
+		if ( null === $body ) {
+			return null;
+		}
+		$log = kspt_add_entry(
+			array(
+				'post_type'    => $type,
+				'post_title'   => $title,
+				'post_name'    => $slug,
+				'post_excerpt' => $excerpt,
+				'post_content' => wp_slash( $body ),
+				'menu_order'   => $order,
+			),
+			$photo
+		);
+		$new = get_page_by_path( $slug, OBJECT, $type );
+		if ( ! $new ) {
+			return array( "Failed – {$log}" );
+		}
+		update_post_meta( $new->ID, '_kspt_body', md5( $new->post_content ) );
+		return array( "Changed – {$title}: page" );
+	}
+
+	$log = array();
+	if ( ! has_post_thumbnail( $post ) ) { // An earlier run stopped before the main picture was in.
+		kspt_set_photo( $post->ID, $photo );
+	}
+
+	$ours   = get_post_meta( $post->ID, '_kspt_body', true );
+	$first  = false !== strpos( $post->post_content, 'Placeholder copy. Katherine will replace this' );
+	$remote = $ours && md5( $post->post_content ) === $ours && false !== strpos( $post->post_content, 'images.unsplash.com' );
+	$fields = array();
+	if ( $first || $remote ) {
+		$body = kspt_entry_body( $file, $post->ID, $data );
+		if ( null === $body ) {
+			return null;
+		}
+		if ( $body !== $post->post_content ) {
+			$fields['post_content'] = $body;
+		}
+	} elseif ( ! $ours && false !== strpos( (string) file_get_contents( KSPT_DIR . 'includes/content/' . $file . '.html' ), '<!-- kspt-photo:' ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local file.
+		$log[] = "Not changed – {$title}: text (it has already been rewritten)";
+	}
+	if ( $old && html_entity_decode( $post->post_title ) === $old[0] ) {
+		$fields['post_title'] = $title;
+		if ( $post->post_name === $old[1] ) {
+			$fields['post_name'] = $slug; // WordPress forwards the old address.
+		}
+	}
+	if ( in_array( html_entity_decode( $post->post_excerpt ), $data['old_excerpts'], true ) ) {
+		$fields['post_excerpt'] = $excerpt;
+	}
+	if ( $fields ) {
+		$log[] = kspt_save_page( $post->ID, $fields, "{$title}: page" );
+		if ( isset( $fields['post_content'] ) ) {
+			update_post_meta( $post->ID, '_kspt_body', md5( get_post_field( 'post_content', $post->ID, 'raw' ) ) );
+		}
+	}
+	return $log ? $log : array( "Already done – {$title}: page" );
+}
+
+/**
+ * Move Expedition Cruise, Ski and Wellness down one place, below Sporting Journeys.
+ *
+ * @return string Log line.
+ */
+function kspt_make_room_for_sport() {
+	$label = 'Experiences: Sporting Journeys placed before Expedition Cruise';
+	$first = get_page_by_path( 'expedition-cruise', OBJECT, 'ks_experience' );
+	if ( ! $first || 6 !== (int) $first->menu_order ) {
+		return "Already done – {$label}"; // Moved before, or in an order chosen by hand.
+	}
+	foreach ( array( 'wellness', 'ski', 'expedition-cruise' ) as $n => $slug ) { // Expedition Cruise last, so an interrupted run starts again.
+		$post = get_page_by_path( $slug, OBJECT, 'ks_experience' );
+		if ( $post && 8 - $n === (int) $post->menu_order ) {
+			wp_update_post(
+				array(
+					'ID'         => $post->ID,
+					'menu_order' => $post->menu_order + 1,
+				)
+			);
+		}
+	}
+	return "Changed – {$label}";
+}
+
+/**
+ * Turn one of the first draft's place pages into a draft, once its replacement is live.
+ *
+ * @param string $old Slug of the old page.
+ * @param string $new Slug of the destination that replaces it.
+ * @return string|string[] Log line, or none.
+ */
+function kspt_retire_place( $old, $new ) {
+	$post   = get_page_by_path( $old, OBJECT, 'ks_destination' );
+	$target = get_page_by_path( $new, OBJECT, 'ks_destination' );
+	if ( ! $post || 'trash' === $post->post_status ) {
+		return array();
+	}
+	$label = "Old destination page {$post->post_title}: now a draft, and its address forwards to " . ( $target ? $target->post_title : $new );
+	if ( 'publish' !== $post->post_status ) {
+		return "Already done – {$label}";
+	}
+	if ( ! $target || 'publish' !== $target->post_status ) {
+		return "Not changed – old destination page {$post->post_title} (its replacement is not published)";
+	}
+	if ( false === strpos( $post->post_content, 'Placeholder copy. Katherine will replace this' ) ) {
+		if ( $post->menu_order < 20 ) { // Keep it on the site, after the nine destinations.
+			wp_update_post(
+				array(
+					'ID'         => $post->ID,
+					'menu_order' => $post->menu_order + 20,
+				)
+			);
+		}
+		return "Not changed – old destination page {$post->post_title} (it has been rewritten, so it stays on the site)";
+	}
+	return kspt_save_page( $post->ID, array( 'post_status' => 'draft' ), $label );
+}
+
+/*
+ * Forward the addresses of the retired place pages. Runs before WordPress guesses at a
+ * similar address (priority 10), and only when there is no such page any more.
+ */
+add_action(
+	'template_redirect',
+	function () {
+		$slug = (string) get_query_var( 'ks_destination' );
+		if ( ! is_404() || ! $slug ) {
+			return;
+		}
+		$data   = require KSPT_DIR . 'includes/starter-data.php';
+		$target = isset( $data['old_places'][ $slug ] ) ? get_page_by_path( $data['old_places'][ $slug ], OBJECT, 'ks_destination' ) : null;
+		if ( $target && 'publish' === $target->post_status ) {
+			wp_safe_redirect( get_permalink( $target ), 301, 'KS Travel Collection' );
+			exit;
+		}
+	},
+	5
+);
 
 /**
  * Replace one exact passage in a page. Several earlier versions of it may be given.
@@ -154,25 +400,27 @@ function kspt_remove_destinations_intro() {
 }
 
 /**
- * Replace a featured image, but only while it is still the original stock photo.
+ * Replace a featured image, but only while it is still one of ours.
  *
- * @param string $slug       Post slug.
- * @param string $type       Post type.
- * @param string $old_author Photographer of the original photo.
- * @param array  $photo      New photo, as in starter-data.php.
- * @param string $label      Name of the change, for the log.
+ * @param string[] $slugs  Post slug, and any earlier ones.
+ * @param string   $type   Post type.
+ * @param string[] $before Photographers (or bundled file names) of the pictures it may replace.
+ * @param array    $photo  New photo, as in starter-data.php.
+ * @param string   $label  Name of the change, for the log.
  * @return string Log line.
  */
-function kspt_swap_photo( $slug, $type, $old_author, $photo, $label ) {
-	$post = get_page_by_path( $slug, OBJECT, $type );
+function kspt_swap_photo( $slugs, $type, $before, $photo, $label ) {
+	$post = null;
+	foreach ( $slugs as $slug ) {
+		$post = $post ? $post : get_page_by_path( $slug, OBJECT, $type );
+	}
 	if ( ! $post ) {
 		return "Not changed – {$label} (page not found)";
 	}
 	$thumb  = (int) get_post_meta( $post->ID, '_thumbnail_id', true );
-	$credit = $thumb ? (string) get_post_field( 'post_excerpt', $thumb, 'raw' ) : (string) get_post_meta( $post->ID, '_ks_image_credit', true );
-	if ( false === strpos( $credit, $old_author ) ) {
-		$done = isset( $photo['file'] ) ? $thumb && get_post_meta( $thumb, '_kspt_bundled', true ) === $photo['file'] : false !== strpos( $credit, $photo[2] );
-		return $done ? "Already done – {$label}" : "Not changed – {$label} (you have already chosen another photo)";
+	$credit = $thumb ? get_post_field( 'post_excerpt', $thumb, 'raw' ) . get_post_meta( $thumb, '_kspt_bundled', true ) : (string) get_post_meta( $post->ID, '_ks_image_credit', true );
+	if ( str_replace( $before, '', $credit ) === $credit ) {
+		return false !== strpos( $credit, $photo[2] ) ? "Already done – {$label}" : "Not changed – {$label} (you have already chosen another photo)";
 	}
 	$old_credit = get_post_meta( $post->ID, '_ks_image_credit', true );
 	kspt_set_photo( $post->ID, $photo );
