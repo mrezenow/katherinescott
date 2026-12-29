@@ -40,7 +40,9 @@ Each step replaces only the original text or photo; anything edited by hand is l
 
 ### ABTA, IATA, ATOL and AITO
 
-The memberships belong to Select World Travel, the agency Katherine works through, so the site always names that agency beside them (Settings → Travel Collection). ABTA's Code of Conduct (6E) forbids presenting a non-member as a member, and the CAA requires agents to name the ATOL holder (ORS3, Agency Term 2.2). For the same reason they are not in the structured data.
+The memberships belong to Select World Travel, the agency Katherine works through, so the site always names that agency beside them (Settings → Travel Collection). ABTA's Code of Conduct (6E) forbids presenting a non-member as a member, and the CAA requires agents to name the ATOL holder (ORS3, Agency Term 2.2). For the same reason they are not in the structured data. If the agency field is blank the site still says Select World Travel.
+
+Versions 0.4.0 to 0.7.0 blanked the agency, IATA and AITO settings when *Apply changes* was pressed. From 0.7.1 the plugin fills them in once by itself (`kspt_repair_settings()`); anything cleared after that stays cleared.
 
 The four logos in `assets/logos` of the plugin are the bodies' own artwork, supplied by Ian on 24 December 2026, who confirmed Katherine has permission to show them. Do not redraw or recolour them. Each appears in the footer while its number (or the AITO tick box) is set. The ATOL file is a small JPG with a white background, which the white panel behind the logos hides.
 

@@ -43,7 +43,6 @@ function kspt_run_site_update( $seconds = 0 ) {
 		array( 'kspt_update_destinations_line', $data['pages']['destinations'][3] ),
 		array( 'kspt_swap_photo', array( 'destinations' ), 'page', array( 'silvia trigo', 'destinations-world-map.jpg' ), $data['pages']['destinations'][4], 'Destinations: main picture' ),
 		array( 'kspt_swap_city_breaks', $experiences['Wellness'], array_search( 'Wellness', array_column( $data['experiences'], 0 ), true ) ),
-		array( 'kspt_fill_blank_settings', array( 'abta', 'atol', 'facebook' ) ),
 		array( 'kspt_add_testimonials_page' ),
 	);
 	foreach ( $data['testimonials'] as $order => $t ) {
@@ -559,32 +558,4 @@ function kspt_swap_city_breaks( $wellness, $order ) {
 		$log[] = 'Moved City Breaks to the Bin (it can be restored from there)';
 	}
 	return $log;
-}
-
-/**
- * Fill settings that were saved blank before their values were known.
- *
- * Settings that have never been saved already use kspt_defaults().
- *
- * @param string[] $keys Setting keys.
- * @return string Log line.
- */
-function kspt_fill_blank_settings( $keys ) {
-	$label    = 'Settings: ABTA and ATOL numbers and Facebook link';
-	$saved    = get_option( 'kspt_settings' );
-	$defaults = kspt_defaults();
-	if ( ! is_array( $saved ) ) {
-		return "Already done – {$label}";
-	}
-	$filled = $saved;
-	foreach ( $keys as $key ) {
-		if ( empty( $filled[ $key ] ) ) {
-			$filled[ $key ] = $defaults[ $key ];
-		}
-	}
-	if ( $filled === $saved ) {
-		return "Already done – {$label}";
-	}
-	update_option( 'kspt_settings', $filled );
-	return "Changed – {$label}";
 }

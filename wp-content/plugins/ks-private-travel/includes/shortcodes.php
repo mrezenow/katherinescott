@@ -56,6 +56,15 @@ add_shortcode(
 );
 
 /**
+ * The agency that holds the memberships. Never blank, so they never read as Katherine's own.
+ *
+ * @return string
+ */
+function kspt_agency() {
+	return kspt_opt( 'agency' ) ? kspt_opt( 'agency' ) : kspt_defaults()['agency'];
+}
+
+/**
  * One plain sentence saying who holds the memberships.
  *
  * Katherine works through an agency that is the member. ABTA's Code of Conduct
@@ -76,11 +85,8 @@ function kspt_memberships_text() {
 		}
 	}
 	$numbers = implode( ', ', $numbers );
-	$agency  = kspt_opt( 'agency' );
+	$agency  = kspt_agency();
 	$aito    = (bool) kspt_opt( 'aito' );
-	if ( ! $agency ) {
-		return implode( ', ', array_filter( array( $numbers, $aito ? __( 'Member of AITO', 'ks-private-travel' ) : '' ) ) );
-	}
 	if ( ! $numbers && ! $aito ) {
 		return '';
 	}
@@ -117,12 +123,12 @@ function kspt_memberships_html() {
 		if ( ! kspt_opt( $key ) ) {
 			continue;
 		}
-		$agency = kspt_opt( 'agency' );
+		$agency = kspt_agency();
 		$logos[] = sprintf(
 			'<img src="%1$s" alt="%2$s" width="%3$d" height="%4$d" loading="lazy" style="width:%3$dpx;height:%4$dpx;margin:%5$s">',
 			esc_url( plugins_url( 'assets/logos/' . $logo[1], KSPT_FILE ) ),
 			/* translators: 1: logo name, 2: agency name */
-			esc_attr( $agency ? sprintf( __( '%1$s (held by %2$s)', 'ks-private-travel' ), $logo[0], $agency ) : $logo[0] ),
+			esc_attr( sprintf( __( '%1$s (held by %2$s)', 'ks-private-travel' ), $logo[0], $agency ) ),
 			$logo[2],
 			$logo[3],
 			esc_attr( $logo[4] )
