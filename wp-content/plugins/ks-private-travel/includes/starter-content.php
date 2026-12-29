@@ -63,7 +63,7 @@ function kspt_starter_screen() {
 	}
 
 	echo '<h2>' . esc_html__( 'Apply the December changes', 'ks-private-travel' ) . '</h2>';
-	echo '<p>' . esc_html__( 'For a site that is already set up. Adds Katherine’s own text and photos to the Experiences, adds Sporting Journeys, replaces the nine sample places with the nine new Destinations (the old pages become drafts and their addresses forward to the new ones) and changes the Destinations picture. Also applies the 24 December changes if they are not in yet. It replaces only the original text and photos: anything you have since rewritten is left alone and listed for you. Safe to press twice.', 'ks-private-travel' ) . '</p>';
+	echo '<p>' . esc_html__( 'For a site that is already set up. Adds Katherine’s own text and photos to the Experiences, adds Sporting Journeys, replaces the nine sample places with the nine new Destinations (the old pages become drafts and their addresses forward to the new ones), changes the Destinations picture, adds five client testimonials and creates the Testimonials page. Also applies the 24 December changes if they are not in yet. It replaces only the original text and photos: anything you have since rewritten is left alone and listed for you. Safe to press twice.', 'ks-private-travel' ) . '</p>';
 	kspt_starter_form( 'update', __( 'Apply changes', 'ks-private-travel' ), 'primary' );
 	echo '<h2>' . esc_html__( 'Set up a new site', 'ks-private-travel' ) . '</h2>';
 	echo '<p>' . esc_html__( 'Creates the pages, destinations, experiences and Postcards, with free-licence photography. Existing items with the same slug are left alone, but the site title, tagline and home page setting are reset and any deleted draft item is created again.', 'ks-private-travel' ) . '</p>';
@@ -365,38 +365,21 @@ function kspt_import_starter_content() {
 	// Katherine's Maldives photo on About Me.
 	$log[] = kspt_update_about_photo();
 
-	// Testimonials: add any missing (matched by name); remove the old draft samples.
-	$have  = get_posts(
+	// Remove the old draft samples and add the client testimonials.
+	foreach ( get_posts(
 		array(
 			'post_type'   => 'ks_testimonial',
 			'numberposts' => -1,
 			'post_status' => 'any',
 		)
-	);
-	$names = array();
-	foreach ( $have as $p ) {
+	) as $p ) {
 		if ( 0 === strpos( $p->post_title, 'Sample review' ) ) {
 			wp_delete_post( $p->ID, true );
 			$log[] = 'Removed a sample testimonial';
-		} else {
-			$names[] = $p->post_title;
 		}
 	}
-	foreach ( $data['testimonials'] as $order => $t ) {
-		if ( in_array( $t[0], $names, true ) ) {
-			continue;
-		}
-		wp_insert_post(
-			array(
-				'post_type'    => 'ks_testimonial',
-				'post_status'  => 'publish',
-				'post_title'   => $t[0],
-				'post_content' => $t[1],
-				'post_excerpt' => $t[2],
-				'menu_order'   => $order,
-			)
-		);
-		$log[] = 'Added testimonial: ' . $t[0];
+	foreach ( array_slice( $data['testimonials'], 5, null, true ) as $order => $t ) { // kspt_run_site_update() adds the first five.
+		$log[] = kspt_add_testimonial( $t, $order );
 	}
 
 	// Remove WordPress's sample content if untouched.
