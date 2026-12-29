@@ -93,14 +93,15 @@ $kspt_unsplash_srcset = function ( $html ) {
 		return $html;
 	}
 	return preg_replace_callback(
-		'#<img\b([^>]*?)\ssrc="(https://images\.unsplash\.com/[^"?]+)\?[^"]*"#',
+		'#<img\b([^>]*?)\ssrc="(https://images\.unsplash\.com/[^"?]+)\?([^"]*)"#',
 		function ( $m ) {
-			$set = array();
+			$crop = preg_match( '/\brect=[\d,]+/', $m[3], $rect ) ? $rect[0] . '&' : '';
+			$set  = array();
 			foreach ( array( 640, 1024, 1600, 2400 ) as $w ) {
-				$set[] = esc_url( $m[2] . '?w=' . $w . '&q=80&auto=format&fit=crop' ) . ' ' . $w . 'w';
+				$set[] = esc_url( $m[2] . '?' . $crop . 'w=' . $w . '&q=80&auto=format&fit=crop' ) . ' ' . $w . 'w';
 			}
 			$sizes = false !== strpos( $m[1], 'wp-block-cover__image-background' ) ? '100vw' : '(max-width: 781px) 100vw, 50vw';
-			return '<img' . $m[1] . ' src="' . esc_url( $m[2] . '?w=1600&q=80&auto=format&fit=crop' ) . '" srcset="' . esc_attr( implode( ', ', $set ) ) . '" sizes="' . $sizes . '"';
+			return '<img' . $m[1] . ' src="' . esc_url( $m[2] . '?' . $crop . 'w=1600&q=80&auto=format&fit=crop' ) . '" srcset="' . esc_attr( implode( ', ', $set ) ) . '" sizes="' . $sizes . '"';
 		},
 		$html
 	);
