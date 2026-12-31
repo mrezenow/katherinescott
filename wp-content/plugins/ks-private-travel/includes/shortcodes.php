@@ -5,7 +5,7 @@
  * [ks_social_links]    Icon links to every social profile set in Settings → Travel Collection.
  * [ks_contact_details] Phone, email and location.
  * [ks_memberships]     Who holds the ABTA, IATA, ATOL and AITO memberships, with their logos.
- * [ks_legal_line]      Memberships, then copyright and company number.
+ * [ks_legal_line]      Footer: the logos, copyright, company details, agency and financial protection.
  *
  * @package ks-private-travel
  */
@@ -47,7 +47,7 @@ add_shortcode(
 		if ( $email ) {
 			$rows[] = '<li><span>' . esc_html__( 'Email', 'ks-private-travel' ) . '</span><a href="mailto:' . esc_attr( antispambot( $email ) ) . '">' . esc_html( antispambot( $email ) ) . '</a></li>';
 		}
-		$place = trim( implode( ', ', array_filter( array( kspt_opt( 'locality' ), kspt_opt( 'region' ) ) ) ) );
+		$place = kspt_based_in();
 		if ( $place ) {
 			$rows[] = '<li><span>' . esc_html__( 'Based in', 'ks-private-travel' ) . '</span>' . esc_html( $place ) . '</li>';
 		}
@@ -99,7 +99,7 @@ function kspt_memberships_text() {
 }
 
 /**
- * The memberships sentence with the logos.
+ * The membership logos on a white panel.
  *
  * The files in assets/logos are the bodies' own artwork and must not be redrawn or
  * recoloured, so they sit on a white panel. Styles are inline so that updating the
@@ -108,11 +108,7 @@ function kspt_memberships_text() {
  *
  * @return string HTML.
  */
-function kspt_memberships_html() {
-	$text = kspt_memberships_text();
-	if ( ! $text ) {
-		return '';
-	}
+function kspt_logos_html() {
 	$logos = array();
 	foreach ( array(
 		'abta' => array( 'ABTA', 'abta.svg', 117, 45, '0' ),
@@ -138,18 +134,45 @@ function kspt_memberships_html() {
 	foreach ( array_chunk( $logos, 2 ) as $pair ) {
 		$pairs .= '<div style="display:flex;align-items:center;gap:1.25rem">' . implode( '', $pair ) . '</div>';
 	}
-	$panel = $pairs ? '<div style="display:inline-flex;flex-wrap:wrap;justify-content:center;gap:1rem 1.25rem;margin:0 0 1rem;padding:1rem 1.25rem;background:#fff;border-radius:3px">' . $pairs . '</div>' : '';
-	return '<div class="ks-memberships">' . $panel . '<p class="ks-legal" style="margin:0 0 .5rem">' . esc_html( $text ) . '</p></div>';
+	return $pairs ? '<div style="display:inline-flex;flex-wrap:wrap;justify-content:center;gap:1rem 1.25rem;margin:0 0 1rem;padding:1rem 1.25rem;background:#fff;border-radius:3px">' . $pairs . '</div>' : '';
 }
-add_shortcode( 'ks_memberships', 'kspt_memberships_html' );
+
+add_shortcode(
+	'ks_memberships',
+	function () {
+		$text = kspt_memberships_text();
+		return $text ? '<div class="ks-memberships">' . kspt_logos_html() . '<p class="ks-legal" style="margin:0 0 .5rem">' . esc_html( $text ) . '</p></div>' : '';
+	}
+);
+
+/**
+ * The footer's legal wording, as given by Ian on 31 December 2026.
+ *
+ * A sentence whose details are blank in Settings is left out.
+ *
+ * @return string[] Plain-text paragraphs.
+ */
+function kspt_legal_paragraphs() {
+	$company = kspt_opt( 'company_name' ) ? kspt_opt( 'company_name' ) : trim( get_bloginfo( 'name' ) . ' ' . get_bloginfo( 'description' ) );
+	$agency  = kspt_agency();
+	$out     = array( sprintf( '© %1$s %2$s. All rights reserved.', wp_date( 'Y' ), $company ) );
+	if ( kspt_opt( 'company_number' ) ) {
+		$out[] = sprintf( '%1$s is registered in England and Wales, company number %2$s.', $company, kspt_opt( 'company_number' ) )
+			. ( kspt_opt( 'company_office' ) ? ' Registered office: ' . rtrim( kspt_opt( 'company_office' ), '.' ) . '.' : '' );
+	}
+	$numbers = implode( ', ', array_filter( array( kspt_opt( 'abta' ) ? 'ABTA ' . kspt_opt( 'abta' ) : '', kspt_opt( 'atol' ) ? 'ATOL ' . kspt_opt( 'atol' ) : '' ) ) );
+	$out[]   = sprintf( '%1$s acts as an agent under %2$s. All bookings and payments are processed by %3$s.', $company, trim( "{$agency} {$numbers}" ), $agency );
+	$out[]   = 'Financial protection varies depending on the arrangements you book. We will confirm what protection applies before you book. Where a booking is ATOL protected, you will receive an ATOL Certificate.';
+	return $out;
+}
 
 add_shortcode(
 	'ks_legal_line',
 	function () {
-		$bits = array( '&copy; ' . esc_html( wp_date( 'Y' ) . ' ' . get_bloginfo( 'name' ) . ' ' . get_bloginfo( 'description' ) ) );
-		if ( kspt_opt( 'company_number' ) ) {
-			$bits[] = esc_html__( 'Company no.', 'ks-private-travel' ) . ' ' . esc_html( kspt_opt( 'company_number' ) );
+		$html = '';
+		foreach ( kspt_legal_paragraphs() as $text ) {
+			$html .= '<p class="ks-legal" style="margin:0 0 .6rem">' . esc_html( $text ) . '</p>';
 		}
-		return '<div class="ks-legal-block">' . kspt_memberships_html() . '<p class="ks-legal">' . implode( ' · ', $bits ) . '</p></div>';
+		return '<div class="ks-legal-block" style="max-width:52rem">' . kspt_logos_html() . $html . '</div>';
 	}
 );

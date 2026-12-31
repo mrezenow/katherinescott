@@ -19,10 +19,12 @@ function kspt_fields() {
 		'email'          => array( __( 'Public email', 'ks-private-travel' ), 'business', 'email' ),
 		'enquiry_to'     => array( __( 'Send enquiries to', 'ks-private-travel' ), 'business', 'email' ),
 		'autoreply'      => array( __( 'Email each client a short confirmation (turn on once SMTP is set up)', 'ks-private-travel' ), 'business', 'checkbox' ),
-		'locality'       => array( __( 'Town / city', 'ks-private-travel' ), 'business', 'text' ),
+		'locality'       => array( __( 'Based in (join two places with “and”; the county is shown only with a single place)', 'ks-private-travel' ), 'business', 'text' ),
 		'region'         => array( __( 'County / region', 'ks-private-travel' ), 'business', 'text' ),
 		'country'        => array( __( 'Country code (e.g. GB)', 'ks-private-travel' ), 'business', 'text' ),
+		'company_name'   => array( __( 'Registered company name', 'ks-private-travel' ), 'business', 'text' ),
 		'company_number' => array( __( 'Company registration number', 'ks-private-travel' ), 'business', 'text' ),
+		'company_office' => array( __( 'Registered office', 'ks-private-travel' ), 'business', 'text' ),
 		'agency'         => array( __( 'Agency that holds the memberships below (always shown beside them; blank = Select World Travel)', 'ks-private-travel' ), 'business', 'text' ),
 		'abta'           => array( __( 'ABTA number (blank hides the logo)', 'ks-private-travel' ), 'business', 'text' ),
 		'iata'           => array( __( 'IATA number (blank hides the logo)', 'ks-private-travel' ), 'business', 'text' ),
@@ -64,20 +66,43 @@ function kspt_opt( $key ) {
  */
 function kspt_defaults() {
 	return array(
-		'phone'      => '07805 756309',
-		'email'      => 'enquiries@katherinescott.travel',
-		'enquiry_to' => 'enquiries@katherinescott.travel',
-		'locality'   => 'Harrogate',
-		'region'     => 'North Yorkshire',
-		'country'    => 'GB',
-		'agency'     => 'Select World Travel',
-		'abta'       => '89917',
-		'iata'       => '9123382-2',
-		'atol'       => '3262',
-		'aito'       => '1',
-		'instagram'  => 'https://www.instagram.com/kscottprivatetravelharrogate/',
-		'facebook'   => 'https://www.facebook.com/katherine.scott.7',
+		'phone'          => '07805 756309',
+		'email'          => 'enquiries@katherinescott.travel',
+		'enquiry_to'     => 'enquiries@katherinescott.travel',
+		'locality'       => 'Harrogate and Leeds',
+		'region'         => 'North Yorkshire',
+		'country'        => 'GB',
+		'agency'         => 'Select World Travel',
+		'company_name'   => 'Katherine Scott Travel Collection Ltd',
+		'company_number' => '17653795',
+		'company_office' => '8 Otley Old Road, Leeds, LS16 6HD',
+		'abta'           => '89917',
+		'iata'           => '9123382-2',
+		'atol'           => '3262',
+		'aito'           => '1',
+		'instagram'      => 'https://www.instagram.com/kscottprivatetravelharrogate/',
+		'facebook'       => 'https://www.facebook.com/katherine.scott.7',
 	);
+}
+
+/**
+ * The places the business works from, e.g. array( 'Harrogate', 'Leeds' ).
+ *
+ * @return string[]
+ */
+function kspt_towns() {
+	return array_values( array_filter( array_map( 'trim', preg_split( '/,|\s+and\s+|&/', kspt_opt( 'locality' ) ) ) ) );
+}
+
+/**
+ * Where the business is based, as shown to visitors.
+ *
+ * The county is added only to a single town: Harrogate and Leeds are in different ones.
+ *
+ * @return string
+ */
+function kspt_based_in() {
+	return count( kspt_towns() ) > 1 ? kspt_opt( 'locality' ) : implode( ', ', array_filter( array( kspt_opt( 'locality' ), kspt_opt( 'region' ) ) ) );
 }
 
 /**

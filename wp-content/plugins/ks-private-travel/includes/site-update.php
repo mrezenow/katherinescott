@@ -1,6 +1,6 @@
 <?php
 /**
- * Applies the changes agreed on 24 and 29 December 2026 to a site that is already live.
+ * Applies the changes agreed on 24, 29 and 31 December 2026 to a site that is already live.
  *
  * Page text and photos live in the database, so a new theme or plugin file cannot change
  * them. Each step here looks for the original wording or photo and replaces only that;
@@ -38,10 +38,13 @@ function kspt_run_site_update( $seconds = 0 ) {
 	$steps = array(
 		array( 'kspt_update_about_photo' ),
 		array( 'kspt_replace_text', 'about-me', array( 'Placeholder: ATOL and ABTA (or equivalent) membership numbers go here once confirmed.', $first ), $protection, 'About Me: ABTA, IATA, ATOL and AITO wording' ),
-		array( 'kspt_replace_text', 'contact', array( 'Placeholder answer: ATOL and ABTA details once confirmed.', $first ), $protection, 'Contact: financial protection answer' ),
+		array( 'kspt_update_company_details' ),
+		array( 'kspt_add_terms_page' ),
+		array( 'kspt_update_faqs' ),
 		array( 'kspt_remove_destinations_intro' ),
 		array( 'kspt_update_destinations_line', $data['pages']['destinations'][3] ),
-		array( 'kspt_swap_photo', array( 'destinations' ), 'page', array( 'silvia trigo', 'destinations-world-map.jpg' ), $data['pages']['destinations'][4], 'Destinations: main picture' ),
+		array( 'kspt_swap_photo', array( 'destinations' ), 'page', array( 'silvia trigo', 'destinations-world-map.jpg', 'Angelo Casto' ), $data['pages']['destinations'][4], 'Destinations: main picture' ),
+		array( 'kspt_swap_photo', array( 'experiences' ), 'page', array( 'Roberto Nickson' ), $data['pages']['experiences'][4], 'Experiences: main picture' ),
 		array( 'kspt_swap_city_breaks', $experiences['Wellness'], array_search( 'Wellness', array_column( $data['experiences'], 0 ), true ) ),
 		array( 'kspt_add_testimonials_page' ),
 	);
@@ -57,6 +60,8 @@ function kspt_run_site_update( $seconds = 0 ) {
 	}
 	$steps[] = array( 'kspt_swap_photo', array( 'grand-rail-journeys' ), 'ks_experience', array( 'Jennifer Latuperisa-Andresen', 'Florian Marette' ), $experiences['Grand Rail Journeys'][2], 'Grand Rail Journeys: main picture' );
 	$steps[] = array( 'kspt_swap_photo', array( 'villa-stays', 'villas-private-homes' ), 'ks_experience', array( 'VJ Von Art' ), $experiences['Villa Stays'][2], 'Villa Stays: main picture' );
+	$steps[] = array( 'kspt_swap_photo', array( 'sporting-journeys-vip-events' ), 'ks_experience', array( 'Wyatt Simpson' ), $experiences['Sporting Journeys & VIP Events'][2], 'Sporting Journeys: main picture' );
+	$steps[] = array( 'kspt_swap_photo', array( 'wellness' ), 'ks_experience', array( 'Patrick Robert Doyle' ), $experiences['Wellness'][2], 'Wellness: main picture' );
 	$steps[] = array( 'kspt_make_room_for_sport' );
 	foreach ( $data['old_places'] as $old => $new ) {
 		$steps[] = array( 'kspt_retire_place', $old, $new );
@@ -304,6 +309,100 @@ function kspt_add_testimonials_page() {
 	}
 	delete_post_meta( $id, '_kspt_photo_due' );
 	return "Changed – {$label}";
+}
+
+/**
+ * Create the Terms and conditions page, once. After that it belongs to the editor.
+ *
+ * @return string Log line.
+ */
+function kspt_add_terms_page() {
+	$label = 'Terms and conditions: page';
+	if ( get_page_by_path( 'terms-and-conditions__trashed' ) ) {
+		return "Not changed – {$label} (it is in the Bin)";
+	}
+	if ( get_page_by_path( 'terms-and-conditions' ) ) {
+		return "Already done – {$label}";
+	}
+	$id = wp_insert_post(
+		wp_slash(
+			array(
+				'post_type'    => 'page',
+				'post_status'  => 'publish',
+				'post_title'   => 'Terms and conditions',
+				'post_name'    => 'terms-and-conditions',
+				'post_excerpt' => 'How Katherine Scott Travel Collection works with you and with Select World Travel: contracts, payments, financial protection, changes and complaints.',
+				'post_content' => (string) file_get_contents( KSPT_DIR . 'includes/content/page-terms.html' ), // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local file.
+				'menu_order'   => 20,
+			)
+		),
+		true
+	);
+	return is_wp_error( $id ) ? "Failed – {$label}: " . $id->get_error_message() : "Changed – {$label}";
+}
+
+/**
+ * The FAQs of 31 December 2026, as blocks. The theme's Contact pattern uses them too.
+ *
+ * @return string
+ */
+function kspt_faqs() {
+	return trim( (string) file_get_contents( KSPT_DIR . 'includes/content/faqs.html' ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local file.
+}
+
+/**
+ * Replace every question on the Contact page with the new FAQs, once.
+ *
+ * Ian asked for the whole set to be replaced, so earlier answers go even if they were
+ * edited; the page's revisions keep them. Later edits are never touched.
+ *
+ * @return string Log line.
+ */
+function kspt_update_faqs() {
+	$label = 'Contact: new FAQs';
+	$page  = get_page_by_path( 'contact' );
+	if ( ! $page ) {
+		return "Not changed – {$label} (page not found)";
+	}
+	if ( get_post_meta( $page->ID, '_kspt_faqs', true ) || false !== strpos( $page->post_content, 'ks-faq-group' ) ) {
+		return "Already done – {$label}";
+	}
+	$start = strpos( $page->post_content, '<!-- wp:details {"className":"ks-faq"' );
+	$last  = '<!-- /wp:details -->';
+	$end   = strrpos( $page->post_content, $last );
+	if ( false === $start || false === $end || $end < $start ) {
+		return "Not changed – {$label} (the questions were not found on the page)";
+	}
+	$log = kspt_save_page( $page->ID, array( 'post_content' => substr_replace( $page->post_content, kspt_faqs(), $start, $end + strlen( $last ) - $start ) ), $label );
+	if ( 0 === strpos( $log, 'Changed' ) ) {
+		update_post_meta( $page->ID, '_kspt_faqs', 1 );
+	}
+	return $log;
+}
+
+/**
+ * Put the towns and company number into settings saved by an earlier version, once.
+ *
+ * @return string Log line.
+ */
+function kspt_update_company_details() {
+	$label = 'Settings: Harrogate and Leeds, and the company number';
+	if ( get_option( 'kspt_company_checked' ) ) {
+		return "Already done – {$label}";
+	}
+	update_option( 'kspt_company_checked', '1' );
+	$saved = get_option( 'kspt_settings' );
+	$new   = is_array( $saved ) ? $saved : array();
+	if ( isset( $new['locality'] ) && in_array( trim( $new['locality'] ), array( '', 'Harrogate' ), true ) ) {
+		$new['locality'] = kspt_defaults()['locality'];
+	}
+	if ( isset( $new['company_number'] ) && '' === trim( $new['company_number'] ) ) {
+		$new['company_number'] = kspt_defaults()['company_number'];
+	}
+	if ( is_array( $saved ) && $new !== $saved ) {
+		update_option( 'kspt_settings', $new );
+	}
+	return kspt_defaults()['locality'] === kspt_opt( 'locality' ) ? "Changed – {$label}" : "Not changed – {$label} (Based in has been edited)";
 }
 
 /**
