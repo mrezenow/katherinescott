@@ -156,7 +156,7 @@ function kspt_legal_paragraphs() {
 			. ( kspt_opt( 'company_office' ) ? ' Registered office: ' . rtrim( kspt_opt( 'company_office' ), '.' ) . '.' : '' );
 	}
 	$numbers = implode( ', ', array_filter( array( kspt_opt( 'abta' ) ? 'ABTA ' . kspt_opt( 'abta' ) : '', kspt_opt( 'atol' ) ? 'ATOL ' . kspt_opt( 'atol' ) : '' ) ) );
-	$out[]   = sprintf( '%1$s acts as an agent under %2$s. All bookings and payments are processed by %3$s.', $company, trim( "{$agency} {$numbers}" ), $agency );
+	$out[]   = sprintf( '%1$s is a partner of %2$s. All bookings and payments are processed by %3$s.', $company, $numbers ? "{$agency} ({$numbers})" : $agency, $agency );
 	$out[]   = 'Financial protection varies depending on the arrangements you book. We will confirm what protection applies before you book. Where a booking is ATOL protected, you will receive an ATOL Certificate.';
 	return $out;
 }

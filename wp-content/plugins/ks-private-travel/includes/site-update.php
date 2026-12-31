@@ -41,6 +41,7 @@ function kspt_run_site_update( $seconds = 0 ) {
 		array( 'kspt_update_company_details' ),
 		array( 'kspt_add_terms_page' ),
 		array( 'kspt_update_faqs' ),
+		array( 'kspt_agent_to_partner' ),
 		array( 'kspt_remove_destinations_intro' ),
 		array( 'kspt_update_destinations_line', $data['pages']['destinations'][3] ),
 		array( 'kspt_swap_photo', array( 'destinations' ), 'page', array( 'silvia trigo', 'destinations-world-map.jpg', 'Angelo Casto' ), $data['pages']['destinations'][4], 'Destinations: main picture' ),
@@ -376,6 +377,46 @@ function kspt_update_faqs() {
 	$log = kspt_save_page( $page->ID, array( 'post_content' => substr_replace( $page->post_content, kspt_faqs(), $start, $end + strlen( $last ) - $start ) ), $label );
 	if ( 0 === strpos( $log, 'Changed' ) ) {
 		update_post_meta( $page->ID, '_kspt_faqs', 1 );
+	}
+	return $log;
+}
+
+/**
+ * Say "partner of" instead of "agent under" Select World Travel on pages already made, once.
+ *
+ * Only that phrase changes, so the rest of an edited page stays as it is.
+ *
+ * @return string[] Log lines.
+ */
+function kspt_agent_to_partner() {
+	$label = 'partner of Select World Travel, not agent';
+	if ( get_option( 'kspt_partner_checked' ) ) {
+		return array( "Already done – Wording: {$label}" );
+	}
+	$log = array();
+	foreach ( array(
+		'terms-and-conditions' => 'Terms and conditions',
+		'contact'              => 'Contact FAQs',
+	) as $slug => $name ) {
+		$page = get_page_by_path( $slug );
+		if ( ! $page ) {
+			continue;
+		}
+		$text = preg_replace(
+			array( '/\bI(?: act as|’m|\'m| am) an agent (?:under|of|for) (?=Select World Travel)/u', '/\bWe (?:act as an agent|act as agents|are an agent|are agents) (?:under|of|for) (?=Select World Travel)/u' ),
+			array( 'I am a partner of ', 'We are a partner of ' ),
+			$page->post_content
+		);
+		if ( $text && $text !== $page->post_content ) {
+			$log[] = kspt_save_page( $page->ID, array( 'post_content' => $text ), "{$name}: {$label}" );
+		} elseif ( preg_match( '/\bagents? (?:under|of|for)\b/i', $page->post_content ) ) {
+			$log[] = "Not changed – {$name}: {$label} (the sentence has been edited; please change it on the page)";
+		} else {
+			$log[] = "Already done – {$name}: {$label}";
+		}
+	}
+	if ( ! preg_grep( '/^Failed/', $log ) ) {
+		update_option( 'kspt_partner_checked', '1' );
 	}
 	return $log;
 }
