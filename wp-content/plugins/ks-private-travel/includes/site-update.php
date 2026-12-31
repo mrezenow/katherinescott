@@ -46,6 +46,7 @@ function kspt_run_site_update( $seconds = 0 ) {
 		array( 'kspt_select_wording' ),
 		array( 'kspt_update_privacy_text' ),
 		array( 'kspt_replace_text', 'terms-and-conditions', 'We work in partnership with Select World Travel (ABTA 89917, ATOL 3262) and act as its agent when arranging your booking.', 'We work in partnership with Select World Travel (ABTA 89917, ATOL 3262), a trading name of Select Worldchoice Limited (company number 03514295), and act as its agent when arranging your booking.', 'Terms and conditions: legal name of Select World Travel' ),
+		array( 'kspt_update_hero_button' ),
 		array( 'kspt_remove_destinations_intro' ),
 		array( 'kspt_update_destinations_line', $data['pages']['destinations'][3] ),
 		array( 'kspt_swap_photo', array( 'destinations' ), 'page', array( 'silvia trigo', 'destinations-world-map.jpg', 'Angelo Casto' ), $data['pages']['destinations'][4], 'Destinations: main picture' ),
@@ -644,6 +645,55 @@ function kspt_replace_text( $slug, $old, $new, $label ) {
 function kspt_save_page( $id, $fields, $label ) {
 	$saved = wp_update_post( wp_slash( array( 'ID' => $id ) + $fields ), true );
 	return is_wp_error( $saved ) ? "Failed – {$label}: " . $saved->get_error_message() : "Changed – {$label}";
+}
+
+/**
+ * Home hero, once: remove "Discover the difference" and make "Start an enquiry" solid gold.
+ *
+ * Only those two buttons change, and only inside the hero. The enquiry button keeps its link.
+ *
+ * @return string Log line.
+ */
+function kspt_update_hero_button() {
+	$label = 'Home: one gold "Start an enquiry" button in the hero';
+	$page  = get_post( (int) get_option( 'page_on_front' ) );
+	if ( ! $page ) {
+		return "Not changed – {$label} (home page not found)";
+	}
+	if ( get_post_meta( $page->ID, '_kspt_hero_button', true ) || false !== strpos( $page->post_content, 'ks-btn-hero' ) ) {
+		return "Already done – {$label}";
+	}
+	$buttons = '#(<!-- wp:cover \{[^\n]*?"className":"[^"]*\bks-hero\b(?:(?!<!-- /wp:cover -->).)*?<!-- wp:buttons\b[^\n]*?-->)(.*?)(?=<!-- /wp:buttons -->)#s';
+	$block   = '#\s*<!-- wp:button\b(?:(?!<!-- /wp:button -->).)*?>\s*%s\s*</a>.*?<!-- /wp:button -->#s';
+	$found   = 0;
+	$content = preg_replace_callback(
+		$buttons,
+		function ( $m ) use ( $block, &$found ) {
+			$inner = preg_replace_callback(
+				sprintf( $block, 'Start an enquiry' ),
+				function ( $b ) use ( &$found ) {
+					$found = 1;
+					$href  = preg_match( '#<a [^>]*?href="([^"]*)"#', $b[0], $h ) ? $h[1] : '/contact/';
+					return "\n" . '<!-- wp:button {"className":"ks-btn-hero","style":{"spacing":{"padding":{"top":"1.25rem","bottom":"1.25rem","left":"2.75rem","right":"2.75rem"}}},"fontSize":"medium"} -->' . "\n"
+						. '<div class="wp-block-button ks-btn-hero"><a class="wp-block-button__link has-medium-font-size has-custom-font-size wp-element-button" href="' . $href . '" style="padding-top:1.25rem;padding-right:2.75rem;padding-bottom:1.25rem;padding-left:2.75rem">Start an enquiry</a></div>' . "\n"
+						. '<!-- /wp:button -->';
+				},
+				$m[2],
+				1
+			);
+			return $m[1] . ( $found ? preg_replace( sprintf( $block, 'Discover the difference' ), '', $inner, 1 ) : $m[2] );
+		},
+		$page->post_content,
+		1
+	);
+	if ( ! $found || ! $content ) {
+		return "Not changed – {$label} (the hero buttons have been edited)";
+	}
+	$log = kspt_save_page( $page->ID, array( 'post_content' => $content ), $label );
+	if ( 0 === strpos( $log, 'Changed' ) ) {
+		update_post_meta( $page->ID, '_kspt_hero_button', 1 );
+	}
+	return $log;
 }
 
 /**

@@ -157,7 +157,7 @@ p { text-wrap: pretty; }
 .ks-header .ks-nav a { color: var(--wp--preset--color--ivory); background-image: linear-gradient(var(--wp--preset--color--gold-light), var(--wp--preset--color--gold-light)); }
 .ks-header .ks-nav a:hover, .ks-header .ks-nav .current-menu-item > a, .ks-header .ks-nav a[aria-current="page"] { color: var(--wp--preset--color--white); }
 .ks-header .ks-header-cta { border-left-color: var(--ks-header-line); }
-/* Enquire uses the site's standard button (as "Discover the difference"): gold-light, deep grey text, sentence case */
+/* Enquire uses the site's standard button (set in theme.json): gold-light, deep grey text, sentence case */
 .ks-header .ks-btn-slate .wp-block-button__link {
 	background: var(--wp--preset--color--gold-light); color: var(--wp--preset--color--slate-deep); border-radius: 2px;
 	font-family: var(--wp--preset--font-family--body); font-size: var(--wp--preset--font-size--small); font-weight: 500;
