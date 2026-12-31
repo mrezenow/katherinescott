@@ -103,7 +103,7 @@ function kspt_memberships_text() {
  *
  * The files in assets/logos are tonal, transparent versions of the artwork Ian supplied,
  * made with tools/emboss-logo.py for the footer's slate (#40484d). A logo shows when its
- * setting is filled in and its file exists, so AITO appears once aito.webp is added.
+ * setting is filled in and its file exists. The widths let phones show two rows of two.
  * Styles are inline so that updating the plugin alone is enough.
  *
  * @return string HTML.
@@ -114,7 +114,7 @@ function kspt_logos_html() {
 		'abta' => array( 'ABTA', 172, 74 ),
 		'atol' => array( 'ATOL', 112, 112 ),
 		'iata' => array( 'IATA', 172, 110 ),
-		'aito' => array( 'AITO', 140, 96 ),
+		'aito' => array( 'AITO', 122, 56 ),
 	) as $key => $logo ) {
 		$file = 'assets/logos/' . $key . '.webp';
 		if ( ! kspt_opt( $key ) || ! file_exists( plugin_dir_path( KSPT_FILE ) . $file ) ) {
@@ -129,7 +129,7 @@ function kspt_logos_html() {
 			$logo[2]
 		);
 	}
-	return $html ? '<div class="ks-logos" style="display:flex;flex-wrap:wrap;align-items:center;gap:1.25rem 2rem;margin:0 0 1.5rem">' . $html . '</div>' : '';
+	return $html ? '<div class="ks-logos" style="display:flex;flex-wrap:wrap;align-items:center;gap:1.25rem 1.5rem;margin:0 0 1.5rem">' . $html . '</div>' : '';
 }
 
 add_shortcode(

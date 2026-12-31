@@ -1,7 +1,7 @@
 """Turn a membership logo into the tonal, embossed version used on the slate footer.
 
     pip install numpy scipy opencv-python-headless pillow
-    python3 tools/emboss-logo.py logo.png wp-content/plugins/ks-private-travel/assets/logos/aito.webp 172
+    python3 tools/emboss-logo.py logo.png wp-content/plugins/ks-private-travel/assets/logos/aito.webp 122
 
 The third argument is the display width in CSS pixels; the file is made at three times
 that. White and transparent areas become see-through, everything else becomes one raised
