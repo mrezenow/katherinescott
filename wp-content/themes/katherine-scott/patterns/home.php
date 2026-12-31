@@ -27,11 +27,8 @@ $intro = get_theme_file_uri( 'assets/images/katherine-scott-800.webp' );
 <!-- /wp:paragraph -->
 <!-- wp:buttons -->
 <div class="wp-block-buttons">
-<!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/about-me/">Discover the difference</a></div>
-<!-- /wp:button -->
-<!-- wp:button {"className":"is-style-outline"} -->
-<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/contact/">Start an enquiry</a></div>
+<!-- wp:button {"className":"ks-btn-hero","style":{"spacing":{"padding":{"top":"1.25rem","bottom":"1.25rem","left":"2.75rem","right":"2.75rem"}}},"fontSize":"medium"} -->
+<div class="wp-block-button ks-btn-hero"><a class="wp-block-button__link has-medium-font-size has-custom-font-size wp-element-button" href="/contact/" style="padding-top:1.25rem;padding-right:2.75rem;padding-bottom:1.25rem;padding-left:2.75rem">Start an enquiry</a></div>
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->
