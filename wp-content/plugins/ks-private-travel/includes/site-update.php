@@ -41,6 +41,7 @@ function kspt_run_site_update( $seconds = 0 ) {
 		array( 'kspt_replace_text', 'about-me', array( 'Placeholder: ATOL and ABTA (or equivalent) membership numbers go here once confirmed.', $first, 'I work through' . $members ), $protection, 'About Me: ABTA, IATA, ATOL and AITO wording' ),
 		array( 'kspt_update_company_details' ),
 		array( 'kspt_add_terms_page' ),
+		array( 'kspt_add_privacy_page' ),
 		array( 'kspt_update_faqs' ),
 		array( 'kspt_select_wording' ),
 		array( 'kspt_remove_destinations_intro' ),
@@ -341,6 +342,48 @@ function kspt_add_terms_page() {
 		true
 	);
 	return is_wp_error( $id ) ? "Failed – {$label}: " . $id->get_error_message() : "Changed – {$label}";
+}
+
+/**
+ * Create the Privacy policy page, once. After that it belongs to the editor.
+ *
+ * WordPress makes its own draft at the same address (/privacy-policy/) when it is
+ * installed, full of "Suggested text:" notes. That draft is filled in and published
+ * rather than left to take the address. Any other
+ * page there is left alone.
+ *
+ * @return string Log line.
+ */
+function kspt_add_privacy_page() {
+	$label = 'Privacy policy: page';
+	$page  = get_page_by_path( 'privacy-policy' );
+	if ( get_option( 'kspt_privacy_added' ) ) {
+		return $page && 'publish' === $page->post_status ? "Already done – {$label}" : "Not changed – {$label} (it has been unpublished, moved or put in the Bin)";
+	}
+	if ( $page && false === strpos( $page->post_content, 'privacy-policy-tutorial' ) ) { // A CSS class found only in WordPress's own draft.
+		return "Not changed – {$label} (there is already a page at /privacy-policy/ with its own text)";
+	}
+	$id = wp_insert_post( // Updates the page when it is given an ID.
+		wp_slash(
+			array(
+				'ID'           => $page ? $page->ID : 0,
+				'post_type'    => 'page',
+				'post_status'  => 'publish',
+				'post_title'   => 'Privacy policy',
+				'post_name'    => 'privacy-policy',
+				'post_excerpt' => 'How Katherine Scott Travel Collection collects, uses, shares and protects your personal information, and the rights you have.',
+				'post_content' => (string) file_get_contents( KSPT_DIR . 'includes/content/page-privacy.html' ), // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local file.
+				'menu_order'   => 21,
+			)
+		),
+		true
+	);
+	if ( is_wp_error( $id ) ) {
+		return "Failed – {$label}: " . $id->get_error_message();
+	}
+	update_option( 'kspt_privacy_added', '1' );
+	update_option( 'wp_page_for_privacy_policy', $id ); // Settings > Privacy. The enquiry form links to this page.
+	return "Changed – {$label}";
 }
 
 /**
