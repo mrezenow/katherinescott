@@ -44,6 +44,8 @@ function kspt_run_site_update( $seconds = 0 ) {
 		array( 'kspt_add_privacy_page' ),
 		array( 'kspt_update_faqs' ),
 		array( 'kspt_select_wording' ),
+		array( 'kspt_update_privacy_text' ),
+		array( 'kspt_replace_text', 'terms-and-conditions', 'We work in partnership with Select World Travel (ABTA 89917, ATOL 3262) and act as its agent when arranging your booking.', 'We work in partnership with Select World Travel (ABTA 89917, ATOL 3262), a trading name of Select Worldchoice Limited (company number 03514295), and act as its agent when arranging your booking.', 'Terms and conditions: legal name of Select World Travel' ),
 		array( 'kspt_remove_destinations_intro' ),
 		array( 'kspt_update_destinations_line', $data['pages']['destinations'][3] ),
 		array( 'kspt_swap_photo', array( 'destinations' ), 'page', array( 'silvia trigo', 'destinations-world-map.jpg', 'Angelo Casto' ), $data['pages']['destinations'][4], 'Destinations: main picture' ),
@@ -384,6 +386,48 @@ function kspt_add_privacy_page() {
 	update_option( 'kspt_privacy_added', '1' );
 	update_option( 'wp_page_for_privacy_policy', $id ); // Settings > Privacy. The enquiry form links to this page.
 	return "Changed – {$label}";
+}
+
+/**
+ * Bring a Privacy policy page made by version 0.9.0 up to date: card payments, newsletters,
+ * and how long enquiries are kept. Only these passages change, and only where they are as first written.
+ *
+ * @return string Log line.
+ */
+function kspt_update_privacy_text() {
+	$label = 'Privacy policy: card payments, newsletters, and enquiries kept for 24 months';
+	$page  = get_page_by_path( 'privacy-policy' );
+	if ( ! $page ) {
+		return "Not changed – {$label} (page not found)";
+	}
+	$passages = array(
+		'<p>Payments are made to Select World Travel, not to us. Please do not send card or bank details through our enquiry form.</p>'
+			=> '<p><strong>When you pay.</strong> Payments go to Select World Travel, not to us. If you pay by card, we may take your card details over the telephone and enter them into Select World Travel’s payment system, or send you a payment link. Please do not send card or bank details through our enquiry form or by email.</p>',
+		'<strong>Send you news and offers.</strong> See “Newsletters and offers” below.'
+			=> '<strong>Send you newsletters and travel news.</strong> We rely on your consent or, for existing clients, our legitimate interest in keeping in touch. See “Newsletters and offers” below.',
+		'<strong>Companies that provide our website and email.</strong> Hostinger hosts both.'
+			=> '<strong>Companies that provide our website and email.</strong> Hostinger hosts both. If we use a mailing service to send newsletters, it will receive the names and email addresses of the people on our list.',
+		'We will send you newsletters or offers by email only if you have asked for them, or where the law allows us to because you have arranged travel with us before and did not opt out. Making an enquiry does not add you to a mailing list.'
+			=> 'We send newsletters, travel news and offers by email. You will receive them only if you have asked for them, for example by ticking the separate box on our enquiry form, or where the law allows us to because you have arranged travel with us before and did not opt out when we gave you the choice. You can enquire without joining our mailing list.',
+		'You can stop these messages at any time by using the unsubscribe link in the email or by contacting us. We will still contact you about an enquiry or booking you have in progress.'
+			=> 'You can stop these messages at any time by using the unsubscribe link in the email or by contacting us. We will then keep your email address only on a “do not contact” list, so that we do not email you by mistake. We will still contact you about an enquiry or booking you have in progress.',
+		'We keep your enquiry for as long as we are helping you with it. After that, we keep only what we still need, and for no longer than we need it. How long that is depends on whether you go on to travel with us, how long tax and other laws require records to be kept, and how long a complaint or claim could still be made. Select World Travel decides how long it keeps its own booking and payment records.'
+			=> 'We keep your enquiry for 24 months after our final contact with you, and then delete it. We may keep some records for longer if the law requires it, for example for tax, or if we need them to deal with a complaint or claim. If you join our mailing list, we keep your details for that purpose until you unsubscribe. Select World Travel decides how long it keeps its own booking and payment records.',
+	);
+	$text     = $page->post_content;
+	$edited   = 0;
+	foreach ( $passages as $old => $new ) {
+		if ( false !== strpos( $text, $new ) ) { // Checked first: some new passages begin with the old one.
+			continue;
+		}
+		$text    = str_replace( $old, $new, $text, $count );
+		$edited += $count ? 0 : 1;
+	}
+	$note = $edited ? " ({$edited} of " . count( $passages ) . ' passages have been edited, so please check them by hand)' : '';
+	if ( $text === $page->post_content ) {
+		return $edited ? "Not changed – {$label}{$note}" : "Already done – {$label}";
+	}
+	return kspt_save_page( $page->ID, array( 'post_content' => $text ), $label . $note );
 }
 
 /**
