@@ -32,6 +32,7 @@ Requires WordPress 6.5+ and PHP 7.4+ (tested on WordPress 7.2 with PHP 8.3; pass
 
 Upload the new plugin zip (Plugins → Add New → Upload → *Replace current with uploaded*), then **Tools → KS Starter Content → Apply changes**. Keep the page open until it says Done; if it is interrupted, press the button again and it resumes. It works from any earlier version (`includes/site-update.php`) and applies:
 
+- 31 December 2026: Privacy policy covers card payments, newsletters and the 24-month limit; the terms give Select World Travel's legal name (version 0.10.0). Only those passages change on pages already created, and only where they have not been edited.
 - 31 December 2026: Privacy policy page at `/privacy-policy/` (version 0.9.0), adapted from Select World Travel's. It takes over the unedited draft WordPress makes at that address, is set as the site's privacy page, and is written once. **It says the site has no analytics, advertising or tracking cookies, that Hostinger runs the hosting and email, and that some photos come from Unsplash: update the page before changing any of these.**
 - 31 December 2026: Terms and conditions page, new FAQs, footer company wording, Harrogate and Leeds, and new main pictures for Experiences, Destinations, Sporting Journeys and Wellness (version 0.8.0; the footer link to the terms comes with theme 0.2.5; 0.8.2 adds the embossed footer logos; 0.8.5 calls Katherine a partner of Select World Travel, and the terms say she works in partnership with Select and acts as its agent when arranging a booking, on pages already created too). The terms page and the FAQs are written once: later edits in WordPress are never overwritten.
 - 29 December 2026: five client testimonials and the Testimonials page (version 0.7.0; the menu and footer links to it come with theme 0.2.4).
@@ -46,7 +47,7 @@ The memberships belong to Select World Travel, the agency Katherine works throug
 
 Versions 0.4.0 to 0.7.0 blanked the agency, IATA and AITO settings when *Apply changes* was pressed. From 0.7.1 the plugin fills them in once by itself (`kspt_repair_settings()`); anything cleared after that stays cleared.
 
-The four logos in `assets/logos` of the plugin (ABTA, ATOL, IATA, AITO) are tonal, embossed versions of the files Ian supplied on 31 December 2026, at Ian's request; Ian confirmed on 24 December that Katherine has permission to show the logos. They are transparent and made for the footer's slate, so remake them if that colour changes. Each appears while its number is set. AITO is shown without its strapline, at Ian's request; it was made from the sharp vector file of the same logo he sent on 24 December. To remake a logo, run `tools/emboss-logo.py`. The earlier full-colour files are in the repository's history (plugin 0.8.0).
+The four logos in `assets/logos` of the plugin (ABTA, ATOL, IATA, AITO) are tonal, embossed versions of the files Ian supplied on 31 December 2026, at Ian's request; Ian confirmed on 24 December that Katherine has permission to show the logos. They are transparent and made for the footer's slate, so remake them if that colour changes. Each appears while its number is set. AITO is shown without its strapline, at Ian's request; it was made from the sharp vector file of the same logo he sent on 24 December. To remake a logo, run `tools/emboss-logo.py`. The files are larger than shown: since 0.10.1 they are displayed at three quarters of their first size. The earlier full-colour files are in the repository's history (plugin 0.8.0).
 
 **Each January**, update the dates on the Sporting Journeys page: edit the block named "Sports calendar: update each year".
 
@@ -87,7 +88,11 @@ What happens on submit:
 
 Spam protection, no third-party scripts: honeypot field, minimum fill time (3 s), strict validation (dropdowns accept only their own options, length limits), five enquiries per hour per connection (after that the visitor is shown the phone number and email instead). A nonce is checked for logged-in users only: WordPress nonces are the same for every logged-out visitor, so they stop no bot, and they expire on cached pages, which would silently reject real clients. If spam gets through later, add Cloudflare Turnstile or Akismet rather than a CAPTCHA.
 
-Stored enquiries are included in Tools → Export / Erase Personal Data (UK GDPR). Decide a retention period and delete old enquiries accordingly.
+Stored enquiries are included in Tools → Export / Erase Personal Data (UK GDPR). 
+
+**Kept for 24 months after the final contact, then deleted for good** (`includes/enquiry-retention.php`, checked daily; the Privacy policy page states the same limit, so change both together). The website cannot see emails or calls, so it counts from the enquiry date, a later enquiry from the same address, or the **Last contact** date set on the enquiry, whichever is latest. Katherine is emailed a list at least 30 days before; if that email fails, nothing on it is deleted. Copies in the mailbox are not touched.
+
+**Newsletter:** the form has a separate, optional, unticked box. The Newsletter column under Enquiries shows who ticked it, and the wording and time are stored with the enquiry as the record of consent (`_kspt_news`). Nothing is sent and no list is kept by the website: that needs a mailing service, which must then be named on the Privacy policy page, with any open or click tracking it does.
 
 ### Email deliverability (do this before launch)
 

@@ -11,6 +11,9 @@
  *    set to the client so Katherine can simply press Reply;
  * 3. optionally acknowledged to the client (Settings → "Email each client…").
  *
+ * A separate, unticked box asks for the newsletter; the answer is kept with the enquiry.
+ * Enquiries are deleted 24 months after the last contact: see enquiry-retention.php.
+ *
  * Spam protection without third-party scripts: honeypot field, minimum fill time,
  * strict validation, and five submissions per hour per IP address. A nonce is
  * checked for logged-in users; for visitors it is not enforced because WordPress
@@ -147,6 +150,7 @@ add_shortcode(
 			<?php endforeach; ?>
 			<div class="ks-field ks-field--full">
 				<label class="ks-consent"><input type="checkbox" name="ks_consent" value="1" required<?php checked( ! empty( $old['ks_consent'] ) ); ?>> <span><?php echo wp_kses_post( sprintf( /* translators: %s: privacy policy URL */ __( 'I am happy for Katherine to contact me about this enquiry. See the <a href="%s">privacy notice</a>.', 'ks-private-travel' ), esc_url( get_privacy_policy_url() ? get_privacy_policy_url() : home_url( '/privacy-policy/' ) ) ) ); ?></span></label>
+				<label class="ks-consent"><input type="checkbox" name="ks_news" value="1"<?php checked( ! empty( $old['ks_news'] ) ); ?>> <span><?php echo esc_html( kspt_news_label() ); ?></span></label>
 			</div>
 			<button type="submit"><?php esc_html_e( 'Send my enquiry', 'ks-private-travel' ); ?></button>
 		</form>
@@ -154,6 +158,15 @@ add_shortcode(
 		return ob_get_clean();
 	}
 );
+
+/**
+ * Wording of the newsletter box. It is saved with each sign-up as the record of consent.
+ *
+ * @return string
+ */
+function kspt_news_label() {
+	return __( 'I would also like Katherine’s newsletter and travel news by email. I can unsubscribe at any time. (Optional)', 'ks-private-travel' );
+}
 
 /**
  * A name safe to use inside an email header ("Name <address>").
@@ -203,11 +216,14 @@ function kspt_handle_enquiry() {
 		$data[ $name ] = $val;
 	}
 	$consent = ! empty( $_POST['ks_consent'] );
+	$news    = ! empty( $_POST['ks_news'] );
 	// phpcs:enable
 
 	if ( '' === $data['ks_name'] || ! is_email( $data['ks_email'] ) || ! $consent ) {
 		$token = wp_generate_password( 12, false );
-		set_transient( 'kspt_old_' . strtolower( $token ), $data + array( 'ks_consent' => $consent ), 10 * MINUTE_IN_SECONDS );
+		$data['ks_consent'] = $consent;
+		$data['ks_news']    = $news;
+		set_transient( 'kspt_old_' . strtolower( $token ), $data, 10 * MINUTE_IN_SECONDS );
 		$back( 'error', array( 'ks_t' => strtolower( $token ) ) );
 	}
 
@@ -226,7 +242,8 @@ function kspt_handle_enquiry() {
 			$lines[] = $f[0] . ': ' . $data[ $name ];
 		}
 	}
-	$body = implode( "\n", $lines );
+	$lines[] = __( 'Newsletter', 'ks-private-travel' ) . ': ' . ( $news ? __( 'Yes, please add me', 'ks-private-travel' ) : __( 'No', 'ks-private-travel' ) );
+	$body    = implode( "\n", $lines );
 
 	// 1. Store first.
 	$subject = sprintf(
@@ -244,7 +261,7 @@ function kspt_handle_enquiry() {
 			'meta_input'   => array(
 				'_kspt_email' => $data['ks_email'],
 				'_kspt_phone' => $data['ks_phone'],
-			),
+			) + ( $news ? array( '_kspt_news' => current_time( 'Y-m-d H:i' ) . ' ' . kspt_news_label() ) : array() ),
 		)
 	);
 
@@ -300,6 +317,8 @@ add_filter(
 			'kspt_email'  => __( 'Email', 'ks-private-travel' ),
 			'kspt_phone'  => __( 'Telephone', 'ks-private-travel' ),
 			'kspt_mailed' => __( 'Emailed', 'ks-private-travel' ),
+			'kspt_news'   => __( 'Newsletter', 'ks-private-travel' ),
+			'kspt_delete' => __( 'Deleted after', 'ks-private-travel' ),
 		) + $cols;
 	}
 );
@@ -311,6 +330,10 @@ add_action(
 			echo $email ? '<a href="mailto:' . esc_attr( $email ) . '">' . esc_html( $email ) . '</a>' : '';
 		} elseif ( 'kspt_phone' === $col ) {
 			echo esc_html( get_post_meta( $post_id, '_kspt_phone', true ) );
+		} elseif ( 'kspt_news' === $col ) {
+			echo get_post_meta( $post_id, '_kspt_news', true ) ? esc_html__( 'Yes', 'ks-private-travel' ) : '–';
+		} elseif ( 'kspt_delete' === $col ) {
+			echo esc_html( wp_date( 'j M Y', kspt_enquiry_expires( $post_id ) ) );
 		} elseif ( 'kspt_mailed' === $col ) {
 			$mailed = get_post_meta( $post_id, '_kspt_mailed', true );
 			echo '0' === $mailed ? '<strong style="color:#b32d2e">' . esc_html__( 'Failed: reply from here', 'ks-private-travel' ) . '</strong>' : esc_html( '1' === $mailed ? __( 'Yes', 'ks-private-travel' ) : '–' );
