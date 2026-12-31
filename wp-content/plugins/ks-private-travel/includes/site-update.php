@@ -32,12 +32,13 @@ function kspt_run_site_update( $seconds = 0 ) {
 	$experiences = array_column( $data['experiences'], null, 0 );
 	$rest        = ' The protection that applies depends on what you book, so I will explain exactly what covers your holiday before you pay anything.';
 	$first       = 'I work through Select World Travel (ABTA 89917, IATA 9123382-2).' . $rest; // Wording used by version 0.4.0.
-	$protection  = 'I work through Select World Travel (ABTA 89917, IATA 9123382-2, ATOL 3262), which is also a member of AITO, the Specialist Travel Association.' . $rest;
+	$members     = ' Select World Travel (ABTA 89917, IATA 9123382-2, ATOL 3262), which is also a member of AITO, the Specialist Travel Association.' . $rest;
+	$protection  = 'I am a partner of' . $members;
 
 	// Each step is [ function, arguments... ]. It returns log lines, or null if it ran out of time.
 	$steps = array(
 		array( 'kspt_update_about_photo' ),
-		array( 'kspt_replace_text', 'about-me', array( 'Placeholder: ATOL and ABTA (or equivalent) membership numbers go here once confirmed.', $first ), $protection, 'About Me: ABTA, IATA, ATOL and AITO wording' ),
+		array( 'kspt_replace_text', 'about-me', array( 'Placeholder: ATOL and ABTA (or equivalent) membership numbers go here once confirmed.', $first, 'I work through' . $members ), $protection, 'About Me: ABTA, IATA, ATOL and AITO wording' ),
 		array( 'kspt_update_company_details' ),
 		array( 'kspt_add_terms_page' ),
 		array( 'kspt_update_faqs' ),
@@ -384,7 +385,7 @@ function kspt_update_faqs() {
 /**
  * Update how pages already made describe Katherine's link with Select World Travel, once.
  *
- * The FAQ says "partner of". The terms say that she works in partnership with Select and
+ * About Me and the FAQ say "partner of". The terms say that she works in partnership with Select and
  * acts as its agent. Only that sentence changes, so other edits stay.
  *
  * @return string[] Log lines.
@@ -397,6 +398,7 @@ function kspt_select_wording() {
 	$log = array();
 	foreach ( array(
 		'terms-and-conditions' => array( 'Terms and conditions', '/\bWe (?:act as an agent (?:under|of|for)|are a partner of) Select World Travel( \([^)]*\))?\./u', 'We work in partnership with Select World Travel$1 and act as its agent when arranging your booking.', 'and act as its agent when arranging your booking' ),
+		'about-me'             => array( 'About Me', '/\bI work through (?=Select World Travel)/u', 'I am a partner of ', 'I am a partner of Select World Travel' ),
 		'contact'              => array( 'Contact FAQs', '/\bI act as an agent (?:under|of|for) (?=Select World Travel)/u', 'I am a partner of ', 'I am a partner of Select World Travel' ),
 	) as $slug => list( $name, $old, $new, $done ) ) {
 		$page = get_page_by_path( $slug );

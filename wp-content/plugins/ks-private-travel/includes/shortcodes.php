@@ -67,7 +67,7 @@ function kspt_agency() {
 /**
  * One plain sentence saying who holds the memberships.
  *
- * Katherine works through an agency that is the member. ABTA's Code of Conduct
+ * The member is the agency Katherine is a partner of, not Katherine. ABTA's Code of Conduct
  * forbids presenting a non-member as a member, and the CAA requires agents to name
  * the ATOL holder, so the agency is always named.
  *
@@ -93,9 +93,9 @@ function kspt_memberships_text() {
 	$holder = $numbers ? "{$agency} ({$numbers})" : $agency;
 	return $aito
 		/* translators: %s: agency name and membership numbers */
-		? sprintf( __( 'Katherine Scott works through %s, a member of AITO.', 'ks-private-travel' ), $holder )
+		? sprintf( __( 'Katherine Scott is a partner of %s, a member of AITO.', 'ks-private-travel' ), $holder )
 		/* translators: %s: agency name and membership numbers */
-		: sprintf( __( 'Katherine Scott works through %s.', 'ks-private-travel' ), $holder );
+		: sprintf( __( 'Katherine Scott is a partner of %s.', 'ks-private-travel' ), $holder );
 }
 
 /**
