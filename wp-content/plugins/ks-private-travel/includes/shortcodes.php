@@ -99,42 +99,37 @@ function kspt_memberships_text() {
 }
 
 /**
- * The membership logos on a white panel.
+ * The membership logos, embossed on the slate footer.
  *
- * The files in assets/logos are the bodies' own artwork and must not be redrawn or
- * recoloured, so they sit on a white panel. Styles are inline so that updating the
- * plugin alone is enough. The IATA file carries its own wide white border, which the
- * negative margin offsets. The logos are paired so that phones show two rows of two.
+ * The files in assets/logos are tonal, transparent versions of the artwork Ian supplied,
+ * made with tools/emboss-logo.py for the footer's slate (#40484d). A logo shows when its
+ * setting is filled in and its file exists, so AITO appears once aito.webp is added.
+ * Styles are inline so that updating the plugin alone is enough.
  *
  * @return string HTML.
  */
 function kspt_logos_html() {
-	$logos = array();
+	$html = '';
 	foreach ( array(
-		'abta' => array( 'ABTA', 'abta.svg', 117, 45, '0' ),
-		'iata' => array( 'IATA', 'iata.svg', 84, 84, '-15px -8px' ),
-		'atol' => array( 'ATOL', 'atol.jpg', 56, 56, '0' ),
-		'aito' => array( 'AITO', 'aito.svg', 76, 52, '0' ),
+		'abta' => array( 'ABTA', 172, 74 ),
+		'atol' => array( 'ATOL', 112, 112 ),
+		'iata' => array( 'IATA', 172, 110 ),
+		'aito' => array( 'AITO', 140, 96 ),
 	) as $key => $logo ) {
-		if ( ! kspt_opt( $key ) ) {
+		$file = 'assets/logos/' . $key . '.webp';
+		if ( ! kspt_opt( $key ) || ! file_exists( plugin_dir_path( KSPT_FILE ) . $file ) ) {
 			continue;
 		}
-		$agency = kspt_agency();
-		$logos[] = sprintf(
-			'<img src="%1$s" alt="%2$s" width="%3$d" height="%4$d" loading="lazy" style="width:%3$dpx;height:%4$dpx;margin:%5$s">',
-			esc_url( plugins_url( 'assets/logos/' . $logo[1], KSPT_FILE ) ),
+		$html .= sprintf(
+			'<img src="%1$s" alt="%2$s" width="%3$d" height="%4$d" loading="lazy" style="width:%3$dpx;height:auto">',
+			esc_url( plugins_url( $file, KSPT_FILE ) ),
 			/* translators: 1: logo name, 2: agency name */
-			esc_attr( sprintf( __( '%1$s (held by %2$s)', 'ks-private-travel' ), $logo[0], $agency ) ),
-			$logo[2],
-			$logo[3],
-			esc_attr( $logo[4] )
+			esc_attr( sprintf( __( '%1$s (held by %2$s)', 'ks-private-travel' ), $logo[0], kspt_agency() ) ),
+			$logo[1],
+			$logo[2]
 		);
 	}
-	$pairs = '';
-	foreach ( array_chunk( $logos, 2 ) as $pair ) {
-		$pairs .= '<div style="display:flex;align-items:center;gap:1.25rem">' . implode( '', $pair ) . '</div>';
-	}
-	return $pairs ? '<div style="display:inline-flex;flex-wrap:wrap;justify-content:center;gap:1rem 1.25rem;margin:0 0 1rem;padding:1rem 1.25rem;background:#fff;border-radius:3px">' . $pairs . '</div>' : '';
+	return $html ? '<div class="ks-logos" style="display:flex;flex-wrap:wrap;align-items:center;gap:1.25rem 2rem;margin:0 0 1.5rem">' . $html . '</div>' : '';
 }
 
 add_shortcode(

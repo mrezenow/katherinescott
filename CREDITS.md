@@ -6,7 +6,7 @@ All draft photography is from [Unsplash](https://unsplash.com) under the [Unspla
 
 **Katherine in the Maldives** (`plugins/ks-private-travel/assets/images/katherine-scott-maldives.jpg`): supplied by Ian for Katherine; no photo credit required.
 
-**ABTA, IATA, ATOL and AITO logos** (`plugins/ks-private-travel/assets/logos/`): trade marks of their owners, supplied by Ian, shown for Select World Travel with permission as confirmed by Ian. Not covered by this repository's licence.
+**ABTA, ATOL and IATA logos** (`plugins/ks-private-travel/assets/logos/`): trade marks of their owners, supplied by Ian and embossed in one tone for the footer at Ian's request (`tools/emboss-logo.py`), shown for Select World Travel with permission as confirmed by Ian. Not covered by this repository's licence.
 
 | Used for | Photographer | Unsplash page |
 |---|---|---|
