@@ -41,7 +41,7 @@ function kspt_run_site_update( $seconds = 0 ) {
 		array( 'kspt_update_company_details' ),
 		array( 'kspt_add_terms_page' ),
 		array( 'kspt_update_faqs' ),
-		array( 'kspt_agent_to_partner' ),
+		array( 'kspt_select_wording' ),
 		array( 'kspt_remove_destinations_intro' ),
 		array( 'kspt_update_destinations_line', $data['pages']['destinations'][3] ),
 		array( 'kspt_swap_photo', array( 'destinations' ), 'page', array( 'silvia trigo', 'destinations-world-map.jpg', 'Angelo Casto' ), $data['pages']['destinations'][4], 'Destinations: main picture' ),
@@ -382,41 +382,38 @@ function kspt_update_faqs() {
 }
 
 /**
- * Say "partner of" instead of "agent under" Select World Travel on pages already made, once.
+ * Update how pages already made describe Katherine's link with Select World Travel, once.
  *
- * Only that phrase changes, so the rest of an edited page stays as it is.
+ * The FAQ says "partner of". The terms say that she works in partnership with Select and
+ * acts as its agent. Only that sentence changes, so other edits stay.
  *
  * @return string[] Log lines.
  */
-function kspt_agent_to_partner() {
-	$label = 'partner of Select World Travel, not agent';
-	if ( get_option( 'kspt_partner_checked' ) ) {
+function kspt_select_wording() {
+	$label = 'link with Select World Travel';
+	if ( get_option( 'kspt_select_wording' ) ) {
 		return array( "Already done – Wording: {$label}" );
 	}
 	$log = array();
 	foreach ( array(
-		'terms-and-conditions' => 'Terms and conditions',
-		'contact'              => 'Contact FAQs',
-	) as $slug => $name ) {
+		'terms-and-conditions' => array( 'Terms and conditions', '/\bWe (?:act as an agent (?:under|of|for)|are a partner of) Select World Travel( \([^)]*\))?\./u', 'We work in partnership with Select World Travel$1 and act as its agent when arranging your booking.', 'and act as its agent when arranging your booking' ),
+		'contact'              => array( 'Contact FAQs', '/\bI act as an agent (?:under|of|for) (?=Select World Travel)/u', 'I am a partner of ', 'I am a partner of Select World Travel' ),
+	) as $slug => list( $name, $old, $new, $done ) ) {
 		$page = get_page_by_path( $slug );
 		if ( ! $page ) {
 			continue;
 		}
-		$text = preg_replace(
-			array( '/\bI(?: act as|’m|\'m| am) an agent (?:under|of|for) (?=Select World Travel)/u', '/\bWe (?:act as an agent|act as agents|are an agent|are agents) (?:under|of|for) (?=Select World Travel)/u' ),
-			array( 'I am a partner of ', 'We are a partner of ' ),
-			$page->post_content
-		);
+		$text = preg_replace( $old, $new, $page->post_content );
 		if ( $text && $text !== $page->post_content ) {
 			$log[] = kspt_save_page( $page->ID, array( 'post_content' => $text ), "{$name}: {$label}" );
-		} elseif ( preg_match( '/\bagents? (?:under|of|for)\b/i', $page->post_content ) ) {
-			$log[] = "Not changed – {$name}: {$label} (the sentence has been edited; please change it on the page)";
-		} else {
+		} elseif ( false !== strpos( $page->post_content, $done ) ) {
 			$log[] = "Already done – {$name}: {$label}";
+		} else {
+			$log[] = "Not changed – {$name}: {$label} (the sentence has been edited)";
 		}
 	}
 	if ( ! preg_grep( '/^Failed/', $log ) ) {
-		update_option( 'kspt_partner_checked', '1' );
+		update_option( 'kspt_select_wording', '1' );
 	}
 	return $log;
 }
