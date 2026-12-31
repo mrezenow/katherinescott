@@ -32,6 +32,7 @@ Requires WordPress 6.5+ and PHP 7.4+ (tested on WordPress 7.2 with PHP 8.3; pass
 
 Upload the new plugin zip (Plugins → Add New → Upload → *Replace current with uploaded*), then **Tools → KS Starter Content → Apply changes**. Keep the page open until it says Done; if it is interrupted, press the button again and it resumes. It works from any earlier version (`includes/site-update.php`) and applies:
 
+- 31 December 2026: Terms and conditions page, new FAQs, footer company wording, Harrogate and Leeds, and new main pictures for Experiences, Destinations, Sporting Journeys and Wellness (version 0.8.0; the footer link to the terms comes with theme 0.2.5; 0.8.2 adds the embossed footer logos; 0.8.5 calls Katherine a partner of Select World Travel, and the terms say she works in partnership with Select and acts as its agent when arranging a booking, on pages already created too). The terms page and the FAQs are written once: later edits in WordPress are never overwritten.
 - 29 December 2026: five client testimonials and the Testimonials page (version 0.7.0; the menu and footer links to it come with theme 0.2.4).
 - 29 December 2026: Katherine's own text and photos on six Experiences (Yachts & Private Charters, Villas & Private Homes and Private Aviation are renamed Crewed Yachts & Private Charters, Villa Stays and Private Jets), the new Sporting Journeys & VIP Events, nine new Destinations, and new main pictures for Destinations and Grand Rail Journeys. The nine sample place pages become drafts and their addresses forward to the new pages.
 - 24 December 2026: Maldives photo on About Me, new line on Destinations, new Villas photo, Wellness in place of City Breaks, and the ABTA, IATA, ATOL, AITO and Facebook details.
@@ -40,9 +41,11 @@ Each step replaces only the original text or photo; anything edited by hand is l
 
 ### ABTA, IATA, ATOL and AITO
 
-The memberships belong to Select World Travel, the agency Katherine works through, so the site always names that agency beside them (Settings → Travel Collection). ABTA's Code of Conduct (6E) forbids presenting a non-member as a member, and the CAA requires agents to name the ATOL holder (ORS3, Agency Term 2.2). For the same reason they are not in the structured data.
+The memberships belong to Select World Travel, the agency Katherine works through, so the site always names that agency beside them (Settings → Travel Collection). ABTA's Code of Conduct (6E) forbids presenting a non-member as a member, and the CAA requires agents to name the ATOL holder (ORS3, Agency Term 2.2). For the same reason they are not in the structured data. If the agency field is blank the site still says Select World Travel.
 
-The four logos in `assets/logos` of the plugin are the bodies' own artwork, supplied by Ian on 24 December 2026, who confirmed Katherine has permission to show them. Do not redraw or recolour them. Each appears in the footer while its number (or the AITO tick box) is set. The ATOL file is a small JPG with a white background, which the white panel behind the logos hides.
+Versions 0.4.0 to 0.7.0 blanked the agency, IATA and AITO settings when *Apply changes* was pressed. From 0.7.1 the plugin fills them in once by itself (`kspt_repair_settings()`); anything cleared after that stays cleared.
+
+The four logos in `assets/logos` of the plugin (ABTA, ATOL, IATA, AITO) are tonal, embossed versions of the files Ian supplied on 31 December 2026, at Ian's request; Ian confirmed on 24 December that Katherine has permission to show the logos. They are transparent and made for the footer's slate, so remake them if that colour changes. Each appears while its number is set. AITO is shown without its strapline, at Ian's request; it was made from the sharp vector file of the same logo he sent on 24 December. To remake a logo, run `tools/emboss-logo.py`. The earlier full-colour files are in the repository's history (plugin 0.8.0).
 
 **Each January**, update the dates on the Sporting Journeys page: edit the block named "Sports calendar: update each year".
 

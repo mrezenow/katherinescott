@@ -284,6 +284,7 @@ p { text-wrap: pretty; }
 @media (max-width: 600px) { .ks-form { grid-template-columns: minmax(0, 1fr); } }
 
 /* FAQ */
+.ks-faq-group { margin-block: 2.25rem .25rem; }
 .ks-faq { border-bottom: 1px solid #d8cdbd; padding-block: 1.1rem; }
 .ks-faq summary { cursor: pointer; font-family: var(--wp--preset--font-family--display); font-size: 1.35rem; font-weight: 500; color: var(--wp--preset--color--slate); list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
 .ks-faq summary::after { content: "+"; color: var(--wp--preset--color--gold); }

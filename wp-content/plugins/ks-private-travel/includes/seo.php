@@ -61,7 +61,7 @@ function kspt_description() {
  * @return string
  */
 function kspt_agency_summary() {
-	$who = kspt_opt( 'locality' ) ? 'a ' . kspt_opt( 'locality' ) . '-based travel specialist' : 'a travel specialist';
+	$who = kspt_opt( 'locality' ) ? 'a travel specialist based in ' . kspt_opt( 'locality' ) . ',' : 'a travel specialist';
 	return 'Luxury, tailor-made holidays designed personally by Katherine Scott, ' . $who . ' with thirty years in the industry. Enquiry-led: every journey begins with a conversation.';
 }
 
@@ -109,6 +109,9 @@ function kspt_agency_node() {
 		'priceRange'  => '£££',
 		'knowsAbout'  => array( 'Luxury travel', 'Tailor-made holidays', 'Honeymoons', 'Safari', 'Villa holidays', 'Luxury cruises' ),
 	);
+	if ( kspt_opt( 'company_name' ) ) {
+		$node['legalName'] = kspt_opt( 'company_name' );
+	}
 	if ( kspt_opt( 'phone' ) ) {
 		$node['telephone'] = kspt_phone_international();
 	}
@@ -118,7 +121,7 @@ function kspt_agency_node() {
 	$address = array_filter(
 		array(
 			'@type'           => 'PostalAddress',
-			'addressLocality' => kspt_opt( 'locality' ),
+			'addressLocality' => kspt_towns()[0] ?? '',
 			'addressRegion'   => kspt_opt( 'region' ),
 			'addressCountry'  => kspt_opt( 'country' ),
 		)
@@ -126,12 +129,12 @@ function kspt_agency_node() {
 	if ( count( $address ) > 1 ) {
 		$node['address'] = $address;
 	}
-	// Local base first (Harrogate), then the whole country she sells to.
+	// Local bases first (Harrogate, Leeds), then the whole country she sells to.
 	$served = array();
-	if ( kspt_opt( 'locality' ) ) {
+	foreach ( kspt_towns() as $town ) {
 		$served[] = array(
 			'@type' => 'City',
-			'name'  => kspt_opt( 'locality' ),
+			'name'  => $town,
 		);
 	}
 	if ( kspt_opt( 'country' ) ) {
@@ -339,7 +342,7 @@ function kspt_faq_from_blocks( $content ) {
 					}
 				}
 			}
-			foreach ( $b['innerBlocks'] as $inner ) {
+			foreach ( array_reverse( $b['innerBlocks'] ) as $inner ) { // Reversed, so questions come off the stack in page order.
 				$stack[] = $inner;
 			}
 		}
@@ -484,7 +487,7 @@ function kspt_llms_txt() {
 		array(
 			kspt_opt( 'phone' ) ? 'Telephone: ' . kspt_phone_international() : '',
 			kspt_opt( 'email' ) ? 'Email: ' . kspt_opt( 'email' ) : '',
-			kspt_opt( 'locality' ) ? 'Based in: ' . implode( ', ', array_filter( array( kspt_opt( 'locality' ), kspt_opt( 'region' ) ) ) ) : '',
+			kspt_opt( 'locality' ) ? 'Based in: ' . kspt_based_in() : '',
 			'Enquire: ' . home_url( '/contact/' ),
 		)
 	);

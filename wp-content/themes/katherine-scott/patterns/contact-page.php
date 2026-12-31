@@ -57,17 +57,6 @@
 <!-- wp:heading {"textAlign":"center"} -->
 <h2 class="wp-block-heading has-text-align-center">Before you get in touch</h2>
 <!-- /wp:heading -->
-<!-- wp:details {"className":"ks-faq"} -->
-<details class="wp-block-details ks-faq"><summary>Do you charge a planning fee?</summary><!-- wp:paragraph --><p>Placeholder answer: Katherine to confirm her fee policy.</p><!-- /wp:paragraph --></details>
-<!-- /wp:details -->
-<!-- wp:details {"className":"ks-faq"} -->
-<details class="wp-block-details ks-faq"><summary>How far ahead should I start planning?</summary><!-- wp:paragraph --><p>Placeholder answer: typical lead times for peak-season villas, safaris and school holidays.</p><!-- /wp:paragraph --></details>
-<!-- /wp:details -->
-<!-- wp:details {"className":"ks-faq"} -->
-<details class="wp-block-details ks-faq"><summary>Is my holiday financially protected?</summary><!-- wp:paragraph --><p>I work through Select World Travel (ABTA 89917, IATA 9123382-2, ATOL 3262), which is also a member of AITO, the Specialist Travel Association. The protection that applies depends on what you book, so I will explain exactly what covers your holiday before you pay anything.</p><!-- /wp:paragraph --></details>
-<!-- /wp:details -->
-<!-- wp:details {"className":"ks-faq"} -->
-<details class="wp-block-details ks-faq"><summary>Can you help with part of a trip I have already started planning?</summary><!-- wp:paragraph --><p>Placeholder answer.</p><!-- /wp:paragraph --></details>
-<!-- /wp:details -->
+<?php echo function_exists( 'kspt_faqs' ) ? kspt_faqs() : ''; // phpcs:ignore WordPress.Security.EscapeOutput -- Block markup shipped with the plugin. ?>
 </div>
 <!-- /wp:group -->

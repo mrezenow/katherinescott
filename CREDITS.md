@@ -6,15 +6,15 @@ All draft photography is from [Unsplash](https://unsplash.com) under the [Unspla
 
 **Katherine in the Maldives** (`plugins/ks-private-travel/assets/images/katherine-scott-maldives.jpg`): supplied by Ian for Katherine; no photo credit required.
 
-**ABTA, IATA, ATOL and AITO logos** (`plugins/ks-private-travel/assets/logos/`): trade marks of their owners, supplied by Ian, shown for Select World Travel with permission as confirmed by Ian. Not covered by this repository's licence.
+**ABTA, ATOL, IATA and AITO logos** (`plugins/ks-private-travel/assets/logos/`): trade marks of their owners, supplied by Ian and embossed in one tone for the footer at Ian's request (`tools/emboss-logo.py`), shown for Select World Travel with permission as confirmed by Ian. Not covered by this repository's licence.
 
 | Used for | Photographer | Unsplash page |
 |---|---|---|
 | Page: Home | Tom Podmore | https://unsplash.com/photos/colorful-buildings-on-amalfi-cliffside-1zkHXas1GIo |
 | Page: About Me | Johny Goerend | https://unsplash.com/photos/vineyard-rows-on-tuscan-hillside-pnigODapPek |
-| Page: Experiences | Roberto Nickson | https://unsplash.com/photos/building-with-infinity-pool-MA82mPIZeGI |
+| Page: Experiences | Niketh Vellanki | https://unsplash.com/photos/hot-air-balloons-flying-over-the-mountains-during-daytime-7FyzRTZYufY |
 | Page: Testimonials (shipped with the plugin) | Moxin Wang | https://unsplash.com/photos/a-group-of-people-riding-camels-in-front-of-three-pyramids-LqKS08FCehc |
-| Page: Destinations | Angelo Casto | https://unsplash.com/photos/vintage-items-lie-on-a-map-npqPWucl83U |
+| Page: Destinations | Chris Lawton | https://unsplash.com/photos/compass-with-map-on-table-KpBXAOs80YI |
 | Page: Contact | Sasha Kaunas | https://unsplash.com/photos/brown-wooden-lounge-chairs-on-brown-wooden-dock-during-daytime-xEaAoizNFV8 |
 | Destination: Europe | Stanislav Gulei | https://unsplash.com/photos/a-small-island-with-villa-del-balbianello-on-it-32oHXq6phvA |
 | Destination: Europe, in the text | Spencer Davis | https://unsplash.com/photos/aerial-view-of-buildings-near-ocean-fWtJvFqyUQQ |
@@ -70,16 +70,16 @@ All draft photography is from [Unsplash](https://unsplash.com) under the [Unspla
 | Experience: Private Jets | Chris Leipelt | https://unsplash.com/photos/private-jet-on-tarmac-at-sunset-6w_dYdazo20 |
 | Experience: Private Jets, in the text | Yaroslav Muzychenko | https://unsplash.com/photos/private-jet-cabin-with-leather-seats-xG-pV6Eu-bE |
 | Experience: Private Jets, in the text | Aron Marinelli | https://unsplash.com/photos/a-small-plane-sitting-on-top-of-a-dirt-field-uLc8TQKpvbM |
-| Experience: Sporting Journeys & VIP Events | Wyatt Simpson | https://unsplash.com/photos/formula-one-race-cars-navigate-a-tight-track-gUtBDHvG_Pk |
+| Experience: Sporting Journeys & VIP Events | Karlis Reimanis | https://unsplash.com/photos/luxury-yacht-deck-with-red-chairs-cB79tgCHXbQ |
 | Experience: Sporting Journeys & VIP Events, in the text | Billy Brodzinski | https://unsplash.com/photos/a-large-stadium-filled-with-lots-of-people-xYuWNp26AXc |
 | Experience: Sporting Journeys & VIP Events, in the text | Paul Chambers | https://unsplash.com/photos/shallow-focus-photography-of-two-man-competing-at-the-polo-pony-m1uT_XHsTQM |
 | Experience: Expedition Cruise | Lloyd Kimball | https://unsplash.com/photos/a-cruise-ship-with-a-mountain-in-the-background-iqmMCrpoRJU |
 | Experience: Ski | Baptx | https://unsplash.com/photos/brown-wooden-house-on-snow-covered-mountain-during-daytime-BTQWx51keUY |
-| Experience: Wellness | Patrick Robert Doyle | https://unsplash.com/photos/a-large-indoor-swimming-pool-with-a-view-of-the-trees-ls2i2Mh0M4Q |
+| Experience: Wellness | Matheen Faiz | https://unsplash.com/photos/a-person-doing-a-yoga-pose-on-a-dock-aQhSAwWTzEY |
 | Postcard: The Maldives – Made for Island Hopping! | Nabit Photos | https://unsplash.com/photos/an-aerial-view-of-an-island-in-the-middle-of-the-ocean-T9xuc2jbKBA |
 | Postcard: Uganda – The Pearl of Africa: A Journey That Took My Breath Away | Leila Boujnane | https://unsplash.com/photos/black-gorilla-near-green-plants-qSSAO8Rn6ic |
 | Postcard: It Pays to Plan in Puglia | Luca Dimola | https://unsplash.com/photos/boats-on-dock-near-buildings-during-daytime-bIUIhzGo8_U |
 | Enquiry band | Lewis J Goetz | https://unsplash.com/photos/white-concrete-building-near-body-of-water-during-daytime-ZAPIBe5pbx0 |
 | Postcards header | big.tiny.belly | https://unsplash.com/photos/infinity-pool-overlooking-blue-bay-XtnNrQYC7ts |
 
-The licence covers the photographs, not the trade marks visible in them: Rocky Mountaineer's name on the Grand Rail Journeys picture, Formula One teams, sponsors and Louis Vuitton boards on the Sporting Journeys picture, and airline liveries. They illustrate the trips; do not use them to suggest an official partnership.
+The licence covers the photographs, not the trade marks visible in them: Rocky Mountaineer's name on the Grand Rail Journeys picture, and airline liveries. They illustrate the trips; do not use them to suggest an official partnership.
