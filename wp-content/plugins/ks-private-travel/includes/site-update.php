@@ -67,6 +67,9 @@ function kspt_run_site_update( $seconds = 0 ) {
 			'Privacy policy: address removed, WhatsApp added',
 		),
 		array( 'kspt_update_hero_button' ),
+		array( 'kspt_update_hero_line' ),
+		array( 'kspt_add_local_section' ),
+		array( 'kspt_update_about_line', $data['pages']['about-me'][3] ),
 		array( 'kspt_remove_destinations_intro' ),
 		array( 'kspt_update_destinations_line', $data['pages']['destinations'][3] ),
 		array( 'kspt_swap_photo', array( 'destinations' ), 'page', array( 'silvia trigo', 'destinations-world-map.jpg', 'Angelo Casto' ), $data['pages']['destinations'][4], 'Destinations: main picture' ),
@@ -823,6 +826,78 @@ function kspt_update_hero_button() {
 		update_post_meta( $page->ID, '_kspt_hero_button', 1 );
 	}
 	return $log;
+}
+
+/**
+ * Home hero: the small line over "The Art of Travel" says what Katherine does and where.
+ *
+ * It repeated the logo. Google compares its title for a page with what the page visibly says.
+ *
+ * @return string Log line.
+ */
+function kspt_update_hero_line() {
+	$label = 'Home: small line over the main heading';
+	$page  = get_post( (int) get_option( 'page_on_front' ) );
+	$new   = '<p class="ks-eyebrow">Luxury travel agent · Harrogate</p>';
+	if ( ! $page || false !== strpos( $page->post_content, $new ) ) {
+		return $page ? "Already done – {$label}" : "Not changed – {$label} (home page not found)";
+	}
+	$content = str_replace( '<p class="ks-eyebrow">Katherine Scott · Travel Collection</p>', $new, $page->post_content, $count );
+	return $count ? kspt_save_page( $page->ID, array( 'post_content' => $content ), $label ) : "Not changed – {$label} (the original line has been edited)";
+}
+
+/**
+ * Home: a short section on where Katherine is based, before Postcards, once.
+ *
+ * @return string Log line.
+ */
+function kspt_add_local_section() {
+	$label = 'Home: "Your luxury travel agent in Harrogate" section';
+	$page  = get_post( (int) get_option( 'page_on_front' ) );
+	if ( ! $page ) {
+		return "Not changed – {$label} (home page not found)";
+	}
+	if ( get_post_meta( $page->ID, '_kspt_local_section', true ) || false !== strpos( $page->post_content, 'ks-local' ) ) {
+		return "Already done – {$label}"; // Including when it has since been removed by hand.
+	}
+	$marker = strpos( $page->post_content, '>From my travels</p>' );
+	$start  = false === $marker ? false : strrpos( substr( $page->post_content, 0, $marker ), '<!-- wp:group {"align":"full"' );
+	if ( false === $start ) {
+		return "Not changed – {$label} (the Postcards section has been edited, so there is no safe place for it)";
+	}
+	$log = kspt_save_page( $page->ID, array( 'post_content' => substr_replace( $page->post_content, kspt_local_section() . "\n\n", $start, 0 ) ), $label );
+	if ( 0 === strpos( $log, 'Changed' ) ) {
+		update_post_meta( $page->ID, '_kspt_local_section', 1 );
+	}
+	return $log;
+}
+
+/**
+ * The home page's local section, as blocks. The theme's Home pattern uses it too.
+ *
+ * @return string
+ */
+function kspt_local_section() {
+	return trim( (string) file_get_contents( KSPT_DIR . 'includes/content/home-local.html' ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local file.
+}
+
+/**
+ * About Me: the line over the header said thirty years in luxury travel. Her own text says
+ * thirty years in travel, the last fifteen specialising in luxury.
+ *
+ * @param string $new New line.
+ * @return string Log line.
+ */
+function kspt_update_about_line( $new ) {
+	$label = 'About Me: thirty years in travel, not in luxury travel';
+	$page  = get_page_by_path( 'about-me' );
+	if ( ! $page || $new === $page->post_excerpt ) {
+		return $page ? "Already done – {$label}" : "Not changed – {$label} (page not found)";
+	}
+	if ( 'Thirty years in luxury travel, and the reason I now plan every journey personally.' !== trim( $page->post_excerpt ) ) {
+		return "Not changed – {$label} (the original line has been edited)";
+	}
+	return kspt_save_page( $page->ID, array( 'post_excerpt' => $new ), $label );
 }
 
 /**

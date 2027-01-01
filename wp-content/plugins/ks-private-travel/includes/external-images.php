@@ -83,6 +83,41 @@ add_filter(
 );
 
 /*
+ * The first cover on a page is its main picture, and on phones the slowest thing to appear.
+ * WordPress marks images with a known width as urgent, which skips covers that point at a
+ * remote file (the home page) and marks a card further down instead. Mark the cover, and
+ * tell WordPress the "urgent" place is taken.
+ */
+add_filter(
+	'render_block_core/cover',
+	function ( $html ) {
+		static $seen = false;
+		if ( $seen || is_admin() || false === strpos( $html, 'wp-block-cover__image-background' ) ) {
+			return $html;
+		}
+		$seen = true;
+		$tags = new WP_HTML_Tag_Processor( $html );
+		if ( ! $tags->next_tag( array( 'class_name' => 'wp-block-cover__image-background' ) ) || 'IMG' !== $tags->get_tag() || $tags->get_attribute( 'loading' ) ) {
+			return $html;
+		}
+		$tags->set_attribute( 'fetchpriority', 'high' );
+		wp_high_priority_element_flag( false );
+		if ( false !== strpos( (string) $tags->get_attribute( 'src' ), 'images.unsplash.com' ) ) {
+			add_filter(
+				'wp_resource_hints',
+				function ( $urls, $type ) {
+					return 'preconnect' === $type ? array_merge( $urls, array( 'https://images.unsplash.com' ) ) : $urls;
+				},
+				10,
+				2
+			);
+		}
+		return $tags->get_updated_html();
+	},
+	20
+);
+
+/*
  * Draft photos placed directly in patterns (cover and image blocks) point at one
  * large Unsplash file. Give them a srcset so phones download a phone-sized image.
  * Media Library images get this from WordPress itself, so this does nothing once
@@ -97,11 +132,11 @@ $kspt_unsplash_srcset = function ( $html ) {
 		function ( $m ) {
 			$crop = preg_match( '/\brect=[\d,]+/', $m[3], $rect ) ? $rect[0] . '&' : '';
 			$set  = array();
-			foreach ( array( 640, 1024, 1600, 2400 ) as $w ) {
-				$set[] = esc_url( $m[2] . '?' . $crop . 'w=' . $w . '&q=80&auto=format&fit=crop' ) . ' ' . $w . 'w';
+			foreach ( array( 640, 800, 1024, 1200, 1600, 2400 ) as $w ) {
+				$set[] = esc_url( $m[2] . '?' . $crop . 'w=' . $w . '&q=65&auto=format&fit=crop' ) . ' ' . $w . 'w';
 			}
 			$sizes = false !== strpos( $m[1], 'wp-block-cover__image-background' ) ? '100vw' : '(max-width: 781px) 100vw, 50vw';
-			return '<img' . $m[1] . ' src="' . esc_url( $m[2] . '?' . $crop . 'w=1600&q=80&auto=format&fit=crop' ) . '" srcset="' . esc_attr( implode( ', ', $set ) ) . '" sizes="' . $sizes . '"';
+			return '<img' . $m[1] . ' src="' . esc_url( $m[2] . '?' . $crop . 'w=1600&q=65&auto=format&fit=crop' ) . '" srcset="' . esc_attr( implode( ', ', $set ) ) . '" sizes="' . $sizes . '"';
 		},
 		$html
 	);

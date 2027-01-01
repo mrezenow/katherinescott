@@ -31,6 +31,8 @@ function kspt_fields() {
 		'atol'           => array( __( 'ATOL number (blank hides the logo)', 'ks-private-travel' ), 'business', 'text' ),
 		'aito'           => array( __( 'Member of AITO (untick to hide the logo)', 'ks-private-travel' ), 'business', 'checkbox' ),
 		'google_reviews' => array( __( 'Google reviews link (shows “Read all reviews on Google” under the testimonials)', 'ks-private-travel' ), 'social', 'url' ),
+		'google_verify'  => array( __( 'Google Search Console code', 'ks-private-travel' ), 'search', 'code' ),
+		'bing_verify'    => array( __( 'Bing Webmaster Tools code', 'ks-private-travel' ), 'search', 'code' ),
 		'instagram'      => array( 'Instagram', 'social', 'url' ),
 		'facebook'       => array( 'Facebook', 'social', 'url' ),
 		'linkedin'       => array( 'LinkedIn', 'social', 'url' ),
@@ -184,6 +186,8 @@ add_action(
 							$clean[ $key ] = $val ? '1' : '';
 						} elseif ( 'url' === $field[2] ) {
 							$clean[ $key ] = esc_url_raw( $val );
+						} elseif ( 'code' === $field[2] ) { // The whole <meta> tag may be pasted, or the code alone.
+							$clean[ $key ] = preg_replace( '/[^A-Za-z0-9_\-]/', '', preg_match( '/content=["\'“”]([^"\'“”]+)/u', $val, $m ) ? $m[1] : $val );
 						} elseif ( 'email' === $field[2] ) {
 							$clean[ $key ] = sanitize_email( $val );
 						} else {
@@ -217,6 +221,7 @@ function kspt_render_settings() {
 	$groups = array(
 		'business' => __( 'Business details', 'ks-private-travel' ),
 		'social'   => __( 'Social profiles (leave blank to hide)', 'ks-private-travel' ),
+		'search'   => __( 'Search engines: paste the verification tag or code they give you', 'ks-private-travel' ),
 	);
 	echo '<div class="wrap"><h1>' . esc_html__( 'Travel Collection settings', 'ks-private-travel' ) . '</h1><form method="post" action="options.php">';
 	settings_fields( 'kspt' );

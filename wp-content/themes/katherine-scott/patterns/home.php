@@ -17,7 +17,7 @@ $intro = get_theme_file_uri( 'assets/images/katherine-scott-800.webp' );
 <!-- wp:group {"className":"ks-hero-copy","layout":{"type":"default"}} -->
 <div class="wp-block-group ks-hero-copy">
 <!-- wp:paragraph {"className":"ks-eyebrow"} -->
-<p class="ks-eyebrow">Katherine Scott · Travel Collection</p>
+<p class="ks-eyebrow">Luxury travel agent · Harrogate</p>
 <!-- /wp:paragraph -->
 <!-- wp:heading {"level":1,"textColor":"white","fontSize":"display"} -->
 <h1 class="wp-block-heading has-white-color has-text-color has-display-font-size">The Art of Travel</h1>
@@ -209,6 +209,8 @@ $intro = get_theme_file_uri( 'assets/images/katherine-scott-800.webp' );
 <!-- /wp:group -->
 
 <!-- wp:pattern {"slug":"katherine-scott/testimonials"} /-->
+
+<?php echo function_exists( 'kspt_local_section' ) ? kspt_local_section() : ''; // phpcs:ignore WordPress.Security.EscapeOutput -- Block markup shipped with the plugin. ?>
 
 <!-- wp:group {"align":"full","backgroundColor":"ivory","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained","contentSize":"1240px"}} -->
 <div class="wp-block-group alignfull has-ivory-background-color has-background" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)">

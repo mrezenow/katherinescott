@@ -32,6 +32,7 @@ Requires WordPress 6.5+ and PHP 7.4+ (tested on WordPress 7.2 with PHP 8.3; pass
 
 Upload the new plugin zip (Plugins → Add New → Upload → *Replace current with uploaded*), then **Tools → KS Starter Content → Apply changes**. Keep the page open until it says Done; if it is interrupted, press the button again and it resumes. It works from any earlier version (`includes/site-update.php`) and applies:
 
+- 1 January 2027, search (version 0.12.0; no theme upload needed): the line over the home page heading reads "Luxury travel agent · Harrogate"; a short "Your luxury travel agent in Harrogate" section sits before Postcards (added once, so it stays away if it is deleted); About Me says thirty years in travel, not in luxury travel. The Google titles and descriptions need no button: see "Google listings" below.
 - 1 January 2027: Instagram link (version 0.11.1).
 - 1 January 2027 (version 0.11.0 with theme 0.3.0; **upload the plugin first**, because the theme's header uses its `[ks_contact_icons]`): envelope, telephone and WhatsApp icons replace the Enquire button; the registered office shows only on the terms page; new Facebook link, LinkedIn and Google Business Profile; Formula 1 cars at Austin as the main picture of Sporting Journeys, with its licence credit; all holidays are described as covered by ATOL and/or ABTA (footer, FAQs, About Me, terms); WhatsApp on the privacy policy. Hand-edited passages are left alone and reported, as is any other page that still shows the address and a header customised in the Site Editor.
 - 31 December 2026: one larger, solid gold "Start an enquiry" button in the home page hero; "Discover the difference" is removed (version 0.10.2). It runs once: later edits to the button are kept.
@@ -55,6 +56,15 @@ The four logos in `assets/logos` of the plugin (ABTA, ATOL, IATA, AITO) are tona
 **Each January**, update the dates on the Sporting Journeys page: edit the block named "Sports calendar: update each year".
 
 To swap a stock photo: open the postcard or experience, then Featured image → Replace. Cards, page header and social sharing image all follow.
+
+## Google listings
+
+Every page has a search title and description separate from the lines shown on the page. Defaults are in `includes/search-listings.php`; the **Google listing** box under each page, postcard, destination and experience overrides them, and a blank field goes back to the default. A new page without either uses "Page name | Katherine Scott".
+
+- First target, chosen by Ian on 1 January 2027: **luxury travel agent Harrogate**. The home page is the page for it. Do not add near-identical pages for other towns: Google's spam policies call those doorway pages.
+- Settings → Travel Collection takes the verification codes for Google Search Console and Bing Webmaster Tools. They set no cookies.
+- Category, tag, region and date lists are `noindex` and out of the sitemap.
+- FAQ markup stays but earns no special result: Google retired FAQ rich results in May 2026. `/llms.txt` is harmless and Google says it does not use it.
 
 ## Testimonials
 
