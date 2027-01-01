@@ -12,7 +12,7 @@ First draft of the WordPress site for Katherine Scott Travel Collection, a luxur
 
 ## Pages
 
-Home, About Me, Experiences, Destinations, Postcards, Testimonials and Contact. In the desktop menu, Home is the logo and Contact is the Enquire button; both, and Testimonials, appear as text links in the mobile menu and the footer.
+Home, About Me, Experiences, Destinations, Postcards, Testimonials and Contact. In the desktop menu, Home is the logo and Contact is the envelope icon; both, and Testimonials, appear as text links in the mobile menu and the footer.
 
 - **Postcards** is the blog (WordPress "Posts page"). New postcards are ordinary posts.
 - **Destinations** and **Experiences** are pages with an editable introduction followed by a grid of every Destination / Experience entry. Individual entries live at `/destinations/<name>/` and `/experiences/<name>/` and each ends with an "Enquire about …" button that prefills the form.
@@ -32,6 +32,7 @@ Requires WordPress 6.5+ and PHP 7.4+ (tested on WordPress 7.2 with PHP 8.3; pass
 
 Upload the new plugin zip (Plugins → Add New → Upload → *Replace current with uploaded*), then **Tools → KS Starter Content → Apply changes**. Keep the page open until it says Done; if it is interrupted, press the button again and it resumes. It works from any earlier version (`includes/site-update.php`) and applies:
 
+- 1 January 2027 (version 0.11.0 with theme 0.3.0; **upload the plugin first**, because the theme's header uses its `[ks_contact_icons]`): envelope, telephone and WhatsApp icons replace the Enquire button; the registered office shows only on the terms page; new Facebook link, LinkedIn and Google Business Profile; Formula 1 cars at Austin as the main picture of Sporting Journeys, with its licence credit; all holidays are described as covered by ATOL and/or ABTA (footer, FAQs, About Me, terms); WhatsApp on the privacy policy. Hand-edited passages are left alone and reported, as is any other page that still shows the address and a header customised in the Site Editor.
 - 31 December 2026: one larger, solid gold "Start an enquiry" button in the home page hero; "Discover the difference" is removed (version 0.10.2). It runs once: later edits to the button are kept.
 - 31 December 2026: Privacy policy covers card payments, newsletters and the 24-month limit; the terms give Select World Travel's legal name (version 0.10.0). Only those passages change on pages already created, and only where they have not been edited.
 - 31 December 2026: Privacy policy page at `/privacy-policy/` (version 0.9.0), adapted from Select World Travel's. It takes over the unedited draft WordPress makes at that address, is set as the site's privacy page, and is written once. **It says the site has no analytics, advertising or tracking cookies, that Hostinger runs the hosting and email, and that some photos come from Unsplash: update the page before changing any of these.**
@@ -104,6 +105,8 @@ WordPress sends with PHP `mail()` by default. On shared hosting that mail is oft
 3. Send a test enquiry and check it arrives in the inbox, not spam, with Reply-To pointing at the client.
 
 ## SEO and AI search
+
+- **Registered office:** SI 2015/17, regulation 25, requires it somewhere on a company's website, so it must stay on the terms page, which the footer links to from every page.
 
 - **One JSON-LD graph** on every page: `TravelAgency` (phone in +44 form, email, Harrogate address, `areaServed`, `sameAs` → Instagram and any other profile filled in), `Person` (Katherine), `WebSite`; plus `BlogPosting`, `TouristDestination`, `TouristTrip`, `AboutPage`, `ContactPage`, `FAQPage` and `BreadcrumbList` where relevant. FAQ answers that still start with "Placeholder" are left out.
 - **SEO plugins:** with Yoast, Rank Math, SEOPress or AIOSEO active, this plugin stops printing meta description, canonical and Open Graph tags, and switches off the SEO plugin's own JSON-LD, so there is never a second, competing Organization. To keep the SEO plugin's schema instead: `add_filter( 'kspt_output_schema', '__return_false' );`.

@@ -1,6 +1,6 @@
 <?php
 /**
- * Applies the changes agreed on 24, 29 and 31 December 2026 to a site that is already live.
+ * Applies the changes agreed on 24, 29 and 31 December 2026 and 1 January 2027 to a site that is already live.
  *
  * Page text and photos live in the database, so a new theme or plugin file cannot change
  * them. Each step here looks for the original wording or photo and replaces only that;
@@ -30,22 +30,41 @@ function kspt_run_site_update( $seconds = 0 ) {
 
 	$data        = require KSPT_DIR . 'includes/starter-data.php';
 	$experiences = array_column( $data['experiences'], null, 0 );
-	$rest        = ' The protection that applies depends on what you book, so I will explain exactly what covers your holiday before you pay anything.';
-	$first       = 'I work through Select World Travel (ABTA 89917, IATA 9123382-2).' . $rest; // Wording used by version 0.4.0.
-	$members     = ' Select World Travel (ABTA 89917, IATA 9123382-2, ATOL 3262), which is also a member of AITO, the Specialist Travel Association.' . $rest;
-	$protection  = 'I am a partner of' . $members;
 
 	// Each step is [ function, arguments... ]. It returns log lines, or null if it ran out of time.
 	$steps = array(
 		array( 'kspt_update_about_photo' ),
-		array( 'kspt_replace_text', 'about-me', array( 'Placeholder: ATOL and ABTA (or equivalent) membership numbers go here once confirmed.', $first, 'I work through' . $members ), $protection, 'About Me: ABTA, IATA, ATOL and AITO wording' ),
+		array( 'kspt_update_about_protection' ),
 		array( 'kspt_update_company_details' ),
+		array( 'kspt_update_links' ),
 		array( 'kspt_add_terms_page' ),
 		array( 'kspt_add_privacy_page' ),
 		array( 'kspt_update_faqs' ),
 		array( 'kspt_select_wording' ),
 		array( 'kspt_update_privacy_text' ),
 		array( 'kspt_replace_text', 'terms-and-conditions', 'We work in partnership with Select World Travel (ABTA 89917, ATOL 3262) and act as its agent when arranging your booking.', 'We work in partnership with Select World Travel (ABTA 89917, ATOL 3262), a trading name of Select Worldchoice Limited (company number 03514295), and act as its agent when arranging your booking.', 'Terms and conditions: legal name of Select World Travel' ),
+		array( 'kspt_replace_passages', 'terms-and-conditions', array( 'Protection varies depending on what you book. We will confirm what applies before you book.' => 'All holidays are covered by ATOL and/or ABTA financial protection. We will confirm which applies before you book.' ), 'Terms and conditions: all holidays covered by ATOL and/or ABTA' ),
+		array(
+			'kspt_replace_passages',
+			'contact',
+			array(
+				'When you book a package holiday, you will benefit from full financial protection, and I’ll explain what applies before you book.' => 'Every holiday is covered by ATOL and/or ABTA financial protection, and I’ll explain which applies before you book.',
+				'Protection depends on what you book, and I’ll explain what applies before you commit.' => 'All holidays are covered by ATOL and/or ABTA financial protection, and I’ll explain which applies before you commit.',
+			),
+			'Contact FAQs: all holidays covered by ATOL and/or ABTA',
+		),
+		array(
+			'kspt_replace_passages',
+			'privacy-policy',
+			array(
+				'Registered office: 8 Otley Old Road, Leeds, LS16 6HD.' => 'Our registered office is given in our <a href="/terms-and-conditions/">terms and conditions</a>.',
+				'Katherine Scott Travel Collection Ltd, 8 Otley Old Road, Leeds, LS16 6HD<br>' => 'Katherine Scott Travel Collection Ltd<br>',
+				'when you contact us by telephone, email or social media.' => 'when you contact us by telephone, email, WhatsApp or social media.',
+				'including Select World Travel, Facebook and Instagram. Their own privacy policies apply when you visit them or contact us through them.' => 'including Select World Travel, Facebook, Instagram, LinkedIn, Google and WhatsApp. Their own privacy policies apply when you visit them or contact us through them. If you message us on WhatsApp, we receive your telephone number, your profile name and whatever you send. Please do not send card details, passport copies or health information that way.',
+				'Revised: 31 December 2026' => 'Revised: 1 January 2027',
+			),
+			'Privacy policy: address removed, WhatsApp added',
+		),
 		array( 'kspt_update_hero_button' ),
 		array( 'kspt_remove_destinations_intro' ),
 		array( 'kspt_update_destinations_line', $data['pages']['destinations'][3] ),
@@ -66,12 +85,13 @@ function kspt_run_site_update( $seconds = 0 ) {
 	}
 	$steps[] = array( 'kspt_swap_photo', array( 'grand-rail-journeys' ), 'ks_experience', array( 'Jennifer Latuperisa-Andresen', 'Florian Marette' ), $experiences['Grand Rail Journeys'][2], 'Grand Rail Journeys: main picture' );
 	$steps[] = array( 'kspt_swap_photo', array( 'villa-stays', 'villas-private-homes' ), 'ks_experience', array( 'VJ Von Art' ), $experiences['Villa Stays'][2], 'Villa Stays: main picture' );
-	$steps[] = array( 'kspt_swap_photo', array( 'sporting-journeys-vip-events' ), 'ks_experience', array( 'Wyatt Simpson' ), $experiences['Sporting Journeys & VIP Events'][2], 'Sporting Journeys: main picture' );
+	$steps[] = array( 'kspt_swap_photo', array( 'sporting-journeys-vip-events' ), 'ks_experience', array( 'Wyatt Simpson', 'Karlis Reimanis' ), $experiences['Sporting Journeys & VIP Events'][2], 'Sporting Journeys: main picture' );
 	$steps[] = array( 'kspt_swap_photo', array( 'wellness' ), 'ks_experience', array( 'Patrick Robert Doyle' ), $experiences['Wellness'][2], 'Wellness: main picture' );
 	$steps[] = array( 'kspt_make_room_for_sport' );
 	foreach ( $data['old_places'] as $old => $new ) {
 		$steps[] = array( 'kspt_retire_place', $old, $new );
 	}
+	$steps[] = array( 'kspt_check_leftovers' );
 
 	$log  = array();
 	$done = 0;
@@ -396,11 +416,6 @@ function kspt_add_privacy_page() {
  * @return string Log line.
  */
 function kspt_update_privacy_text() {
-	$label = 'Privacy policy: card payments, newsletters, and enquiries kept for 24 months';
-	$page  = get_page_by_path( 'privacy-policy' );
-	if ( ! $page ) {
-		return "Not changed – {$label} (page not found)";
-	}
 	$passages = array(
 		'<p>Payments are made to Select World Travel, not to us. Please do not send card or bank details through our enquiry form.</p>'
 			=> '<p><strong>When you pay.</strong> Payments go to Select World Travel, not to us. If you pay by card, we may take your card details over the telephone and enter them into Select World Travel’s payment system, or send you a payment link. Please do not send card or bank details through our enquiry form or by email.</p>',
@@ -415,8 +430,24 @@ function kspt_update_privacy_text() {
 		'We keep your enquiry for as long as we are helping you with it. After that, we keep only what we still need, and for no longer than we need it. How long that is depends on whether you go on to travel with us, how long tax and other laws require records to be kept, and how long a complaint or claim could still be made. Select World Travel decides how long it keeps its own booking and payment records.'
 			=> 'We keep your enquiry for 24 months after our final contact with you, and then delete it. We may keep some records for longer if the law requires it, for example for tax, or if we need them to deal with a complaint or claim. If you join our mailing list, we keep your details for that purpose until you unsubscribe. Select World Travel decides how long it keeps its own booking and payment records.',
 	);
-	$text     = $page->post_content;
-	$edited   = 0;
+	return kspt_replace_passages( 'privacy-policy', $passages, 'Privacy policy: card payments, newsletters, and enquiries kept for 24 months' );
+}
+
+/**
+ * Replace several passages in one page. Any that have been edited by hand are left and counted.
+ *
+ * @param string               $slug     Page slug.
+ * @param array<string,string> $passages Original passage => replacement.
+ * @param string               $label    Name of the change, for the log.
+ * @return string Log line.
+ */
+function kspt_replace_passages( $slug, $passages, $label ) {
+	$page = get_page_by_path( $slug );
+	if ( ! $page ) {
+		return "Not changed – {$label} (page not found)";
+	}
+	$text   = $page->post_content;
+	$edited = 0;
 	foreach ( $passages as $old => $new ) {
 		if ( false !== strpos( $text, $new ) ) { // Checked first: some new passages begin with the old one.
 			continue;
@@ -429,6 +460,87 @@ function kspt_update_privacy_text() {
 		return $edited ? "Not changed – {$label}{$note}" : "Already done – {$label}";
 	}
 	return kspt_save_page( $page->ID, array( 'post_content' => $text ), $label . $note );
+}
+
+/**
+ * About Me: who holds the memberships, and that every holiday is covered by ATOL and/or ABTA.
+ *
+ * @return string Log line.
+ */
+function kspt_update_about_protection() {
+	$label = 'About Me: memberships, and all holidays covered by ATOL and/or ABTA';
+	$page  = get_page_by_path( 'about-me' );
+	if ( ! $page ) {
+		return "Not changed – {$label} (page not found)";
+	}
+	$cover   = 'All holidays are covered by ATOL and/or ABTA financial protection, and I will explain exactly which covers yours before you pay anything.';
+	$members = ' Select World Travel (ABTA 89917, IATA 9123382-2, ATOL 3262), which is also a member of AITO, the Specialist Travel Association. ' . $cover;
+	$text    = str_replace( 'The protection that applies depends on what you book, so I will explain exactly what covers your holiday before you pay anything.', $cover, $page->post_content );
+	$text    = str_replace(
+		array(
+			'Placeholder: ATOL and ABTA (or equivalent) membership numbers go here once confirmed.',
+			'I work through Select World Travel (ABTA 89917, IATA 9123382-2). ' . $cover, // Version 0.4.0.
+			'I work through' . $members,
+		),
+		'I am a partner of' . $members,
+		$text
+	);
+	if ( $text === $page->post_content ) {
+		return false !== strpos( $text, $cover ) ? "Already done – {$label}" : "Not changed – {$label} (the original text has been edited)";
+	}
+	return kspt_save_page( $page->ID, array( 'post_content' => $text ), $label );
+}
+
+/**
+ * Put the Facebook and LinkedIn links of 1 January 2027 into settings saved earlier, once.
+ *
+ * WhatsApp and the Google profile are new settings, so their defaults apply without this.
+ *
+ * @return string Log line.
+ */
+function kspt_update_links() {
+	$label = 'Settings: Facebook and LinkedIn links';
+	if ( get_option( 'kspt_links_checked' ) ) {
+		return "Already done – {$label}";
+	}
+	update_option( 'kspt_links_checked', '1' );
+	$saved = get_option( 'kspt_settings' );
+	$new   = is_array( $saved ) ? $saved : array();
+	foreach ( array( 'facebook', 'linkedin' ) as $key ) {
+		if ( isset( $new[ $key ] ) && in_array( untrailingslashit( $new[ $key ] ), array( '', 'https://www.facebook.com/katherine.scott.7' ), true ) ) {
+			$new[ $key ] = kspt_defaults()[ $key ];
+		}
+	}
+	if ( is_array( $saved ) && $new !== $saved ) {
+		update_option( 'kspt_settings', $new );
+	}
+	return kspt_defaults()['facebook'] === kspt_opt( 'facebook' ) && kspt_defaults()['linkedin'] === kspt_opt( 'linkedin' ) ? "Changed – {$label}" : "Not changed – {$label} (a link has been edited)";
+}
+
+/**
+ * Report what this update cannot fix safely: the registered office typed anywhere but the
+ * terms page, and a header saved in the Site Editor, which hides the theme's own.
+ *
+ * @return string[] Log lines, or none.
+ */
+function kspt_check_leftovers() {
+	$log   = array();
+	$terms = get_page_by_path( 'terms-and-conditions' );
+	foreach ( get_posts(
+		array(
+			'post_type'   => array( 'page', 'post', 'ks_destination', 'ks_experience', 'ks_testimonial', 'wp_template', 'wp_template_part', 'wp_block' ),
+			'post_status' => array( 'publish', 'future', 'private' ),
+			'numberposts' => -1,
+		)
+	) as $post ) {
+		if ( ( ! $terms || $terms->ID !== $post->ID ) && preg_match( '/Otley Old|LS16/i', $post->post_content . $post->post_excerpt ) ) {
+			$log[] = "Not changed – {$post->post_title}: it still shows the registered office address, so please remove it by hand";
+		}
+		if ( 'wp_template_part' === $post->post_type && 'header' === $post->post_name && false === strpos( $post->post_content, 'ks_contact_icons' ) ) {
+			$log[] = 'Not changed – Header: it was customised in Appearance > Editor, which hides the new icons. Choose "Reset" for the Header part there';
+		}
+	}
+	return $log;
 }
 
 /**
@@ -797,11 +909,13 @@ function kspt_swap_photo( $slugs, $type, $before, $photo, $label ) {
 	}
 	$old_credit = get_post_meta( $post->ID, '_ks_image_credit', true );
 	kspt_set_photo( $post->ID, $photo );
-	if ( $thumb && (int) get_post_meta( $post->ID, '_thumbnail_id', true ) === $thumb ) {
+	if ( ( $thumb || isset( $photo[5] ) ) && (int) get_post_meta( $post->ID, '_thumbnail_id', true ) === $thumb ) {
 		// Download failed: the old photo is still showing, so keep its credit and allow another try.
 		update_post_meta( $post->ID, '_ks_image_credit', $old_credit );
-		delete_post_meta( $post->ID, '_ks_image_url' );
-		delete_post_meta( $post->ID, '_ks_image_alt' );
+		if ( $thumb ) {
+			delete_post_meta( $post->ID, '_ks_image_url' );
+			delete_post_meta( $post->ID, '_ks_image_alt' );
+		}
 		return "Failed – {$label}: the photo could not be added. Press the button again";
 	}
 	return "Changed – {$label}";

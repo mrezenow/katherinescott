@@ -8,6 +8,10 @@ All draft photography is from [Unsplash](https://unsplash.com) under the [Unspla
 
 **ABTA, ATOL, IATA and AITO logos** (`plugins/ks-private-travel/assets/logos/`): trade marks of their owners, supplied by Ian and embossed in one tone for the footer at Ian's request (`tools/emboss-logo.py`), shown for Select World Travel with permission as confirmed by Ian. Not covered by this repository's licence.
 
+**Header icons** (envelope, telephone, WhatsApp): outlines from [Tabler Icons](https://tabler.io/icons), © Paweł Kuna, MIT licence. The WhatsApp mark is a trade mark of WhatsApp LLC.
+
+**Formula 1 at Austin** (`plugins/ks-private-travel/assets/images/austin-f1-first-lap.jpg`, main picture of Sporting Journeys & VIP Events): ["First lap: still packed at turn 15"](https://commons.wikimedia.org/wiki/File:First_lap-_still_packed_at_turn_15_(30528897485).jpg) by pedrik, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0), cropped. The licence requires this credit to be visible: the plugin prints it under the picture. Team and sponsor names on the cars are trade marks; do not suggest an official link with Formula 1.
+
 | Used for | Photographer | Unsplash page |
 |---|---|---|
 | Page: Home | Tom Podmore | https://unsplash.com/photos/colorful-buildings-on-amalfi-cliffside-1zkHXas1GIo |
@@ -70,7 +74,6 @@ All draft photography is from [Unsplash](https://unsplash.com) under the [Unspla
 | Experience: Private Jets | Chris Leipelt | https://unsplash.com/photos/private-jet-on-tarmac-at-sunset-6w_dYdazo20 |
 | Experience: Private Jets, in the text | Yaroslav Muzychenko | https://unsplash.com/photos/private-jet-cabin-with-leather-seats-xG-pV6Eu-bE |
 | Experience: Private Jets, in the text | Aron Marinelli | https://unsplash.com/photos/a-small-plane-sitting-on-top-of-a-dirt-field-uLc8TQKpvbM |
-| Experience: Sporting Journeys & VIP Events | Karlis Reimanis | https://unsplash.com/photos/luxury-yacht-deck-with-red-chairs-cB79tgCHXbQ |
 | Experience: Sporting Journeys & VIP Events, in the text | Billy Brodzinski | https://unsplash.com/photos/a-large-stadium-filled-with-lots-of-people-xYuWNp26AXc |
 | Experience: Sporting Journeys & VIP Events, in the text | Paul Chambers | https://unsplash.com/photos/shallow-focus-photography-of-two-man-competing-at-the-polo-pony-m1uT_XHsTQM |
 | Experience: Expedition Cruise | Lloyd Kimball | https://unsplash.com/photos/a-cruise-ship-with-a-mountain-in-the-background-iqmMCrpoRJU |

@@ -130,12 +130,14 @@ function katherine_scott_menu_extras() {
 	$name    = esc_html( get_bloginfo( 'name' ) );
 	$tagline = esc_html( get_bloginfo( 'description' ) );
 	$social  = shortcode_exists( 'ks_social_links' ) ? do_shortcode( '[ks_social_links]' ) : '';
+	$icons   = shortcode_exists( 'ks_contact_icons' ) ? do_shortcode( '[ks_contact_icons]' ) : ''; // The same three as the header, in the same place.
 
 	$brand = '<div class="ks-menu-brand ks-brand">'
 		. '<p class="ks-monogram"><a href="' . $home . '" aria-hidden="true" tabindex="-1">KS</a></p>'
 		. '<p class="ks-wordmark"><a href="' . $home . '" rel="home">' . $name . '</a></p>'
 		. ( $tagline ? '<p class="ks-tagline">' . $tagline . '</p>' : '' )
-		. '</div>';
+		. '</div>'
+		. $icons;
 
 	$foot = '<div class="ks-menu-foot">'
 		. '<p class="ks-menu-note">' . esc_html__( 'Every journey begins with a conversation.', 'katherine-scott' ) . '</p>'

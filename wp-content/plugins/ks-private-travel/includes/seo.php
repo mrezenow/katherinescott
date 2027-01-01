@@ -153,9 +153,13 @@ function kspt_agency_node() {
 	if ( $img ) {
 		$node['image'] = $img;
 	}
-	$same = array_values( kspt_social_profiles() );
+	$same = kspt_social_profiles();
+	if ( isset( $same['google'] ) ) {
+		$node['hasMap'] = $same['google'];
+	}
+	unset( $same['linkedin'] ); // Katherine's own profile: it belongs to the Person below.
 	if ( $same ) {
-		$node['sameAs'] = $same;
+		$node['sameAs'] = array_values( $same );
 	}
 	return $node;
 }

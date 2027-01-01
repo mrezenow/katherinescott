@@ -169,6 +169,25 @@ function kspt_set_photo( $post_id, $photo ) {
 	if ( ! $photo ) {
 		return;
 	}
+	if ( isset( $photo[5] ) ) { // Ships with the plugin: [ file, title, author, alt, page, CC BY 2.0 licence ].
+		$id = kspt_import_bundled_image( $photo[0], $photo[3], $post_id );
+		if ( ! $id ) {
+			return;
+		}
+		$credit = sprintf( 'Photo: %1$s by %2$s, CC BY 2.0, cropped', $photo[1], $photo[2] );
+		wp_update_post(
+			array(
+				'ID'           => $id,
+				'post_excerpt' => $credit,
+			)
+		);
+		update_post_meta( $id, '_kspt_credit', sprintf( 'Photo: <a href="%1$s">%2$s</a> by %3$s, <a href="%4$s">CC BY 2.0</a>, cropped', esc_url( $photo[4] ), esc_html( $photo[1] ), esc_html( $photo[2] ), esc_url( $photo[5] ) ) );
+		update_post_meta( $post_id, '_ks_image_credit', "{$credit} ({$photo[4]})" );
+		delete_post_meta( $post_id, '_ks_image_url' );
+		delete_post_meta( $post_id, '_ks_image_alt' );
+		set_post_thumbnail( $post_id, $id );
+		return;
+	}
 	update_post_meta( $post_id, '_ks_image_credit', sprintf( 'Photo: %s on Unsplash (https://unsplash.com/photos/%s)', $photo[2], $photo[1] ) );
 	$id = kspt_import_photo( $photo, $post_id, 2400 );
 	if ( $id ) {

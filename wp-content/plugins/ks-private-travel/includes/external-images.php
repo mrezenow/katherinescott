@@ -109,3 +109,16 @@ $kspt_unsplash_srcset = function ( $html ) {
 add_filter( 'render_block_core/cover', $kspt_unsplash_srcset );
 add_filter( 'render_block_core/image', $kspt_unsplash_srcset );
 unset( $kspt_unsplash_srcset );
+
+/**
+ * Credit under the main picture, for photos whose licence asks for one on the page (CC BY).
+ *
+ * It belongs to the photo, so it goes when another main picture is chosen.
+ */
+add_filter(
+	'render_block_core/post-content',
+	function ( $html ) {
+		$credit = is_singular() ? (string) get_post_meta( (int) get_post_thumbnail_id( get_queried_object_id() ), '_kspt_credit', true ) : '';
+		return $credit ? '<p class="ks-photo-credit" style="max-width:none;margin:.75rem 0 0;text-align:right;font-size:.75rem">' . wp_kses( $credit, array( 'a' => array( 'href' => true ) ) ) . '</p>' . $html : $html;
+	}
+);

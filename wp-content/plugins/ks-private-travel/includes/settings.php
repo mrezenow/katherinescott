@@ -16,6 +16,7 @@ defined( 'ABSPATH' ) || exit;
 function kspt_fields() {
 	return array(
 		'phone'          => array( __( 'Telephone', 'ks-private-travel' ), 'business', 'text' ),
+		'whatsapp'       => array( __( 'WhatsApp number (blank hides the header icon)', 'ks-private-travel' ), 'business', 'text' ),
 		'email'          => array( __( 'Public email', 'ks-private-travel' ), 'business', 'email' ),
 		'enquiry_to'     => array( __( 'Send enquiries to', 'ks-private-travel' ), 'business', 'email' ),
 		'autoreply'      => array( __( 'Email each client a short confirmation (turn on once SMTP is set up)', 'ks-private-travel' ), 'business', 'checkbox' ),
@@ -24,16 +25,16 @@ function kspt_fields() {
 		'country'        => array( __( 'Country code (e.g. GB)', 'ks-private-travel' ), 'business', 'text' ),
 		'company_name'   => array( __( 'Registered company name', 'ks-private-travel' ), 'business', 'text' ),
 		'company_number' => array( __( 'Company registration number', 'ks-private-travel' ), 'business', 'text' ),
-		'company_office' => array( __( 'Registered office', 'ks-private-travel' ), 'business', 'text' ),
 		'agency'         => array( __( 'Agency that holds the memberships below (always shown beside them; blank = Select World Travel)', 'ks-private-travel' ), 'business', 'text' ),
 		'abta'           => array( __( 'ABTA number (blank hides the logo)', 'ks-private-travel' ), 'business', 'text' ),
 		'iata'           => array( __( 'IATA number (blank hides the logo)', 'ks-private-travel' ), 'business', 'text' ),
 		'atol'           => array( __( 'ATOL number (blank hides the logo)', 'ks-private-travel' ), 'business', 'text' ),
 		'aito'           => array( __( 'Member of AITO (untick to hide the logo)', 'ks-private-travel' ), 'business', 'checkbox' ),
-		'google_reviews' => array( __( 'Google reviews link', 'ks-private-travel' ), 'social', 'url' ),
+		'google_reviews' => array( __( 'Google reviews link (shows “Read all reviews on Google” under the testimonials)', 'ks-private-travel' ), 'social', 'url' ),
 		'instagram'      => array( 'Instagram', 'social', 'url' ),
 		'facebook'       => array( 'Facebook', 'social', 'url' ),
 		'linkedin'       => array( 'LinkedIn', 'social', 'url' ),
+		'google'         => array( __( 'Google Business Profile', 'ks-private-travel' ), 'social', 'url' ),
 		'pinterest'      => array( 'Pinterest', 'social', 'url' ),
 		'youtube'        => array( 'YouTube', 'social', 'url' ),
 		'tiktok'         => array( 'TikTok', 'social', 'url' ),
@@ -67,6 +68,7 @@ function kspt_opt( $key ) {
 function kspt_defaults() {
 	return array(
 		'phone'          => '07805 756309',
+		'whatsapp'       => '07805 756309',
 		'email'          => 'enquiries@katherinescott.travel',
 		'enquiry_to'     => 'enquiries@katherinescott.travel',
 		'locality'       => 'Harrogate and Leeds',
@@ -75,13 +77,14 @@ function kspt_defaults() {
 		'agency'         => 'Select World Travel',
 		'company_name'   => 'Katherine Scott Travel Collection Ltd',
 		'company_number' => '17653795',
-		'company_office' => '8 Otley Old Road, Leeds, LS16 6HD',
 		'abta'           => '89917',
 		'iata'           => '9123382-2',
 		'atol'           => '3262',
 		'aito'           => '1',
 		'instagram'      => 'https://www.instagram.com/kscottprivatetravelharrogate/',
-		'facebook'       => 'https://www.facebook.com/katherine.scott.7',
+		'facebook'       => 'https://www.facebook.com/share/1FGa5Kp2jG/',
+		'linkedin'       => 'https://www.linkedin.com/in/katherine-scott-28927b229/',
+		'google'         => 'https://maps.app.goo.gl/FSfXHYeFh5uB7tCZ9',
 	);
 }
 
@@ -111,10 +114,11 @@ function kspt_based_in() {
  * UK numbers are stored the way British clients read them (07805 756309); the
  * tel: link and the structured data need the +44 form so they work from abroad.
  *
+ * @param string $key Setting that holds the number: "phone" or "whatsapp".
  * @return string
  */
-function kspt_phone_international() {
-	$phone = trim( kspt_opt( 'phone' ) );
+function kspt_phone_international( $key = 'phone' ) {
+	$phone = trim( kspt_opt( $key ) );
 	if ( '' === $phone || '+' === $phone[0] ) {
 		return $phone;
 	}
@@ -132,6 +136,16 @@ function kspt_phone_international() {
 function kspt_phone_uri() {
 	$digits = preg_replace( '/[^0-9+]/', '', kspt_phone_international() );
 	return $digits ? 'tel:' . $digits : '';
+}
+
+/**
+ * Link that opens a WhatsApp chat with Katherine, e.g. "https://wa.me/447805756309".
+ *
+ * @return string
+ */
+function kspt_whatsapp_url() {
+	$digits = preg_replace( '/[^0-9]/', '', kspt_phone_international( 'whatsapp' ) );
+	return $digits ? 'https://wa.me/' . $digits : '';
 }
 
 /**
