@@ -5,7 +5,7 @@
  * 1. schema.org JSON-LD on every page: TravelAgency + WebSite site-wide, Person on
  *    About Me, BlogPosting on Postcards, TouristDestination / TouristTrip on
  *    destinations and experiences, FAQPage from the Contact page FAQ, BreadcrumbList.
- * 2. Meta description, canonical (archives), Open Graph and Twitter tags, but only
+ * 2. Meta description (from search-listings.php where the page has one), canonical (archives), Open Graph and Twitter tags, but only
  *    when no SEO plugin (Yoast, Rank Math, SEOPress, AIOSEO) is active.
  * 3. One schema graph only: if an SEO plugin is active, its own JSON-LD is switched
  *    off so search engines never see two competing Organization entities. Return
@@ -32,6 +32,11 @@ function kspt_seo_plugin_active() {
 function kspt_description() {
 	static $cache = null;
 	if ( null !== $cache ) {
+		return $cache;
+	}
+	$listed = kspt_listing_post();
+	$cache  = $listed ? kspt_listing( $listed, 'description' ) : '';
+	if ( '' !== $cache ) {
 		return $cache;
 	}
 	if ( is_singular() ) {
@@ -63,6 +68,18 @@ function kspt_description() {
 function kspt_agency_summary() {
 	$who = kspt_opt( 'locality' ) ? 'a travel specialist based in ' . kspt_opt( 'locality' ) . ',' : 'a travel specialist';
 	return 'Luxury, tailor-made holidays designed personally by Katherine Scott, ' . $who . ' with thirty years in the industry. Enquiry-led: every journey begins with a conversation.';
+}
+
+/**
+ * The full trading name, "Katherine Scott Travel Collection".
+ *
+ * Google takes the site name over each result from the WebSite schema and og:site_name, so both
+ * give the full name: other travel advisors are called Katherine Scott.
+ *
+ * @return string
+ */
+function kspt_site_name() {
+	return trim( get_bloginfo( 'name' ) . ' ' . get_bloginfo( 'description' ) );
 }
 
 /**
@@ -102,7 +119,7 @@ function kspt_agency_node() {
 	$node = array(
 		'@type'       => 'TravelAgency',
 		'@id'         => $home . '#agency',
-		'name'        => trim( get_bloginfo( 'name' ) . ' ' . get_bloginfo( 'description' ) ),
+		'name'        => kspt_site_name(),
 		'url'         => $home,
 		'description' => kspt_agency_summary(),
 		'founder'     => array( '@id' => $home . '#katherine' ),
@@ -170,13 +187,14 @@ function kspt_agency_node() {
 function kspt_person_node() {
 	$home = home_url( '/' );
 	$node = array(
-		'@type'      => 'Person',
-		'@id'        => $home . '#katherine',
-		'name'       => 'Katherine Scott',
-		'jobTitle'   => 'Founder and luxury travel specialist',
-		'worksFor'   => array( '@id' => $home . '#agency' ),
-		'url'        => home_url( '/about-me/' ),
-		'knowsAbout' => array( 'Luxury travel', 'Tailor-made itineraries', 'Destination expertise' ),
+		'@type'       => 'Person',
+		'@id'         => $home . '#katherine',
+		'name'        => 'Katherine Scott',
+		'description' => 'Luxury travel specialist based in North Yorkshire, England, and founder of Katherine Scott Travel Collection.',
+		'jobTitle'    => 'Founder and luxury travel specialist',
+		'worksFor'    => array( '@id' => $home . '#agency' ),
+		'url'         => home_url( '/about-me/' ),
+		'knowsAbout'  => array( 'Luxury travel', 'Tailor-made itineraries', 'Destination expertise' ),
 	);
 	/**
 	 * Filter the URL of Katherine's portrait (the theme supplies it).
@@ -203,12 +221,13 @@ function kspt_graph() {
 		kspt_agency_node(),
 		kspt_person_node(),
 		array(
-			'@type'      => 'WebSite',
-			'@id'        => $home . '#website',
-			'url'        => $home,
-			'name'       => trim( get_bloginfo( 'name' ) . ' ' . get_bloginfo( 'description' ) ),
-			'publisher'  => array( '@id' => $home . '#agency' ),
-			'inLanguage' => get_bloginfo( 'language' ),
+			'@type'         => 'WebSite',
+			'@id'           => $home . '#website',
+			'url'           => $home,
+			'name'          => kspt_site_name(),
+			'alternateName' => get_bloginfo( 'name' ),
+			'publisher'     => array( '@id' => $home . '#agency' ),
+			'inLanguage'    => get_bloginfo( 'language' ),
 		),
 	);
 
@@ -385,7 +404,7 @@ add_action(
 		$tags = array(
 			array( 'name', 'description', $desc ),
 			array( 'property', 'og:type', is_singular( 'post' ) ? 'article' : 'website' ),
-			array( 'property', 'og:site_name', get_bloginfo( 'name' ) ),
+			array( 'property', 'og:site_name', kspt_site_name() ),
 			array( 'property', 'og:title', $title ),
 			array( 'property', 'og:description', $desc ),
 			array( 'property', 'og:url', $url ),
