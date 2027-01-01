@@ -3,6 +3,7 @@
  * Shortcodes used by the theme's footer and Contact page.
  *
  * [ks_social_links]    Icon links to every social profile set in Settings → Travel Collection.
+ * [ks_contact_icons]   Header: email, telephone and WhatsApp as three line icons.
  * [ks_contact_details] Phone, email and location.
  * [ks_memberships]     Who holds the ABTA, IATA, ATOL and AITO memberships, with their logos.
  * [ks_legal_line]      Footer: the logos, copyright, company details, agency and financial protection.
@@ -32,6 +33,32 @@ add_shortcode(
 			);
 		}
 		return $html . '</ul>';
+	}
+);
+
+add_shortcode(
+	'ks_contact_icons',
+	function () {
+		// Outline icons from Tabler Icons (MIT), see CREDITS.md. The theme sets their colour and line weight.
+		$links = array(
+			array( home_url( '/contact/#enquiry' ), __( 'Email Katherine: go to the enquiry form', 'ks-private-travel' ), '<path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10"/><path d="M3 7l9 6l9 -6"/>' ),
+			/* translators: %s: phone number */
+			array( kspt_phone_uri(), sprintf( __( 'Call Katherine on %s', 'ks-private-travel' ), kspt_opt( 'phone' ) ), '<path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/>' ),
+			array( kspt_whatsapp_url(), __( 'Message Katherine on WhatsApp', 'ks-private-travel' ), '<path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9"/><path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1"/>' ),
+		);
+		$html = '';
+		foreach ( $links as list( $url, $label, $paths ) ) {
+			if ( $url ) {
+				$html .= sprintf(
+					'<a href="%1$s" aria-label="%2$s" title="%2$s"%3$s><svg viewBox="0 0 24 24" aria-hidden="true">%4$s</svg></a>',
+					esc_url( $url, array( 'https', 'http', 'tel' ) ),
+					esc_attr( $label ),
+					0 === strpos( $url, 'https://wa.me/' ) ? ' target="_blank" rel="noopener"' : '',
+					$paths
+				);
+			}
+		}
+		return '<div class="ks-contact-icons">' . $html . '</div>';
 	}
 );
 
@@ -145,7 +172,10 @@ add_shortcode(
 );
 
 /**
- * The footer's legal wording, as given by Ian on 31 December 2026.
+ * The footer's legal wording, as given by Ian on 31 December 2026 and 1 January 2027.
+ *
+ * The registered office is left out at Ian's request. UK law requires it somewhere on the website
+ * (SI 2015/17, regulation 25): the terms page shows it, and the footer links there on every page.
  *
  * A sentence whose details are blank in Settings is left out.
  *
@@ -156,12 +186,11 @@ function kspt_legal_paragraphs() {
 	$agency  = kspt_agency();
 	$out     = array( sprintf( '© %1$s %2$s. All rights reserved.', wp_date( 'Y' ), $company ) );
 	if ( kspt_opt( 'company_number' ) ) {
-		$out[] = sprintf( '%1$s is registered in England and Wales, company number %2$s.', $company, kspt_opt( 'company_number' ) )
-			. ( kspt_opt( 'company_office' ) ? ' Registered office: ' . rtrim( kspt_opt( 'company_office' ), '.' ) . '.' : '' );
+		$out[] = sprintf( '%1$s is registered in England and Wales, company number %2$s.', $company, kspt_opt( 'company_number' ) );
 	}
 	$numbers = implode( ', ', array_filter( array( kspt_opt( 'abta' ) ? 'ABTA ' . kspt_opt( 'abta' ) : '', kspt_opt( 'atol' ) ? 'ATOL ' . kspt_opt( 'atol' ) : '' ) ) );
 	$out[]   = sprintf( '%1$s is a partner of %2$s. All bookings and payments are processed by %3$s.', $company, $numbers ? "{$agency} ({$numbers})" : $agency, $agency );
-	$out[]   = 'Financial protection varies depending on the arrangements you book. We will confirm what protection applies before you book. Where a booking is ATOL protected, you will receive an ATOL Certificate.';
+	$out[]   = 'All our holidays are covered by ATOL and/or ABTA financial protection. We will confirm which applies before you book. Where a booking is ATOL protected, you will receive an ATOL Certificate.';
 	return $out;
 }
 

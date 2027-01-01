@@ -50,7 +50,6 @@ p { text-wrap: pretty; }
 .ks-nav { gap: clamp(1.1rem, 2vw, 2rem) !important; font-size: .8rem !important; letter-spacing: .16em !important; text-transform: uppercase; }
 .ks-nav a { color: var(--wp--preset--color--slate); text-decoration: none; padding-block: .35rem; background: linear-gradient(var(--wp--preset--color--gold), var(--wp--preset--color--gold)) left bottom / 0 1px no-repeat; transition: background-size .35s var(--ks-ease), color .2s; }
 .ks-nav a:hover, .ks-nav .current-menu-item > a, .ks-nav a[aria-current="page"] { background-size: 100% 1px; color: #9a7a45; }
-.ks-header-cta { padding-left: 2.25rem; border-left: 1px solid var(--ks-line); }
 .ks-btn-slate .wp-block-button__link { background: var(--wp--preset--color--slate); color: var(--wp--preset--color--white); padding: .75rem 1.5rem; font-size: .78rem; letter-spacing: .18em; text-transform: uppercase; }
 .ks-btn-slate .wp-block-button__link:hover { background: var(--wp--preset--color--slate-deep); color: var(--wp--preset--color--gold-light); }
 .ks-nav .wp-block-navigation__responsive-container-open, .ks-nav .wp-block-navigation__responsive-container-close { color: var(--wp--preset--color--slate); }
@@ -75,7 +74,7 @@ p { text-wrap: pretty; }
 .ks-nav .is-menu-open .ks-menu-brand {
 	display: grid; box-sizing: border-box; height: var(--ks-menu-bar); padding: .5rem 3.5rem .5rem .5rem;
 	border: 1px solid var(--wp--preset--color--slate); border-radius: 10px;
-	--ks-name: .92rem; --ks-tag: .52rem; --ks-gap: .28rem; column-gap: .55rem; justify-content: start;
+	--ks-name: .92rem; --ks-tag: .52rem; --ks-gap: .28rem; column-gap: .55rem; justify-content: start; text-align: left;
 }
 .ks-nav .is-menu-open .ks-menu-brand .ks-wordmark { letter-spacing: .1em; }
 .ks-nav .is-menu-open .ks-menu-brand .ks-tagline { letter-spacing: .34em; }
@@ -136,12 +135,10 @@ p { text-wrap: pretty; }
 }
 @media (min-width: 600px) { .ks-nav .ks-nav-contact, .ks-nav .ks-nav-home, .ks-nav .ks-nav-testimonials { display: none; } }
 .ks-btn-slate .wp-block-button__link { white-space: nowrap; }
-@media (max-width: 1240px) { .ks-nav-wrap { gap: 1.5rem; } .ks-header-cta { padding-left: 1.5rem; } .ks-header .ks-brand { --ks-name: 1.6rem; --ks-tag: .72rem; } }
+@media (max-width: 1240px) { .ks-nav-wrap { gap: 1.5rem; } .ks-header .ks-brand { --ks-name: 1.6rem; --ks-tag: .72rem; } }
 @media (max-width: 1080px) { .ks-header .ks-brand { --ks-name: 1.35rem; --ks-tag: .64rem; --ks-gap: .35rem; } }
 @media (max-width: 1020px) { .ks-nav { font-size: .72rem !important; letter-spacing: .1em !important; gap: 1rem !important; } }
 @media (max-width: 599px) {
-	.ks-header-cta { padding-left: 0; border-left: 0; order: -1; }
-	.ks-btn-slate .wp-block-button__link { padding: .5rem .7rem; font-size: .62rem; letter-spacing: .12em; }
 	.ks-nav-wrap { gap: .5rem; }
 	.ks-header .ks-brand { --ks-name: .92rem; --ks-tag: .52rem; --ks-gap: .28rem; column-gap: .55rem; }
 	.ks-wordmark { letter-spacing: .1em; }
@@ -149,22 +146,38 @@ p { text-wrap: pretty; }
 	.ks-header > .ks-header__row { padding: .75rem .75rem .75rem .5rem; }
 }
 
-/* Header on the primary grey: ivory type, gold-light hairline frame, ivory Enquire button */
+/* Header on the primary grey: ivory type, gold-light hairline frame */
 .ks-header { --ks-header-line: rgba(231, 203, 156, .55); background: var(--wp--preset--color--slate-deep); color: var(--wp--preset--color--ivory); }
 .ks-header > .ks-header__row { border-color: var(--ks-header-line); }
 .ks-header .ks-wordmark a { color: var(--wp--preset--color--ivory); }
 .ks-header .ks-tagline { color: var(--wp--preset--color--gold-light); }
 .ks-header .ks-nav a { color: var(--wp--preset--color--ivory); background-image: linear-gradient(var(--wp--preset--color--gold-light), var(--wp--preset--color--gold-light)); }
 .ks-header .ks-nav a:hover, .ks-header .ks-nav .current-menu-item > a, .ks-header .ks-nav a[aria-current="page"] { color: var(--wp--preset--color--white); }
-.ks-header .ks-header-cta { border-left-color: var(--ks-header-line); }
-/* Enquire uses the site's standard button (set in theme.json): gold-light, deep grey text, sentence case */
-.ks-header .ks-btn-slate .wp-block-button__link {
-	background: var(--wp--preset--color--gold-light); color: var(--wp--preset--color--slate-deep); border-radius: 2px;
-	font-family: var(--wp--preset--font-family--body); font-size: var(--wp--preset--font-size--small); font-weight: 500;
-	letter-spacing: .04em; text-transform: none; padding: 1rem 1.75rem;
+/* Email, telephone and WhatsApp (plugin shortcode): fine lines in the colour of the KS monogram */
+.ks-contact-icons { display: flex; flex: none; margin: 0; padding-left: 1.25rem; border-left: 1px solid var(--ks-header-line); }
+.ks-contact-icons a, .ks-header .ks-nav .is-menu-open .ks-contact-icons a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border-radius: 50%; background: none; color: var(--wp--preset--color--gold-light); transition: background-color .25s, color .25s; }
+.ks-contact-icons a:hover, .ks-header .ks-nav .is-menu-open .ks-contact-icons a:hover { background: var(--wp--preset--color--gold-light); color: var(--wp--preset--color--slate-deep); }
+.ks-contact-icons svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+.ks-nav .ks-contact-icons { display: none; } /* The copy inside the menu shows only while the menu is open. */
+@media (max-width: 1240px) { .ks-contact-icons { padding-left: .9rem; } }
+@media (max-width: 599px) {
+	.ks-contact-icons { padding-left: 0; border-left: 0; order: -1; margin-block: -.25rem; }
+	.ks-contact-icons a, .ks-header .ks-nav .is-menu-open .ks-contact-icons a { width: var(--ks-icon, 2.75rem); }
+	.ks-contact-icons svg { width: 1.375rem; height: 1.375rem; }
+	/* On top of the menu's own bar, exactly where the header shows them: clear of the close button */
+	.ks-nav .is-menu-open .ks-contact-icons { display: flex; position: absolute; z-index: 1; top: calc((var(--ks-menu-bar) - 2.75rem) / 2); right: 2.75rem; margin: 0; }
 }
-.ks-header .ks-btn-slate .wp-block-button__link:hover { background: var(--wp--preset--color--gold); color: var(--wp--preset--color--ink); }
-@media (max-width: 599px) { .ks-header .ks-btn-slate .wp-block-button__link { padding: .45rem .9rem; font-size: .8rem; line-height: 1.3; letter-spacing: .03em; } }
+@media (min-width: 600px) and (max-width: 940px) { /* Small tablets: one line, as on a computer */
+	.ks-header .ks-brand { --ks-name: .95rem; --ks-tag: .52rem; --ks-gap: .28rem; column-gap: .55rem; }
+	.ks-header .ks-wordmark { letter-spacing: .08em; } .ks-header .ks-tagline { letter-spacing: .34em; }
+	.ks-header > .ks-header__row { gap: 1rem; padding-right: .5rem; } .ks-nav-wrap { gap: .75rem; }
+	.ks-header .ks-nav { font-size: .7rem !important; letter-spacing: .06em !important; gap: .25rem .9rem !important; }
+	.ks-contact-icons { padding-left: .5rem; } .ks-contact-icons a { width: 2.5rem; }
+}
+@media (max-width: 429px) { .ks-header { --ks-icon: 2.5rem; } .ks-header > .ks-header__row { gap: .5rem; } .ks-nav-wrap { gap: .25rem; } }
+@media (max-width: 389px) { .ks-header { --ks-icon: 2.25rem; } }
+@media (max-width: 374px) { .ks-footer .ks-brand { --ks-name: 1.25rem; --ks-tag: .6rem; } .ks-header .ks-brand, .ks-header .ks-nav .is-menu-open .ks-menu-brand { --ks-name: .8rem; --ks-tag: .46rem; column-gap: .4rem; } .ks-header .ks-brand .ks-wordmark, .ks-header .ks-nav .is-menu-open .ks-menu-brand .ks-wordmark { letter-spacing: .04em; } }
+@media (max-width: 359px) { .ks-header { --ks-icon: 1.875rem; } }
 .ks-header .ks-nav .wp-block-navigation__responsive-container-open { color: var(--wp--preset--color--ivory); }
 
 /* Overlay: the same grey bar across the top, ivory menu beneath */
@@ -308,7 +321,7 @@ p { text-wrap: pretty; }
 .ks-quote blockquote p:first-child::before { content: "\201C"; } .ks-quote blockquote p:last-child::after { content: "\201D"; }
 .ks-quote--long blockquote p { font-size: clamp(1.15rem, 1rem + .9vw, 1.5rem); line-height: 1.5; }
 .ks-quote--xlong blockquote p { font-size: clamp(1.05rem, .95rem + .55vw, 1.25rem); }
-.ks-carousel__track { align-items: center; }
+.ks-carousel__track { align-items: center; position: relative; } /* relative: keeps the screen-reader text inside, or the whole page scrolls sideways */
 .ks-quote figcaption { margin-top: 1.75rem; display: flex; flex-direction: column; align-items: center; gap: .3rem; }
 .ks-quote__name { font-size: .78rem; letter-spacing: .22em; text-transform: uppercase; color: var(--wp--preset--color--slate); }
 .ks-quote__name a { color: inherit; text-decoration: none; }
