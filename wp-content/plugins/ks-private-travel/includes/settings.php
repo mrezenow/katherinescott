@@ -81,7 +81,7 @@ function kspt_defaults() {
 		'iata'           => '9123382-2',
 		'atol'           => '3262',
 		'aito'           => '1',
-		'instagram'      => 'https://www.instagram.com/kscottprivatetravelharrogate/',
+		'instagram'      => 'https://www.instagram.com/katherinescotttravelcollection/',
 		'facebook'       => 'https://www.facebook.com/share/1FGa5Kp2jG/',
 		'linkedin'       => 'https://www.linkedin.com/in/katherine-scott-28927b229/',
 		'google'         => 'https://maps.app.goo.gl/FSfXHYeFh5uB7tCZ9',
