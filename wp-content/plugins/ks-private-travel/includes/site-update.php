@@ -37,6 +37,7 @@ function kspt_run_site_update( $seconds = 0 ) {
 		array( 'kspt_update_about_protection' ),
 		array( 'kspt_update_company_details' ),
 		array( 'kspt_update_links' ),
+		array( 'kspt_update_instagram' ),
 		array( 'kspt_add_terms_page' ),
 		array( 'kspt_add_privacy_page' ),
 		array( 'kspt_update_faqs' ),
@@ -515,6 +516,22 @@ function kspt_update_links() {
 		update_option( 'kspt_settings', $new );
 	}
 	return kspt_defaults()['facebook'] === kspt_opt( 'facebook' ) && kspt_defaults()['linkedin'] === kspt_opt( 'linkedin' ) ? "Changed – {$label}" : "Not changed – {$label} (a link has been edited)";
+}
+
+/**
+ * Replace the Instagram address that no longer exists, wherever it was saved in settings.
+ *
+ * @return string Log line.
+ */
+function kspt_update_instagram() {
+	$label = 'Settings: Instagram link';
+	$saved = get_option( 'kspt_settings' );
+	if ( is_array( $saved ) && false !== strpos( $saved['instagram'] ?? '', 'kscottprivatetravelharrogate' ) ) {
+		$saved['instagram'] = kspt_defaults()['instagram'];
+		update_option( 'kspt_settings', $saved );
+		return "Changed – {$label}";
+	}
+	return "Already done – {$label}";
 }
 
 /**
